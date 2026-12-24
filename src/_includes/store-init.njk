@@ -1,0 +1,29 @@
+{# ============================================================
+	STORE INIT  —  src/_includes/store-init.njk
+	============================================================
+	window.ddStore = localStorage that never throws. Chrome's "Don't
+	allow sites to save data" makes EVERY localStorage call throw; with
+	this wrapper, blocked storage just means "nothing saved".
+	(The small half of the boilerplate's theme-init.njk. The other half
+	was themes, which this site doesn't have.)
+
+		ddStore.get(key)         → the string, or null
+		ddStore.set(key, value)  → value null/undefined = remove
+
+	Two values are stored:
+		cybabes-audio  "on" / "anc" / "off"   (sound.js)
+		cybabes-tab    the unpaid tab, "13.44" (magazine.js)
+	============================================================ #}
+<script>
+window.ddStore = {
+	get: function (key) {
+		try { return localStorage.getItem(key); } catch (e) { return null; }
+	},
+	set: function (key, value) {
+		try {
+			if (value == null) localStorage.removeItem(key);
+			else localStorage.setItem(key, value);
+		} catch (e) { /* storage blocked: it just isn't remembered */ }
+	}
+};
+</script>

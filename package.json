@@ -1,8 +1,8 @@
 {
-  "name": "eleventy-bootstrap-boilerplate",
-  "version": "1.2.1",
+  "name": "cybabes-org",
+  "version": "0.1.0",
   "private": true,
-  "description": "Eleventy 3 + Bootstrap 5.3 boilerplate with theme switching, SEO, accessibility, and Apache hosting",
+  "description": "CYBABES, Chrome Culture Quarterly: a satirical magazine from 2077, made entirely of code",
   "engines": {
     "node": "^22.22.0 || >=24.8.0"
   },

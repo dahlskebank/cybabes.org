@@ -12,9 +12,15 @@
 export default {
 	extends: ["stylelint-config-recommended"],
 	rules: {
-		// Fires on every .high-contrast-* override in style.css. Those are
-		// deliberately ordered (theme overrides come last) and the rule is
-		// notorious for false positives. Off.
+		// Notorious for false positives. Off, as in the boilerplate.
 		"no-descending-specificity": null,
+		// OFF UNTIL THE STYLES STEP: style.css is still the prototype's 15
+		// rounds stacked on top of each other, so later blocks repeat earlier
+		// selectors on purpose (87 times). Remove this line when the file has
+		// one place per component (docs/briefs/cybabes.md → Styles).
+		"no-duplicate-selectors": null,
+		// "exclude" is valid in the standard mask shorthand, and Chrome takes
+		// it in the -webkit- alias too. The linter's list only knows the old one.
+		"declaration-property-value-no-unknown": [true, { ignoreProperties: { "-webkit-mask": "/exclude/" } }],
 	},
 };

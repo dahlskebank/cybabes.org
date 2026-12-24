@@ -1,0 +1,6 @@
+{# Screen check: decides if the screen is too small. Straight from prototype v15. #}
+<script>
+/* is this screen big enough for a magazine? Touch screens need more, a mouse can hit smaller things */
+window.TINY=()=>{const s=Math.min(innerWidth/1280,innerHeight/800);return!window.SQUINT&&(location.hash==="#small"||s<.42||(s<.66&&matchMedia("(pointer:coarse)").matches))};
+window.SMALL=TINY();document.documentElement.classList.toggle("tiny",SMALL);
+</script>

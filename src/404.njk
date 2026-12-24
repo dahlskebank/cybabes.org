@@ -2,48 +2,21 @@
 # ============================================================
 #  404 PAGE  —  src/404.njk
 # ============================================================
+#  The same magazine as the home page, opened on its 404 card
+#  (`error` below, read by magazine.njk).
 #
-#  PERMALINK:
-#  By default, Eleventy would output this as _site/404/index.html.
-#  We override with `permalink: /404.html` so it lands at the
-#  site root as _site/404.html — which is where Apache (and most
-#  static hosts like Netlify/Vercel) expect to find it.
+#  permalink: Eleventy would build /404/index.html. Apache wants
+#  /404.html (.htaccess: ErrorDocument 404 /404.html).
 #
-#  The .htaccess file has: ErrorDocument 404 /404.html
+#  Apache shows this page at ANY address, for example
+#  /some/deep/path, so every path in the layout starts with "/".
 #
-#  ROBOTS:
-#  Apache sends this page with status 404, but /404.html itself
-#  answers 200 when requested directly — noindex keeps that copy
-#  out of search results.
-#
-#  COVER:
-#  `cover: true` centres the message between the navbar and the
-#  footer, like the home page (base.njk). Without it, the content
-#  sits at the top, right under the navbar.
+#  noindex: /404.html itself answers 200, and shouldn't be listed.
 # ============================================================
-layout: base.njk
-title: 404 Not Found
-mainClass: px-3 text-center
-cover: true
+layout: magazine.njk
+title: Page not found
+error: "404"
 permalink: /404.html
 eleventyExcludeFromCollections: true
 robots: "noindex, follow"
 ---
-
-<div class="dd-embossed">
-	{# One h1 with both parts: screen readers announce "404 Page Not
-	   Found", while the number keeps its big display look. #}
-	<h1 class="mb-4">
-		<span class="d-block display-1 text-danger">404</span>
-		<span class="d-block display-3">Page Not Found</span>
-	</h1>
-	{# text-body-secondary = Bootstrap 5.3's theme-aware muted text
-	   (readable in light AND dark); text-secondary is the fixed grey
-	   theme colour and is too dim on the dark background. #}
-	<p class="lead text-body-secondary mb-5">
-		The page you’re looking for has either moved, vanished, or never existed in the first place.
-		Kind of like your motivation on a Monday?
-	</p>
-	{# btn-primary: the brand/main-action colour (see index.njk). #}
-	<a href="/" class="btn btn-primary">Pretend this never happened</a>
-</div>

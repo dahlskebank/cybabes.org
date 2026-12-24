@@ -1,0 +1,60 @@
+{# ============================================================
+	MAGAZINE LAYOUT  —  src/_includes/magazine.njk
+	============================================================
+
+	The one layout of this site. index.njk, 404.njk and 403.njk all
+	use it, and all three show the SAME magazine: the pages hold only
+	front matter, the markup lives in the includes below.
+
+	(The boilerplate's base.njk is gone, and Bootstrap with it. This
+	site draws everything itself: see docs/briefs/cybabes.md.)
+
+	FRONT MATTER THIS LAYOUT READS:
+		error → "404" or "403": open straight on that error card. It is
+		        printed as <html data-error="404">, and the last lines of
+		        magazine.js read it. SEO front matter (title, robots …)
+		        is documented at the top of head-meta.njk.
+
+	ORDER IN <body> MATTERS:
+		1. the logo's colour gradient (every .logo points at #lg)
+		2. the screen check, before anything is drawn
+		3. the city, the "too small" screen, the stage
+		4. the sculptures (text, not a running script; see below)
+		5. the bundle, which needs all of the above to exist
+	============================================================ #}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}"{% if error %} data-error="{{ error }}"{% endif %}>
+<head>
+	{# First in <head>: it starts with <meta charset>, which must sit in
+		 the first 1024 bytes of the file. #}
+	{% include "head-meta.njk" %}
+	{% include "store-init.njk" %}
+	{% include "head-assets.njk" %}
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset=".55" stop-color="#dfe6ff"/>
+    <stop offset="1" stop-color="#ff2d95"/>
+  </linearGradient>
+</defs></svg>
+
+{# Inline on purpose: it must run before the first paint, and the
+	 bundle at the end of <body> would be too late. #}
+{% include "magazine/screen-check.njk" %}
+{% include "magazine/too-small.njk" %}
+{% include "magazine/stage.njk" %}
+
+{# The sculptures: 150 KB of code that builds the point clouds.
+	 type="text/plain" means the browser does NOT run it here. holo-page.js
+	 reads the text and starts it as a Web Worker (a background thread),
+	 so the page never freezes while 1.4 million points are worked out. #}
+{% include "magazine/holo-gen.njk" %}
+
+{# All scripts in one file. The list and the order: SITE_WIDE_JS at the
+	 top of eleventy.config.js. #}
+<script src="/assets/js/bundle.js?v={{ build.cacheBust }}"></script>
+</body>
+</html>

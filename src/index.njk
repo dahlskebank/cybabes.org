@@ -1,43 +1,10 @@
 ---
 # ============================================================
-#  PAGE FRONT MATTER  —  src/index.njk  (Home Page)
+#  THE MAGAZINE  —  src/index.njk  (home page)
 # ============================================================
-#
-#  This YAML block between the --- markers is called "front matter."
-#  It sets variables that the layout (base.njk) and partials use.
-#
-#  REQUIRED:
-#    layout    →  Which layout file to wrap this page in.
-#                 Eleventy looks in src/_includes/ for this file.
-#
-#  OPTIONAL (override defaults from base.njk):
-#    title       →  Page title for <title> and meta tags
-#    description →  Meta description for SEO
-#    bodyClass   →  CSS classes on <body>
-#    mainClass   →  CSS classes on <main>
-#    cover       →  true = vertically centred "cover page" layout
-#                   (see base.njk) — for splash pages like this one
-#                   or 404/403. Inner pages leave it out.
-#
-#  SEO / SHARING (all optional): robots, locale, ogImage (+ ogImageAlt
-#  and friends), ogType, schemaType, lastmod, jsonLd, breadcrumbSchema
-#  — the full list is at the top of src/_includes/head-meta.njk.
-#  `llms: false` leaves a page out of /llms.txt.
-#
-#  Everything below the second --- is the page content.
-#  It gets injected into {{ content | safe }} in base.njk.
+#  Only front matter: the whole magazine lives in the layout
+#  (src/_includes/magazine.njk), because the two error pages show
+#  exactly the same thing.
 # ============================================================
-layout: base.njk
-cover: true
-mainClass: px-3 text-center
+layout: magazine.njk
 ---
-
-<h1 class="display-1">{{ site.name }}</h1>
-<p class="lead mb-4">{{ site.description }}</p>
-{# CTAs use btn-primary, Bootstrap's brand/main-action colour, so they follow
-   whatever primary a Bootswatch theme defines. btn-success is a STATUS colour
-   ("it worked") — keep it for confirmations. #}
-<p class="lead d-flex justify-content-center flex-wrap gap-2">
-	<a href="/about/" class="btn btn-lg btn-primary fw-bold">Learn More</a>
-	<a href="/showcase/" class="btn btn-lg btn-outline-primary fw-bold">View Showcase</a>
-</p>

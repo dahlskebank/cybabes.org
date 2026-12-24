@@ -2,32 +2,21 @@
 # ============================================================
 #  403 PAGE  —  src/403.njk
 # ============================================================
+#  The same magazine as the home page, opened on its 403 card
+#  (`error` below, read by magazine.njk).
 #
-#  Same permalink trick as 404.njk — we need this at the site
-#  root as 403.html for the .htaccess ErrorDocument directive.
-#  Same noindex reason too (a direct request answers 200), and
-#  the same `cover: true` (centred between navbar and footer).
+#  permalink: Eleventy would build /403/index.html. Apache wants
+#  /403.html (.htaccess: ErrorDocument 403 /403.html).
+#
+#  Apache shows this page at ANY address, for example
+#  /some/deep/path, so every path in the layout starts with "/".
+#
+#  noindex: /403.html itself answers 200, and shouldn't be listed.
 # ============================================================
-layout: base.njk
-title: 403 Access Forbidden
-mainClass: px-3 text-center
-cover: true
+layout: magazine.njk
+title: Access denied
+error: "403"
 permalink: /403.html
 eleventyExcludeFromCollections: true
 robots: "noindex, follow"
 ---
-
-<div class="dd-embossed">
-	{# Heading + muted-text pattern explained in 404.njk #}
-	<h1 class="mb-4">
-		<span class="d-block display-1 text-danger">403</span>
-		<span class="d-block display-3">Access Forbidden</span>
-	</h1>
-	<p class="lead text-body-secondary mb-5">
-		You don’t have permission to access this page.
-		Either you took a wrong turn, or you’re attempting something wildly suspicious.
-
-		In either case, this area is off-limits.
-	</p>
-	<a href="/" class="btn btn-primary">Back to civilization</a>
-</div>

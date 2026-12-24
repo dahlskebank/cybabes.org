@@ -43,10 +43,6 @@
 		 jsonLd         → one extra schema.org node (an object) or several
 		                  (a list), added to this page's @graph — e.g. a
 		                  Movie or Event. Leave "@context" out of it.
-		 breadcrumbSchema → false = no BreadcrumbList node on this page.
-		                  (The node only appears at all on a page that
-		                  shows the trail: one that includes
-		                  breadcrumb.njk — see the JSON-LD notes below.)
 
 	 BOILERPLATE NOTE:
 	 -----------------
@@ -57,7 +53,9 @@
 
 {# --- Basic charset & viewport (required for responsive design) --- #}
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{# viewport-fit=cover: draw under a phone's notch too. The "too small" screen
+	 keeps its text clear of it with env(safe-area-inset-*). #}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 {# --- Shared values, worked out ONCE so every tag below agrees ---
 		 `~` joins strings in Nunjucks (like `.` in PHP).
@@ -109,8 +107,8 @@
 
 {# --- Page title — shown in browser tab and search results ---
 		 Inner pages: "Page Title | Site Name"
-		 Homepage (no title set): "Site Name – Site Description" (en dash) #}
-<title>{% if title %}{{ title }} | {{ site.name }}{% else %}{{ site.name }} – {{ site.description }}{% endif %}</title>
+		 Homepage (no title set): "Site Name — Site Description" (em dash, as in the prototype) #}
+<title>{% if title %}{{ title }} | {{ site.name }}{% else %}{{ site.name }} — {{ site.description }}{% endif %}</title>
 
 {# --- SEO meta tags ---
 		 "index, follow" on its own is Google's default and changes nothing;
@@ -182,7 +180,6 @@
 		                        author is the publisher
 		 - the page itself      every page: WebPage, or `schemaType:`
 		 - BlogPosting          when `ogType: article`
-		 - BreadcrumbList       only pages that SHOW a trail (see below)
 		 - your own nodes       `jsonLd:` front matter
 
 		 Why the "| dump | safe" pipeline here:
@@ -202,17 +199,7 @@
 		 before printing. JSON.stringify leaves "<" alone, so a value
 		 containing "</script>" would otherwise end the script block
 		 early. ("\\u003c" in the template = backslash + u003c.)
-
-		 Why the BreadcrumbList depends on `content`:
-		 Google's rule for structured data is "don't mark up content that
-		 isn't visible on the page". So the node is only added when the
-		 page really shows the trail: breadcrumb.njk marks its <nav> with
-		 data-dd-breadcrumb, and `content` (the page's already-rendered
-		 HTML, the same trick base.njk uses for `loadPhotoswipe`) is
-		 searched for that marker. Both use the same `breadcrumbs` filter
-		 call, so the visible trail and the JSON-LD always agree.
-		 `content and …` guards a template that includes this partial
-		 without a page body. #}
+ #}
 {%- set authorId = site.author.id or (homeUrl ~ "#author") -%}
 {%- set pub = site.publisher or {} -%}
 {%- set pubId = pub.id or authorId -%}
@@ -221,8 +208,6 @@
 {%- if pub.logo %}{% set pubLogo = pub.logo if pub.logo.indexOf("http") == 0 else site.url ~ pub.logo %}{% endif -%}
 {%- set pubImage = "" -%}
 {%- if pub.image %}{% set pubImage = pub.image if pub.image.indexOf("http") == 0 else site.url ~ pub.image %}{% endif -%}
-{%- set crumbs = null -%}
-{%- if breadcrumbSchema !== false and content and ("data-dd-breadcrumb" in content) %}{% set crumbs = page.url | breadcrumbs(nav, title, collections) %}{% endif -%}
 {%- set extraNodes = [] -%}
 {%- if jsonLd is mapping %}{% set extraNodes = [jsonLd] %}{% elif jsonLd %}{% set extraNodes = jsonLd %}{% endif -%}
 {%- set ld -%}
@@ -281,9 +266,6 @@
 			{%- if schemaType == "ProfilePage" %}
 			"mainEntity": { "@id": {{ pubId | dump | safe }} },
 			{%- endif %}
-			{%- if crumbs %}
-			"breadcrumb": { "@id": {{ (pageUrl ~ "#breadcrumb") | dump | safe }} },
-			{%- endif %}
 			"dateModified": {{ modified | dump | safe }}
 		}
 		{%- if ogType == "article" %},
@@ -301,24 +283,6 @@
 			"inLanguage": {{ site.lang | dump | safe }},
 			"author": { "@id": {{ authorId | dump | safe }} },
 			"publisher": { "@id": {{ pubId | dump | safe }} }
-		}
-		{%- endif %}
-		{%- if crumbs %},
-		{
-			"@type": "BreadcrumbList",
-			"@id": {{ (pageUrl ~ "#breadcrumb") | dump | safe }},
-			"itemListElement": [
-				{%- for crumb in crumbs %}
-				{
-					"@type": "ListItem",
-					"position": {{ loop.index }},
-					"name": {{ crumb.label | dump | safe }}
-					{%- if not crumb.isActive %},
-					"item": {{ (site.url ~ crumb.url) | dump | safe }}
-					{%- endif %}
-				}{% if not loop.last %},{% endif %}
-				{%- endfor %}
-			]
 		}
 		{%- endif %}
 		{%- for node in extraNodes %},

@@ -55,28 +55,18 @@ const { loadSiteData } = require("./scripts/site-data");
  *  src/assets/js/ and add ONE line here — nothing else to edit.
  *
  *  `when` (optional) decides from site.json whether the file goes
- *  into the bundle. A file whose `when` is false is still removed
- *  from _site/, since no page loads it on its own.
- *    - flat-toggle.js: unless site.flatToggle is false (`!== false`
- *      = a site.json without the key keeps it, like before).
- *    - bootswatch-switcher.js: only while site.bootswatchSwitcher
- *      is true (dev tool).
+ *  into the bundle. No file needs it today.
  *
- *  dd-lightbox.js comes before dfault.js, which calls it. All files
- *  share ONE classic-script scope once glued together, so each one
- *  keeps its names inside a function (IIFE or event listener).
- *
- *  Page-specific scripts (e.g. cheatsheet.js via `extraScripts:`
- *  front matter) do NOT belong here — they stay standalone files.
+ *  The order is the prototype's order. The first two files each make
+ *  one global (HOLO, CITY); sound.js makes SND; holo-page.js needs
+ *  HOLO and makes HoloAd; magazine.js needs all of them.
  * ---------------------------------------------------------- */
 const SITE_WIDE_JS = [
-	{ file: "dd-lightbox.js" },
-	{ file: "dfault.js" },
-	{ file: "theme-toggle.js" },
-	{ file: "flat-toggle.js", when: (site) => site.flatToggle !== false },
-	{ file: "bootswatch-switcher.js", when: (site) => site.bootswatchSwitcher },
-	{ file: "offcanvas-init.js" },
-	{ file: "dd-copy.js" },
+	{ file: "holo-render.js" }, // draws the holograms (WebGL2)
+	{ file: "city.js" }, // the rainy city behind the page (WebGL2)
+	{ file: "sound.js" }, // every sound (Web Audio)
+	{ file: "holo-page.js" }, // which hologram goes where, and the main loop
+	{ file: "magazine.js" }, // everything else: tab, ads, ticker, cards …
 ];
 
 module.exports = function (eleventyConfig) {
@@ -140,7 +130,7 @@ module.exports = function (eleventyConfig) {
 	 *  request per file on every page. So after every build (including
 	 *  --watch rebuilds) we concatenate them into ONE file:
 	 *
-	 *      _site/assets/js/bundle.js   ← loaded by base.njk
+	 *      _site/assets/js/bundle.js   ← loaded by magazine.njk
 	 *
 	 *  and delete the individual copies that the passthrough
 	 *  copy above placed in _site/, so the deploy stays clean.
@@ -148,15 +138,8 @@ module.exports = function (eleventyConfig) {
 	 *  NOTES:
 	 *  - The file list is SITE_WIDE_JS at the top of this file.
 	 *    Order matters and mirrors the old <script> tag order.
-	 *  - Files with a `when` in SITE_WIDE_JS are only bundled
-	 *    while it's true: flat-toggle.js is left out when
-	 *    site.flatToggle is false, bootswatch-switcher.js unless
-	 *    site.bootswatchSwitcher is true.
-	 *  - Page-specific scripts (e.g. cheatsheet.js via the
-	 *    `extraScripts:` frontmatter) are NOT bundled — they
-	 *    stay as standalone files and are left untouched here.
-	 *  - theme-init.njk stays inline in <head> — it must run
-	 *    before any CSS loads to prevent theme flashing (FOUC).
+	 *  - store-init.njk and screen-check.njk stay inline in the page:
+	 *    they must run before the bundle does.
 	 *  - After writing, the bundle is PARSED (not run) with
 	 *    Node's `vm` module — the same V8 engine as Chrome. One
 	 *    syntax error stops the WHOLE bundle from running, and
@@ -173,7 +156,7 @@ module.exports = function (eleventyConfig) {
 		// argument ignores that override and always says "_site".)
 		const outJsDir = path.join(path.resolve(directories.output), "assets", "js");
 
-		// Fresh read every build, so toggling site.bootswatchSwitcher
+		// Fresh read every build, so a changed site.json switch
 		// is picked up by the next --watch rebuild.
 		const site = loadSiteData();
 
@@ -242,9 +225,8 @@ module.exports = function (eleventyConfig) {
 	eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
 
 	// {{ "https://example.com/page" | hostname }}  →  "example.com"
-	// Extracts the hostname from a full URL. Used by footer.njk (the
-	// self-link guard: a network link to this same site renders as plain
-	// text) and by llms.njk (labels for the author's other sites).
+	// Extracts the hostname from a full URL. Used by llms.njk
+	// (labels for the author's other sites) and htaccess.njk.
 	eleventyConfig.addFilter("hostname", (url) => {
 		try {
 			return new URL(url).hostname;
@@ -304,38 +286,6 @@ module.exports = function (eleventyConfig) {
 			versionCache.set(key, crypto.createHash("md5").update(fs.readFileSync(file)).digest("hex").slice(0, 8));
 		}
 		return `${base}${base.includes("?") ? "&" : "?"}v=${versionCache.get(key)}${fragment}`;
-	});
-
-	// {% for s in extraScripts | checkExtraScripts(page.inputPath) %}
-	// Pass-through filter for base.njk's per-page scripts: returns the list
-	// unchanged and WARNS (once per page + script) about a third-party script
-	// that is not pinned. Every CDN file the boilerplate loads itself has an
-	// `integrity` hash (SRI, src/_data/cdn.js), so the browser refuses a
-	// tampered copy. `extraScripts` is the one place a page can add a script
-	// from another domain, so it gets the same check — a warning, not a hard
-	// stop, so an experiment still builds.
-	//   { src: "https://…", cdn: true }                         → warned
-	//   { src: "https://…", cdn: true, integrity, crossorigin }  → fine
-	//   "https://…" (plain string)                              → warned: the
-	//     string form is for LOCAL scripts and gets ?v= appended.
-	const isFullUrl = (u) => typeof u === "string" && /^([a-z]+:)?\/\//i.test(u);
-	const extraScriptsWarned = new Set();
-	eleventyConfig.addFilter("checkExtraScripts", (scripts, inputPath) => {
-		for (const s of scripts || []) {
-			let problem = "";
-			if (isFullUrl(s)) {
-				problem = "is a plain string, the form for LOCAL scripts (it gets ?v= appended). Use { src, cdn: true, integrity, crossorigin }";
-			} else if (s && typeof s === "object" && (s.cdn || isFullUrl(s.src)) && !s.integrity) {
-				problem = 'is a third-party script without integrity — add integrity + crossorigin: "anonymous" (SRI), or the page runs whatever that server sends';
-			}
-			if (!problem) continue;
-			const src = typeof s === "string" ? s : s.src;
-			const key = `${inputPath}|${src}`;
-			if (extraScriptsWarned.has(key)) continue;
-			extraScriptsWarned.add(key);
-			console.warn(`[extraScripts] ${inputPath}: ${src} ${problem}`);
-		}
-		return scripts;
 	});
 
 	// {{ entry.inputPath | lastModified }}  →  "2026-10-24T21:37:00+02:00"
@@ -424,62 +374,6 @@ module.exports = function (eleventyConfig) {
 		}
 		lastModifiedCache.set(inputPath, stamp);
 		return stamp;
-	});
-
-	// {{ page.url | breadcrumbs(nav, title, collections) }}
-	// Returns an array of crumbs ({ label, url, isActive }) for the given page,
-	// or null if the page is too shallow to need breadcrumbs (depth < 2).
-	//
-	// The render template is src/_includes/breadcrumb.njk — it walks the array
-	// returned here and produces the Bootstrap breadcrumb markup. We do the
-	// label-resolution in JS instead of Nunjucks because (a) Nunjucks `set`
-	// inside `for` doesn't propagate cleanly, and (b) the lookup needs to
-	// recognise four sources of truth in priority order:
-	//
-	//   1. nav.js top-level / hardcoded children
-	//   2. nav.js `dynamicChildren` collections (if you adopt that pattern)
-	//   3. The page's own `title:` frontmatter
-	//   4. Title-cased URL slug fallback
-	//
-	// Currently handles depth-2 URLs only (e.g. /tools/foo/). Pages with deeper
-	// paths fall back to a generic "TopSection > Page Title" pair.
-	eleventyConfig.addFilter("breadcrumbs", function (url, nav, fallbackTitle, collections) {
-		if (!url || typeof url !== "string") return null;
-
-		// Filter out empty strings from leading/trailing slashes:
-		// "/tools/rydde-varianter/" → ["tools", "rydde-varianter"]
-		const parts = url.split("/").filter(Boolean);
-		if (parts.length < 2) return null; // depth-1 pages get no breadcrumbs
-
-		const topSlug = parts[0];
-		const topUrl = "/" + topSlug + "/";
-
-		const titleCase = (slug) =>
-			slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
-
-		// 1. Top-level label from nav.js
-		const topItem = (nav || []).find((item) => item.url === topUrl);
-		const topLabel = topItem ? topItem.label : titleCase(topSlug);
-
-		// 2. Leaf label — try hardcoded children, then dynamic collection, then page title.
-		let leafLabel;
-		if (topItem && Array.isArray(topItem.children)) {
-			const child = topItem.children.find((c) => c.url === url);
-			if (child) leafLabel = child.label;
-		}
-		if (!leafLabel && topItem && topItem.dynamicChildren && collections) {
-			const collection = collections[topItem.dynamicChildren] || [];
-			const entry = collection.find((p) => p.url === url);
-			// Same label the menus use (navbar.njk, offcanvas-menu.njk):
-			// `navLabel:` front matter first, else `title:`.
-			if (entry && entry.data) leafLabel = entry.data.navLabel || entry.data.title;
-		}
-		if (!leafLabel) leafLabel = fallbackTitle || titleCase(parts[parts.length - 1]);
-
-		return [
-			{ label: topLabel, url: topUrl, isActive: false },
-			{ label: leafLabel, url: url, isActive: true },
-		];
 	});
 
 	/* ----------------------------------------------------------

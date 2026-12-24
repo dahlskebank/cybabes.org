@@ -26,3 +26,8 @@
 docs/design/
 docs/reference/
 archive/
+
+# Hand-tuned code moved over from the prototype. Format-on-save would
+# touch every line and hide the real changes in the diff.
+src/assets/js/
+src/assets/css/

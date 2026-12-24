@@ -2,15 +2,18 @@
 
 ## This project
 
-<!-- BOILERPLATE BLOCK: a derived site rewrites this section (what the site is, its domain, its quirks) and deletes this line. -->
+**cybabes.org**: a satirical magazine from 2077, "CYBABES, Chrome Culture Quarterly". One page framed by fake ads, packed
+with film and game references. Every picture and sound is made by code: no image, video or sound files, no libraries.
 
-**dfault boilerplate**: Daniel Dahl's Eleventy 3 + Bootstrap 5.3 starter. Every new site is a clone of it, detached from this
-repo (README.md → "Starting a new site"). Fixes made in a derived site are ported back here by hand, so everything stays generic.
-
-- Public repo (github.com/dahlskebank/dfault-boilerplate), branch `dfault`. Tracked files must never hold server users,
-  server paths, credentials or client data.
-- Local: Laragon serves `_site/` at `https://bp.test`. The boilerplate itself is never deployed.
-- Features, every `site.json` switch, front matter, project layout: README.md. Deploy: docs/deploy.md.
+- **The brief is docs/briefs/cybabes.md. Read it first.** The rule that matters: move the prototype, don't rewrite it.
+  `docs/design/cybabes-v15.html` is the approved original; if anything disagrees with it, the prototype wins.
+  Something that looks like a mistake probably isn't: see the table at the end of the brief.
+- Where each joke comes from: docs/references.md. Daniel polishes all copy himself; don't rewrite it.
+- Local: Laragon serves `_site/` at `https://cybabes.org` (hosts file). So on Daniel's machine that address is never the live site.
+- `noindexSite` stays `true` until Daniel says otherwise.
+- Public repo. Tracked files must never hold server users, server paths or credentials.
+- Cloned from Daniel's dfault boilerplate (remote `boilerplate`, fetch only). Bootstrap and the boilerplate's whole interface are removed.
+- Changed from the brief by Daniel: no legal page. It becomes a popup in the style of the Neural Quick-Dial.
 
 ## Commands
 
@@ -28,19 +31,13 @@ repo (README.md → "Starting a new site"). Fixes made in a derived site are por
   `DRY_RUN=1 ./deploy.sh _site` previews it. lftp hangs in a shell without a terminal (Claude's): use the additive
   `npm run deploy:batch` (`node scripts/deploy-batch.mjs`) and its printed sftp command. See docs/deploy.md.
 
-## Boilerplate conventions
+## Conventions
 
-- **High-contrast mode is custom and still in progress.** Don't edit `src/assets/css/high-contrast.css`, or change HC class
-  names, logic or behaviour (film grain vs HC included), unless Daniel asks. Other changes must not break HC.
-- **CDNs stay** (jsDelivr, cdnjs) with SRI. Versions, URLs and hashes live only in `src/_data/cdn.js`. Self-host a file
-  only if we change its contents.
-- **Educational comments.** Daniel is learning Eleventy: explain non-obvious Eleventy/Nunjucks/Apache/Bootstrap choices
+- **Educational comments.** Daniel is learning Eleventy: explain non-obvious Eleventy/Nunjucks/Apache choices
   where they're made, in the style of the existing comment blocks. Keep comments true when the code changes.
-- Bootstrap 5.3 idioms: component CSS variables (`--bs-navbar-*`, `--bs-btn-*` …), `data-bs-theme`, utilities. No Sass.
-  Own classes and hooks start with `dd-`.
-- `src/_data/site.json` is the one config file. A new switch gets a `_comment_<key>` beside it and a row in the README.
-- Site-wide JS: one line in `SITE_WIDE_JS` (eleventy.config.js). Bundled scripts use `window.ddStore`, not `localStorage`.
-- Tabs for indentation (.editorconfig). Prettier never formats `.njk` (many aren't HTML: `.htaccess`, robots.txt) or `.md` (hand-formatted); both are in `.prettierignore`.
+- `src/_data/site.json` is the one config file. A new switch gets a `_comment_<key>` beside it.
+- Site-wide JS: one line in `SITE_WIDE_JS` (eleventy.config.js), in that order. Bundled scripts use `window.ddStore`, not `localStorage`.
+- Tabs for indentation (.editorconfig). Prettier never formats `.njk` (many aren't HTML: `.htaccess`, robots.txt) or `.md` (hand-formatted); both are in `.prettierignore`, and so are the scripts and styles that came from the prototype.
 
 ## Where files go
 
