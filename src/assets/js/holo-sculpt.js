@@ -516,7 +516,7 @@ lens(){const out=[];const R=(r,z,n,tone,s,w)=>{for(let i=0;i<n;i++){const a=rnd(
   return dust(out,1100)},
 logo(){const out=[],R=.52,r=.092,G=.46,ends=[-1,1].map(s=>[s*Math.sin(G)*R,.42+Math.cos(G)*R]);
   const arc=(x,y,z)=>{const X=x,Y=y-.42,a=Math.atan2(X,Y);if(Math.abs(a)<G)return Math.min(...ends.map(e=>H(x-e[0],y-e[1],z)))-r;return H(H(X,Y)-R,z)-r};
-  const f=(x,y,z)=>uni(uni(arc(x,y,z),cap(x,y,z,0,-.12,0,0,-1.06,0,r,r),.075),cap(x,y,z,-.42,-.66,0,.42,-.66,0,r,r),.075),pin=(x,y,z)=>cap(x,y,z,0,1.13,0,0,.565,0,r,r);
+  const f=(x,y,z)=>uni(uni(arc(x,y,z),cap(x,y,z,0,-.12,0,0,-1.06,0,r,r),.075),cap(x,y,z,-.42,-.55,0,.42,-.55,0,r,r),.075),pin=(x,y,z)=>cap(x,y,z,0,1.13,0,0,.565,0,r,r);
   cloud(out,f,15000,[-.66,.66,-1.18,1.06,-.14,.14],{tone:0,rings:.30,gap:.026,band:.04,size:.95});cloud(out,pin,3000,[-.13,.13,.44,1.25,-.13,.13],{tone:2,rings:.30,gap:.026,band:.04,size:.9});
   for(const R of[1.25,1.32])for(let i=0;i<560;i++){const a=rnd()*6.283;out.push(Math.cos(a)*R,-1.15,Math.sin(a)*R,0,1,0,6,rnd(),.9)}return dust(out,1300)}
 };

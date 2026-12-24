@@ -114,7 +114,7 @@ function overlay(dt){if(window.SMALL)return;
 
 /* ---------- depth: layers follow your gaze ---------- */
 let ex=0,ey=0,sentX=9,sentY=9;const deck=document.getElementById("deck");
-function depth(dt){if(window.SMALL)return;ex+=(lookX-ex)*Math.min(1,dt*5);ey+=(lookY-ey)*Math.min(1,dt*5);
+function depth(dt){if(window.SMALL)return;ex+=(lookX-ex)*Math.min(1,dt*5);ey+=(lookY-ey)*Math.min(1,dt*5);if(window.CITY)CITY.look(ex,ey);
   if(Math.abs(ex-sentX)>.003||Math.abs(ey-sentY)>.003){sentX=ex;sentY=ey;stage.style.setProperty("--px",ex.toFixed(3));stage.style.setProperty("--py",ey.toFixed(3));
     const r=deck.getBoundingClientRect(),k=S();deck.style.setProperty("--mx",((mx-r.left)/k|0)+"px");deck.style.setProperty("--my",((my-r.top)/k|0)+"px")}}
 

@@ -1,6 +1,7 @@
 {
 	"_comment": "Everything around the content: labels, Quick-Dial, the error cards, buffering ads and the screen that phones get. Keys called label are read aloud by screen readers and never shown.",
 	"sections": { "cover": "Cover", "featured": "Featured", "upgrades": "Upgrades" },
+	"boot": { "network": ["Opening eyes", "Searching", "9 networks, 0 trusted"] },
 	"away": "Still billing you",
 	"ad": {
 		"tag": "AD",

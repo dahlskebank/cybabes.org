@@ -87,6 +87,7 @@ const SITE_WIDE_JS = [
 	{ file: "legal.js" }, // Joi Yutani and the terms
 	{ file: "too-small.js" },
 	{ file: "knees.js" },
+	{ file: "boot.js" }, // the first three seconds
 	{ file: "start.js" },
 ];
 

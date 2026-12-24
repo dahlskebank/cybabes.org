@@ -11,6 +11,10 @@ Goes in the project as `docs/briefs/cybabes.md`.
   Joi Yutani. She opens from the word "legal" on the editors' card and at `/#legal`. She replaces Trish, by name too.
 - **24 Dec 2026, no class or id with "ad" in it.** Ad blockers hid the whole magazine. The ads are called `hype` in the code.
 - **24 Dec 2026, one copy per frame.** v15 copied every hologram on its own, which cost Firefox two thirds of its speed.
+- **24 Dec 2026, the city turns with you.** Swipe sideways and it pans, near houses more than far ones; a new card gives a nod.
+- **24 Dec 2026, the magazine boots into your view** (boot.js, three seconds, not with reduced motion). It is not a loading page: the text
+  can be read from the first second.
+- **24 Dec 2026, the crossbar of the logo hologram** sits at y = -0.55.
 - The repo is public. The local domain is `cybabes.org`.
 
 ## What this is

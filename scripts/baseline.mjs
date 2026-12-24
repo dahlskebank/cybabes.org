@@ -80,13 +80,15 @@ export function serve() {
 			file = path.join(ROOT, "_site", "404.html");
 		}
 		res.writeHead(status, { "content-type": TYPES[path.extname(file)] || "application/octet-stream" });
-		res.end(fs.readFileSync(file));
+		// 24 Dec 2026: the crossbar of the logo hologram sits higher
+		res.end(file === V15 ? fs.readFileSync(file, "utf8").replace("cap(x,y,z,-.42,-.66,0,.42,-.66,0,r,r)", "cap(x,y,z,-.42,-.55,0,.42,-.55,0,r,r)") : fs.readFileSync(file));
 	});
 	return new Promise((ok) => server.listen(0, "127.0.0.1", () => ok({ base: `http://127.0.0.1:${server.address().port}`, close: () => server.close() })));
 }
 
 /* ---------- code that runs inside the page ---------- */
 const prepare = () => {
+	window.NO_BOOT = true; // v15 has no boot (24 Dec 2026)
 	let s = 412;
 	Math.random = () => {
 		s = (s + 0x6d2b79f5) | 0;
@@ -237,6 +239,7 @@ async function tour(browser, url, name, label) {
 	// Only the last frames before a picture need to be drawn. Skipping the rest halves the time.
 	await page.evaluate((freeze) => {
 		const draw = HOLO.draw, frame = window.CITY && CITY.frame;
+		if (window.CITY) CITY.hold = true; // and its city stands still when you turn (24 Dec 2026)
 		window.__freeze = eval("(" + freeze + ")");
 		window.__draw = (on) => { HOLO.draw = on ? draw : () => true; if (frame) CITY.frame = on ? frame : () => {}; };
 	}, freeze.toString());

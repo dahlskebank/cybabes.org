@@ -62,7 +62,7 @@ function goSec(i,dir){
   if(locked)return;
   const n=((i%secs.length)+secs.length)%secs.length; /* infinite loop */
   if(n===CY.si)return;
-  SND.swipe("x",dir);SND.mood(n);
+  SND.swipe("x",dir);SND.mood(n);if(window.CITY)CITY.turn(dir);
   locked=true;
   const old=secs[CY.si];
   old.classList.remove("active");
@@ -102,7 +102,7 @@ function goCard(i,dir){
   const n=((i%cards.length)+cards.length)%cards.length; /* loops through the ad */
   if(n===cardPos[CY.si])return;
   if(dir===undefined)dir=n>cardPos[CY.si]?1:-1;
-  SND.swipe("y",dir);
+  SND.swipe("y",dir);if(window.CITY)CITY.nod(dir);
   locked=true;
   const old=cards[cardPos[CY.si]];
   old.classList.remove("active");

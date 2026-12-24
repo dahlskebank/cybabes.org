@@ -155,8 +155,8 @@ async function holograms(is, p) {
 	is(await wait((n) => n.every((x) => HOLO.has(x)), ALL), true);
 	is(await wait(() => HOLO_VIEWS.filter((v) => v.shown && !v.card && !v.big).length === 11 && HOLO_VIEWS.some((v) => v.card && v.name === "vanta" && v.shown)), true);
 	await sleep(1500);
-	// more than nothing on every canvas that says it is drawn
-	is(await p.evaluate(() => HOLO_VIEWS.filter((v) => v.shown).filter((v) => { const d = v.ctx.getImageData(0, 0, v.w, v.h).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 8) n++; return n < 50; }).map((v) => v.name).join()), "");
+	// more than nothing on every canvas that says it is drawn, except an ad that is just dissolving or forming
+	is(await p.evaluate(() => HOLO_VIEWS.filter((v) => v.shown && !v.dying && v.born && performance.now() / 1000 - v.born > 1.6).filter((v) => { const d = v.ctx.getImageData(0, 0, v.w, v.h).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 8) n++; return n < 50; }).map((v) => v.name).join()), "");
 	is(p.errors.join(), "");
 }
 

@@ -3,4 +3,6 @@
 /* is this screen big enough for a magazine? Touch screens need more, a mouse can hit smaller things */
 window.TINY=()=>{const s=Math.min(innerWidth/1280,innerHeight/800);return!window.SQUINT&&(location.hash==="#small"||s<.42||(s<.66&&matchMedia("(pointer:coarse)").matches))};
 window.SMALL=TINY();document.documentElement.classList.toggle("tiny",SMALL);
+/* the magazine boots into your view (boot.js). The class must be here before the first picture, or everything shows for a blink */
+if(!SMALL&&!window.NO_BOOT&&location.hash!=="#legal"&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("boot");
 </script>

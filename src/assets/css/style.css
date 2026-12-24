@@ -807,3 +807,23 @@ h1,h2,.coverline,blockquote,.big1,.big2,.big3,.hype-h1,.hype-h2,.kicker,.t-h{tex
 #joi-yes{background:linear-gradient(100deg,#ff2d95,#7b2cff);border:0;box-shadow:0 0 24px rgba(255,45,149,.5)}
 #joi-no{background:none;border:1px solid #ff9be0;color:#ffc9ef!important}#joi-no:hover{background:#ff9be0;color:#12030b!important}
 #joi-network{position:absolute;left:450px;width:380px;bottom:6px;text-align:center;font:12px/16px var(--mono);letter-spacing:.08em;color:#c274ff;z-index:3}#joi-network a{text-decoration:none;padding:3px 5px}#joi-network a:hover{text-shadow:0 0 10px #ff8fdc}
+
+/* ============================================================
+   BOOT: the first three seconds (boot.js). Only opacity and clipping, so nothing moves
+   ============================================================ */
+#boot{position:absolute;inset:0;width:100%;height:100%;z-index:88;pointer-events:none;overflow:visible;animation:boot-out .7s 2.2s both}
+#boot path{fill:none;stroke:#24e0ff;stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px #24e0ff);animation:boot-draw .62s cubic-bezier(.5,0,.2,1) both}
+#boot path.big{stroke:#ff2d95;stroke-width:1.6;filter:drop-shadow(0 0 5px #ff2d95);animation-duration:.95s}
+@keyframes boot-draw{to{stroke-dashoffset:0}}
+@keyframes boot-out{to{opacity:0}}
+/* a box switches on: a first try, a dip, and there it is */
+@keyframes boot-on{0%{opacity:0}35%{opacity:.55}50%{opacity:.18}100%{opacity:1}}
+@keyframes boot-wipe{from{opacity:0;clip-path:inset(-20px 100% -20px -20px)}to{opacity:1;clip-path:inset(-20px -60px -20px -20px)}}
+.boot .hype{animation:boot-on .5s calc(.62s + var(--n,0)*.095s) backwards}
+.boot #viewport{animation:boot-on .55s .16s backwards}
+.boot .sec.active .cardf.active>:not(.media,.scrim,.wire){animation:boot-wipe .5s .34s cubic-bezier(.3,.7,.2,1) backwards}
+.boot .sec.active .cardf.active>:nth-child(n+4){animation-delay:.44s}.boot .sec.active .cardf.active>:nth-child(n+5){animation-delay:.54s}.boot .sec.active .cardf.active>:nth-child(n+7){animation-delay:.66s}.boot .sec.active .cardf.active>:nth-child(n+8){animation-delay:.95s}
+.boot #ticker{animation:boot-on .7s 1.5s backwards}
+.boot #hud>*{animation:boot-on .45s .5s backwards}.boot #pager{animation-delay:.75s}.boot #hud>.warn{animation-delay:.2s}.boot #tab{animation-delay:1.25s}.boot #audio{animation-delay:1.45s}.boot #clock{animation-delay:1.65s}
+.boot #batt-fill{transform-origin:0 50%;animation:boot-fill 1.1s .1s ease-out backwards}
+@keyframes boot-fill{from{transform:scaleX(0)}}
