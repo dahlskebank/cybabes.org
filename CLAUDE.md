@@ -8,6 +8,8 @@ with film and game references. Every picture and sound is made by code: no image
 - **The brief is docs/briefs/cybabes.md. Read it first.** The rule that matters: move the prototype, don't rewrite it.
   `docs/design/cybabes-v15.html` is the approved original; if anything disagrees with it, the prototype wins.
   Something that looks like a mistake probably isn't: see the table at the end of the brief.
+- **Never give a class, id or data attribute a name with `ad`, `ads`, `banner` or `sponsor` in it.** Real ad blockers hide such
+  elements by name (it blanked the whole site on 2026-12-24). The fake ads are called `hype`: `.hype`, `.hype-top`, `.hypecard`.
 - Where each joke comes from: docs/references.md. Daniel polishes all copy himself; don't rewrite it.
 - Local: Laragon serves `_site/` at `https://cybabes.org` (hosts file). So on Daniel's machine that address is never the live site.
 - `noindexSite` stays `true` until Daniel says otherwise.

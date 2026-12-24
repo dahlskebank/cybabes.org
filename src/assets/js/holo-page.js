@@ -138,10 +138,10 @@ function depth(dt){if(window.SMALL)return;ex+=(lookX-ex)*Math.min(1,dt*5);ey+=(l
     const r=deck.getBoundingClientRect(),k=S();deck.style.setProperty("--mx",((mx-r.left)/k|0)+"px");deck.style.setProperty("--my",((my-r.top)/k|0)+"px")}}
 
 /* ---------- reticle: brackets lock on to what you aim at ---------- */
-const lock=document.getElementById("lock"),/* the popups are too old: the reticle does not know what they are */AIM=".ad-x,.ad,.qd-node,button,.sdot,.cdot,#hud-logo,.facts a";let aim=null;
+const lock=document.getElementById("lock"),/* the popups are too old: the reticle does not know what they are */AIM=".hype-x,.hype,.qd-node,button,.sdot,.cdot,#hud-logo,.facts a";let aim=null;
 function lockOn(el){if(el===aim)return;aim=el;if(!el){lock.classList.remove("on");return}SND.tick();place();lock.classList.add("on")}
-function place(){if(!aim)return;if(!aim.isConnected){lockOn(null);return}const r=aim.getBoundingClientRect(),q=stage.getBoundingClientRect(),k=S(),g=aim.classList.contains("ad")?-3:3,co=aim.closest(".ad");
-  lock.style.width=r.width/k+g*2+"px";lock.style.height=r.height/k+g*2+"px";lock.style.transform=`translate(${(r.left-q.left)/k-g}px,${(r.top-q.top)/k-g}px)`;lock.style.color=aim.matches(".ad-x,.px")?"#ff3b3b":co?`rgb(${getComputedStyle(co).getPropertyValue("--g")})`:"#24e0ff"}
+function place(){if(!aim)return;if(!aim.isConnected){lockOn(null);return}const r=aim.getBoundingClientRect(),q=stage.getBoundingClientRect(),k=S(),g=aim.classList.contains("hype")?-3:3,co=aim.closest(".hype");
+  lock.style.width=r.width/k+g*2+"px";lock.style.height=r.height/k+g*2+"px";lock.style.transform=`translate(${(r.left-q.left)/k-g}px,${(r.top-q.top)/k-g}px)`;lock.style.color=aim.matches(".hype-x,.px")?"#ff3b3b":co?`rgb(${getComputedStyle(co).getPropertyValue("--g")})`:"#24e0ff"}
 addEventListener("pointerover",e=>{if(e.pointerType==="touch")return;lockOn(e.target.closest?e.target.closest(AIM):null)},{passive:true});
 
 /* ---------- spec lines: the words point at the body ---------- */

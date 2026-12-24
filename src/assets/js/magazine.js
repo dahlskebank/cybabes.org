@@ -78,14 +78,14 @@ const BILL=window.BILL=(()=>{
 const ACS_LOGO=`<svg xmlns="http://www.w3.org/2000/svg" class="acs-logo" aria-hidden="true" viewBox="0 0 339.4 339.4" enable-background="new 0 0 339.359 339.359" xml:space="preserve"><path fill="#FF7800" d="M240 0H99.4L0 99.4v140.6l99.4 99.4h140.6l63.5-63.5v63.5h35.9v-99.4V169.7 99.4L240 0zM302.2 224.6l-77.6 77.6H114.8l-77.6-77.6V114.8l77.6-77.6h109.7l77.6 77.6v54.9V224.6z"/><polygon fill="#FF7800" points="207 259.8 132.3 259.8 79.5 207 79.5 132.3 132.3 79.5 207 79.5 259.8 132.3 295.2 117.7 221.7 44.2 117.7 44.2 44.2 117.7 44.2 221.7 117.7 295.2 221.7 295.2 295.2 221.7 259.8 207 "/><polygon fill="#FF7800" points="175.4 150.8 175.3 150.8 120.9 150.8 142.7 128.3 149.6 121.3 189.7 121.3 204.1 86.7 135.3 86.7 113.7 108.3 86.7 134.9 86.7 150.8 86.7 186.2 86.7 188.6 164.6 188.6 164.6 188.6 219.1 188.6 197.3 211.1 190.3 218 150.3 218 135.9 252.7 204.7 252.7 226.3 231.1 253.3 204.5 253.3 188.6 253.3 153.2 253.3 150.8 "/></svg>`;
 /* 8 companies: 1 wide + 2 tall ads each. Every ad has one format only. */
 const COMPANIES={
-  acs:{name:"Alpha Consumer Services",cls:"ad-acs"},
-  wt:{name:"Weyland-Tyrell",cls:"ad-gradient-anim"},
-  serif:{name:"Serif Enterprises",cls:"ad-serif"},
-  union:{name:"The Union",cls:"ad-red"},
-  derma:{name:"DermaTrue™",cls:"ad-pink"},
-  brawn:{name:"Brawnoil",cls:"ad-brawn"},
-  ghost:{name:"Ghost & Shell",cls:"ad-cyan"},
-  mnem:{name:"Mnemonic Storage",cls:"ad-mnem"},
+  acs:{name:"Alpha Consumer Services",cls:"hype-acs"},
+  wt:{name:"Weyland-Tyrell",cls:"hype-gradient-anim"},
+  serif:{name:"Serif Enterprises",cls:"hype-serif"},
+  union:{name:"The Union",cls:"hype-red"},
+  derma:{name:"DermaTrue™",cls:"hype-pink"},
+  brawn:{name:"Brawnoil",cls:"hype-brawn"},
+  ghost:{name:"Ghost & Shell",cls:"hype-cyan"},
+  mnem:{name:"Mnemonic Storage",cls:"hype-mnem"},
 };
 const ADS=[
   {co:"acs",fmt:"wide",lay:"right",h:"We provide everything",re:"Thank you for complying",s:"Including this ad",cta:"Comply"},
@@ -114,25 +114,25 @@ const ADS=[
   {co:"mnem",fmt:"tall",lay:"top",h:"Nose bleed?",re:"Tilt your head back",s:"That means it's full",cta:"Go to 160 GB"},
 ];
 function adHTML(a){
-  return `<div class="ad-inner">${a.co==="acs"?ACS_LOGO:""}<div class="ad-co${COMPANIES[a.co].name.length>18?" long":""}">${COMPANIES[a.co].name}</div><div class="ad-copy"><div class="ad-h1">${a.h}</div><div class="ad-h2">${a.s}</div><div class="ad-h1 ad-re" aria-hidden="true">${a.re}</div></div><div class="ad-cta${a.cta.length>18?" long":""}">${a.cta}</div></div>`+
-    (a.mq?`<div class="ad-marquee"><span>${a.mq.repeat(2)}</span></div>`:"");
+  return `<div class="hype-inner">${a.co==="acs"?ACS_LOGO:""}<div class="hype-co${COMPANIES[a.co].name.length>18?" long":""}">${COMPANIES[a.co].name}</div><div class="hype-copy"><div class="hype-h1">${a.h}</div><div class="hype-h2">${a.s}</div><div class="hype-h1 hype-re" aria-hidden="true">${a.re}</div></div><div class="hype-cta${a.cta.length>18?" long":""}">${a.cta}</div></div>`+
+    (a.mq?`<div class="hype-marquee"><span>${a.mq.repeat(2)}</span></div>`:"");
 }
 /* between two ads a slot thinks about you for a while */
 const GAPS=["Choosing what you want","Reading your mood","Asking your fridge","Raising the price","Weighing your wallet","Noticing you noticed"];
 function gapHTML(){
-  if(Math.random()<.3)return `<div class="ad-inner" data-owe="1"><div class="ad-co">Ad slot</div><div class="ad-h1">This space is for rent</div><div class="buf"><i></i></div><div class="ad-h2">You looked. You owe ¤0.05</div></div>`;
-  return `<div class="ad-inner"><div class="ad-co">Buffering ad</div><div class="ad-h1">${GAPS[Math.floor(Math.random()*GAPS.length)]}</div><div class="buf"><i></i></div><div class="ad-h2">Skip ad in 5</div></div>`;
+  if(Math.random()<.3)return `<div class="hype-inner" data-owe="1"><div class="hype-co">Ad slot</div><div class="hype-h1">This space is for rent</div><div class="buf"><i></i></div><div class="hype-h2">You looked. You owe ¤0.05</div></div>`;
+  return `<div class="hype-inner"><div class="hype-co">Buffering ad</div><div class="hype-h1">${GAPS[Math.floor(Math.random()*GAPS.length)]}</div><div class="buf"><i></i></div><div class="hype-h2">Skip ad in 5</div></div>`;
 }
 const HUES={acs:[255,122,20],wt:[214,96,255],serif:[226,172,64],union:[255,48,62],derma:[255,64,168],brawn:[150,240,20],ghost:[36,200,255],mnem:[92,124,255]};
 function think(s){
   s.busy=true;HoloAd.drop(s.holo);SND.dust();
   setTimeout(()=>{
-    s.ad=null;s.el.className="ad "+s.fmt+" gap";const c=s.el.querySelector(".ad-content");c.innerHTML=gapHTML();HoloAd.load(s.holo);
+    s.ad=null;s.el.className="hype "+s.fmt+" gap";const c=s.el.querySelector(".hype-content");c.innerHTML=gapHTML();HoloAd.load(s.holo);
     /* the countdown counts the wrong way */
-    const box=c.firstElementChild,line=c.querySelector(".ad-h2"),owe=box.dataset.owe;let n=owe?1:5;const t=setInterval(()=>{n++;if(owe)BILL.add("gap");line.textContent=owe?"You looked. You owe ¤"+(n*.05).toFixed(2):"Skip ad in "+n},900);
+    const box=c.firstElementChild,line=c.querySelector(".hype-h2"),owe=box.dataset.owe;let n=owe?1:5;const t=setInterval(()=>{n++;if(owe)BILL.add("gap");line.textContent=owe?"You looked. You owe ¤"+(n*.05).toFixed(2):"Skip ad in "+n},900);
     /* an auction: grey while they bid, then the box slowly takes the winner's colour */
     setTimeout(()=>{s.next=pickAd(s);const co=s.next.co,a=[138,142,158],b=HUES[co],t0=performance.now();HoloAd.bid(s.holo,co);
-      const who=c.querySelector(".ad-co");if(who&&!owe){who.textContent="Sold"}
+      const who=c.querySelector(".hype-co");if(who&&!owe){who.textContent="Sold"}
       const m=setInterval(()=>{const q=Math.min(1,(performance.now()-t0)/1500);s.el.style.setProperty("--g",a.map((v,i)=>Math.round(v+(b[i]-v)*q)).join(","));if(q===1)clearInterval(m)},60)},2100);
     setTimeout(()=>HoloAd.drop(s.holo),3900);
     setTimeout(()=>{clearInterval(t);showAd(s)},4500);
@@ -145,7 +145,8 @@ function pickAd(slot){
   /* never the same ad twice on screen, never the same company twice in one format, and never next to itself in the other */
   const has=o=>o.ad||o.next,taken=slots.filter(o=>o!==slot&&has(o)&&(o.fmt===slot.fmt||touch(o,slot))).map(o=>has(o).co);
   const huge=slots.filter(o=>o!==slot&&has(o)&&has(o).lay==="max").length;                 /* at most two huge logos at a time */
-  const fits=ADS.filter(a=>a.fmt===slot.fmt&&a!==slot.ad&&!taken.includes(a.co)),calm=fits.filter(a=>a.lay!=="max"||huge<2),free=calm.length?calm:fits;
+  /* a blocker can hide the boxes: then they all lie on top of each other and every company looks taken. Any ad will do */
+  const same=ADS.filter(a=>a.fmt===slot.fmt&&a!==slot.ad),left=same.filter(a=>!taken.includes(a.co)),fits=left.length?left:same,calm=fits.filter(a=>a.lay!=="max"||huge<2),free=calm.length?calm:fits;
   /* neighbours should not share a layout */
   const i=slots.indexOf(slot),near=[slots[i-1],slots[i+1]].filter(o=>o&&o.ad&&o.fmt===slot.fmt&&o.el.parentNode===slot.el.parentNode).map(o=>o.ad.lay),best=free.filter(a=>!near.includes(a.lay));
   /* 11 boxes and 8 companies: some are on screen twice. Then the one furthest away is the best choice */
@@ -153,24 +154,24 @@ function pickAd(slot){
   const all=best.length?best:free,wide=all.filter(a=>far(a)>W*.42),from=wide.length?wide:all;return from[Math.floor(Math.random()*from.length)];
 }
 function paint(s,cls,html){
-  s.el.className="ad "+s.fmt+" "+cls+(s.ad?" lay-"+s.ad.lay:"");
-  s.el.querySelector(".ad-content").innerHTML=html;
+  s.el.className="hype "+s.fmt+" "+cls+(s.ad?" lay-"+s.ad.lay:"");
+  s.el.querySelector(".hype-content").innerHTML=html;
 }
 function showAd(s){s.ad=s.next||pickAd(s);s.next=null;s.el.style.removeProperty("--g");paint(s,COMPANIES[s.ad.co].cls,adHTML(s.ad));s.el.dataset.co=s.ad.co;s.busy=false;HoloAd.show(s.holo,s.ad.co,s.ad.lay,s.fmt);const b=s.el.getBoundingClientRect(),q=stage.getBoundingClientRect();SND.land(s.ad.co,((b.left+b.width/2-q.left)/q.width*2-1)*.75)}
 /* click an ad and it answers back */
-function reply(s){if(s.busy||!s.ad)return;s.busy=true;const a=s.ad;for(const id of a.bill||[])BILL.add(id);SND.jingle(a.co);HoloAd.poke(s.holo);const re=s.el.querySelector(".ad-re"),cta=s.el.querySelector(".ad-cta");re.style.fontSize="";FIT(re,parseFloat(getComputedStyle(re).fontSize),8.5);{const c=getComputedStyle(cta);[cta.style.width,cta.style.height]=[c.width,c.height]}s.el.classList.add("told");re.removeAttribute("aria-hidden");cta.textContent="OK";
+function reply(s){if(s.busy||!s.ad)return;s.busy=true;const a=s.ad;for(const id of a.bill||[])BILL.add(id);SND.jingle(a.co);HoloAd.poke(s.holo);const re=s.el.querySelector(".hype-re"),cta=s.el.querySelector(".hype-cta");re.style.fontSize="";FIT(re,parseFloat(getComputedStyle(re).fontSize),8.5);{const c=getComputedStyle(cta);[cta.style.width,cta.style.height]=[c.width,c.height]}s.el.classList.add("told");re.removeAttribute("aria-hidden");cta.textContent="OK";
   setTimeout(()=>{if(s.ad===a&&s.busy){s.busy=false;paint(s,COMPANIES[a.co].cls,adHTML(a))}},2800)}
 function makeSlot(container,fmt){
   const el=document.createElement("div");
   el.tabIndex=0;
-  el.innerHTML=`<div class="ad-body"><span class="ad-tag">AD</span><span class="ad-x" role="button" aria-label="Close ad (do not)">×</span><div class="ad-content"></div></div>`;
+  el.innerHTML=`<div class="hype-body"><span class="hype-tag">AD</span><span class="hype-x" role="button" aria-label="Close ad (do not)">×</span><div class="hype-content"></div></div>`;
   container.appendChild(el);
-  const s={el,fmt,ad:null,holo:HoloAd.attach(el.querySelector(".ad-body"))};
+  const s={el,fmt,ad:null,holo:HoloAd.attach(el.querySelector(".hype-body"))};
   slots.push(s);showAd(s);
-  el.querySelector(".ad-x").addEventListener("click",e=>{e.stopPropagation();if(s.ad)TELL("READER CLOSED AN AD. "+COMPANIES[s.ad.co].name.toUpperCase()+" ▲4%");cascade(e)});
+  el.querySelector(".hype-x").addEventListener("click",e=>{e.stopPropagation();if(s.ad)TELL("READER CLOSED AN AD. "+COMPANIES[s.ad.co].name.toUpperCase()+" ▲4%");cascade(e)});
   el.addEventListener("click",()=>reply(s));el.addEventListener("keydown",e=>{if(e.key==="Enter")reply(s)});
 }
-for(let i=0;i<5;i++)makeSlot(document.getElementById("ad-top"),"wide");
+for(let i=0;i<5;i++)makeSlot(document.getElementById("hype-top"),"wide");
 for(let i=0;i<3;i++)makeSlot(document.getElementById("rail-left"),"tall");
 for(let i=0;i<3;i++)makeSlot(document.getElementById("rail-right"),"tall");
 /* one ad changes at a time, never the one you are looking at */
@@ -343,7 +344,7 @@ function buildCardDots(){
   cardDots.innerHTML="";
   cardsOf[si].forEach((c,i)=>{
     const d=document.createElement("div");
-    d.className="cdot"+(c.dataset.ad!==undefined?" adot":"")+(i===cardPos[si]?" on":"");
+    d.className="cdot"+(c.dataset.hype!==undefined?" hypedot":"")+(i===cardPos[si]?" on":"");
     d.tabIndex=0;d.setAttribute("role","button");
     d.setAttribute("aria-label","Card "+(i+1));
     d.addEventListener("click",()=>goCard(i));
@@ -353,7 +354,7 @@ function buildCardDots(){
 function updateLabel(){
   sdots.forEach((d,i)=>d.classList.toggle("on",i===si));
   const total=cardsOf[si].length,cur=cardPos[si];
-  const isAd=cardsOf[si][cur].dataset.ad!==undefined;
+  const isAd=cardsOf[si][cur].dataset.hype!==undefined;
   posLabel.innerHTML=`<b>${secs[si].dataset.title}</b><span>${isAd?"SPONSOR":"CARD "+(cur+1)+"/"+(total-1)}</span>`;if(window.CARD)CARD();
 }
 function showCard(){
@@ -449,7 +450,7 @@ const prevCard=()=>goCard(cardPos[si]-1,-1);
 /* mouse-drag swipe (desktop): drag anywhere on the content to swipe */
 let mx=null,my=null,dragging=false;
 window.addEventListener("mousedown",e=>{
-  if(e.target.closest(".ad,.popup,#hud,#qd,#toast,#bill,button,a"))return;
+  if(e.target.closest(".hype,.popup,#hud,#qd,#toast,#bill,button,a"))return;
   mx=e.clientX;my=e.clientY;dragging=true;
 });
 window.addEventListener("mouseup",e=>{
@@ -594,7 +595,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){gone=perfo
 /* once you have upgraded, every blink counts */
 let blinks=0;window.BLINKS=()=>{if(!blinks)blinks=setInterval(()=>{if(!document.hidden)BILL.add("blink")},4000)};
 /* a mouse click should not leave a keyboard outline behind */
-addEventListener("click",e=>{if(e.detail>0){const b=e.target.closest&&e.target.closest("button,.sdot,.cdot,.ad");if(b)b.blur()}});
+addEventListener("click",e=>{if(e.detail>0){const b=e.target.closest&&e.target.closest("button,.sdot,.cdot,.hype");if(b)b.blur()}});
 addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches(".sdot,.cdot"))e.target.click()});
 document.getElementById("audio").addEventListener("click",()=>setTimeout(()=>{if(/OFF/.test(document.getElementById("audio").textContent))TELL("READER TURNED OFF THE SOUND. WE CAN STILL HEAR READER")},50));
 ONCARD();
