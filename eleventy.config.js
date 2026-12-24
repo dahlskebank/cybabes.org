@@ -57,16 +57,34 @@ const { loadSiteData } = require("./scripts/site-data");
  *  `when` (optional) decides from site.json whether the file goes
  *  into the bundle. No file needs it today.
  *
- *  The order is the prototype's order. The first two files each make
- *  one global (HOLO, CITY); sound.js makes SND; holo-page.js needs
- *  HOLO and makes HoloAd; magazine.js needs all of them.
+ *  The order is the prototype's order, and it matters:
+ *    - holo-render.js, city.js and sound.js make HOLO, CITY and SND;
+ *    - holo-page.js needs HOLO and makes HoloAd;
+ *    - stage.js makes CY, the object the rest of the files share;
+ *    - start.js is last: it may open an error card.
+ *
+ *  holo-sculpt.js is NOT here: it runs as a Web Worker, and a worker
+ *  must be a file of its own (see magazine.njk).
  * ---------------------------------------------------------- */
 const SITE_WIDE_JS = [
 	{ file: "holo-render.js" }, // draws the holograms (WebGL2)
 	{ file: "city.js" }, // the rainy city behind the page (WebGL2)
 	{ file: "sound.js" }, // every sound (Web Audio)
-	{ file: "holo-page.js" }, // which hologram goes where, and the main loop
-	{ file: "magazine.js" }, // everything else: tab, ads, ticker, cards …
+	{ file: "holo-page.js" }, // which hologram goes where, the mouse, the main loop
+	{ file: "stage.js" }, // scaling, and what the files below share (CY)
+	{ file: "bill.js" }, // the tab and its receipt
+	{ file: "ads.js" },
+	{ file: "ticker.js" },
+	{ file: "popups.js" },
+	{ file: "hud.js" }, // the status bar
+	{ file: "visionplus.js" },
+	{ file: "deck.js" }, // turning pages
+	{ file: "quick-dial.js" },
+	{ file: "errors.js" }, // the 404 and 403 cards
+	{ file: "reader.js" }, // what the magazine notices about you
+	{ file: "too-small.js" },
+	{ file: "knees.js" },
+	{ file: "start.js" },
 ];
 
 module.exports = function (eleventyConfig) {

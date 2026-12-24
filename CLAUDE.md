@@ -45,6 +45,10 @@ with film and game references. Every picture and sound is made by code: no image
   where they're made, in the style of the existing comment blocks. Keep comments true when the code changes.
 - `src/_data/site.json` is the one config file. A new switch gets a `_comment_<key>` beside it.
 - Site-wide JS: one line in `SITE_WIDE_JS` (eleventy.config.js), in that order. Bundled scripts use `window.ddStore`, not `localStorage`.
+- What the magazine's scripts share sits on `window.CY` (made in stage.js) or is one of the prototype's globals (`HOLO`, `CITY`, `SND`,
+  `HoloAd`, `BILL`, `TELL` …). Everything else is private to its file.
+- Copy from the WebGL canvas once per frame (`flush()` in holo-render.js). Firefox reads back the whole canvas for every copy:
+  one copy per hologram gave 44 fps, one per frame gives 120.
 - Tabs for indentation (.editorconfig). Prettier never formats `.njk` (many aren't HTML: `.htaccess`, robots.txt) or `.md` (hand-formatted); both are in `.prettierignore`, and so are the scripts and styles that came from the prototype.
 
 ## Where files go

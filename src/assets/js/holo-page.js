@@ -43,13 +43,15 @@ const views=[],now=()=>performance.now()/1000;
 let quality=1,stir=0,mx=-1e4,my=-1e4,lookX=0,lookY=0,tick=0,frames=0,since=now(),fps=0;
 
 /* ---------- sculpting happens in the background, so the page never freezes ---------- */
-const src=document.getElementById("holo-gen").textContent;
+const src=document.getElementById("holo-sculpt").src;let loading;
 function sculpt(names){
   const got=(n,d)=>HOLO.add(n,d);
-  try{const w=new Worker(URL.createObjectURL(new Blob([src+";onmessage=e=>{for(const n of e.data){const d=(OBJ[n]||CAST[n])();postMessage({n,d},[d.buffer])}close()}"],{type:"text/javascript"})));
+  try{const w=new Worker(src);
     w.onmessage=e=>got(e.data.n,e.data.d);w.onerror=e=>{e.preventDefault();here()};w.postMessage(names)}
   catch(err){here()}
-  function here(){const g=new Function(src+";return{OBJ,CAST}")();names.forEach((n,i)=>setTimeout(()=>got(n,(g.OBJ[n]||g.CAST[n])()),i*60))}
+  /* no workers here: load the same file as a normal script, once */
+  function here(){loading=loading||new Promise(r=>{const s=document.createElement("script");s.src=src;s.onload=r;document.head.append(s)});
+    loading.then(()=>names.forEach((n,i)=>setTimeout(()=>got(n,(SCULPT.OBJ[n]||SCULPT.CAST[n])()),i*60)))}
 }
 /* a phone only gets one figure. The rest is made when the real magazine opens */
 let woke=false;window.WAKE=()=>{if(woke||!ok)return;woke=true;sculpt(["loader","acs","pyramid","arm","heart","drop","ghost","shells","brain","mask","logo","knee","kseries","stem","case","eye","lens","mind","dahl"]);sculpt(window.SMALL&&HOLO.has("vanta")?["armitage"]:["vanta","armitage"]);sculpt(["dolly","motoko"])};
@@ -173,7 +175,7 @@ const meter=document.getElementById("clock"),qFps=document.getElementById("qd-fp
 addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F")&&!e.ctrlKey&&!e.metaKey){fpsOn=window.FPS_ON=!fpsOn;meter.classList.toggle("fps",fpsOn);if(fpsOn)showFps();else window.CLOCK()}});
 let prev=now(),start=now();
 function loop(){const t=now(),dt=Math.min(.05,t-prev);prev=t;tick++;frames++;stir*=Math.pow(.18,dt);
-  if(ok)views.forEach((v,i)=>render(v,t,i));overlay(dt);if(window.CITY)CITY.frame(t,quality);depth(dt);wires.forEach(w=>wire(w,t));if(aim&&tick%6===0)place();
+  if(ok){views.forEach((v,i)=>render(v,t,i));HOLO.flush()}overlay(dt);if(window.CITY)CITY.frame(t,quality);depth(dt);wires.forEach(w=>wire(w,t));if(aim&&tick%6===0)place();
   if(t-since>1.5){fps=frames/(t-since);frames=0;since=t;if(t-start>8&&!document.hidden){if(fps<38&&quality>.5)quality=Math.max(.5,quality*.82);else if(fps>57&&quality<1)quality=Math.min(1,quality*1.06)}
     if(fpsOn)showFps();if(qFps)qFps.textContent=Math.round(fps)+" FPS";if(window.SMALL)document.getElementById("sm-fps").textContent=Math.round(fps)+" FPS"}
   if(!(still&&t-start>12))requestAnimationFrame(loop);else setTimeout(loop,400)}

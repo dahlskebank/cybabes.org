@@ -188,10 +188,18 @@ function add(name,data){const vao=gl.createVertexArray(),b=gl.createBuffer();gl.
   let lo=1e9,hi=-1e9;for(let i=1;i<data.length;i+=9){lo=Math.min(lo,data[i]);hi=Math.max(hi,data[i])}
   meshes[name]={vao,n:data.length/9,lo,hi}}
 const cache={},rgb=h=>cache[h]||(cache[h]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255));
+/* One sheet for all holograms of a frame: draw() paints each on its own spot, flush() hands them out.
+   Firefox reads back the WHOLE WebGL canvas for every copy made from it, so it is copied once per frame, to a
+   plain 2D canvas, and the small canvases get their picture from there. The sheet is no bigger than it has to be */
+const sheet=document.createElement("canvas"),sc=sheet.getContext("2d");let jobs=[],X=0,Y=0,row=0;
+function flush(){if(!jobs.length)return;if(sheet.width!==cv.width||sheet.height!==cv.height){sheet.width=cv.width;sheet.height=cv.height}else sc.clearRect(0,0,sheet.width,sheet.height);sc.drawImage(cv,0,0);
+  for(const[ctx,x,y,w,h]of jobs){ctx.clearRect(0,0,w,h);ctx.drawImage(sheet,x,y,w,h,0,0,w,h)}jobs=[];X=Y=row=0}
+function spot(w,h){if(X+w>cv.width){X=0;Y+=row;row=0}
+  if(w>cv.width||Y+h>cv.height){const need=Y+h;flush();if(cv.width<w)cv.width=w;if(cv.height<need&&need<=4096)cv.height=need;else if(cv.height<h)cv.height=h} /* a new size empties the canvas, so hand out first */
+  const x=X,y=Y;X+=w;row=Math.max(row,h);return[x,y]}
 function draw(name,ctx,t,o){
   const m=meshes[name],w=ctx.canvas.width,h=ctx.canvas.height,kind=o.K||0;if(!m||!w||!h||!ready(kind))return false;U=progs[kind].U;gl.useProgram(progs[kind].pr);
-  if(cv.width<w)cv.width=w;if(cv.height<h)cv.height=h;
-  const y=cv.height-h;gl.viewport(0,y,w,h);gl.scissor(0,y,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindVertexArray(m.vao);
+  const[x,top]=spot(w,h),y=cv.height-top-h;gl.viewport(x,y,w,h);gl.scissor(x,y,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindVertexArray(m.vao);
   const f1=(k,v)=>gl.uniform1f(U[k],v),f3=(k,v)=>gl.uniform3fv(U[k],v);
   f1("T",t);f1("yaw",o.yaw||0);f1("pitch",o.pitch||0);f1("zoom",o.zoom||2);f1("asp",w/h);f1("sway",1);f1("F",o.F??1);f1("beat",o.beat||0);f1("fade",o.fade||0);f1("head",o.head||0);f1("HK",o.H?1:0);f1("S",o.S||0);
   f3("A",rgb(o.A));f3("B",rgb(o.B));f3("C",rgb(o.C||o.A));f3("D",rgb(o.D||o.A));f3("HC",rgb(o.H||o.B));f3("YC",rgb(o.Y||o.C||o.A));f3("LC",rgb(o.L||o.C||o.A));f3("off",o.off||[0,0,0]);f3("M",o.M||[9,9,0]);f3("R",o.R||[9,9,9]);gl.uniform2f(U.yr,m.lo,m.hi);gl.uniform2f(U.sh,o.sx||0,o.sy||0);
@@ -199,6 +207,6 @@ function draw(name,ctx,t,o){
   const n=Math.min(m.n,Math.max(4500,w*h*(o.dens||.62)))|0;
   f1("px",(o.px||1)*h/533*Math.sqrt(Math.min(2.2,m.n/n))*Math.min(1.7,Math.max(1,Math.sqrt(w*h*.16/m.n))));
   f1("glow",1);gl.drawArrays(gl.POINTS,0,n/3|0);f1("glow",0);gl.drawArrays(gl.POINTS,0,n);
-  ctx.clearRect(0,0,w,h);ctx.drawImage(cv,0,0,w,h,0,0,w,h);return true}
-return{start,add,draw,ready,progs,has:(n,k)=>!!meshes[n]&&(k===undefined||ready(k))}})();
+  jobs.push([ctx,x,top,w,h]);return true}
+return{start,add,draw,flush,ready,progs,has:(n,k)=>!!meshes[n]&&(k===undefined||ready(k))}})();
 

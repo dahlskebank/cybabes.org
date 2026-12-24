@@ -1,5 +1,10 @@
-{# The sculptures, straight from prototype v15. "raw" = Nunjucks leaves the braces inside alone. #}
-{% raw %}<script id="holo-gen" type="text/plain">
+/* The sculptures: builds the point clouds of all 23 holograms.
+   Normally a Web Worker (a background thread, started by holo-page.js), so the page never freezes.
+   Where workers fail, holo-page.js loads this same file as a normal script instead.
+   A point is 9 numbers: position (3), normal (3), tone, seed, size. The part number of moving parts
+   hides in the size (size + 10 * part). Random numbers are seeded per object, so every sculpture is the
+   same on every load: keep the order of calls inside an object. */
+(function(){
 /* ---------- seeded random: same sculpture on every load ---------- */
 let sd=1;const seed=n=>{sd=n>>>0};
 const rnd=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -501,4 +506,6 @@ const CAST={
   armitage:()=>babe({who:"armitage",hair:"long",eyes:true,smile:.034,seams:[],seed:33})
 };
 
-</script>{% endraw %}
+if(typeof document==="undefined")onmessage=e=>{for(const n of e.data){const d=(OBJ[n]||CAST[n])();postMessage({n,d},[d.buffer])}close()};
+else window.SCULPT={OBJ,CAST};
+})();
