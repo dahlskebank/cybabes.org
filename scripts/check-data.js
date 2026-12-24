@@ -71,6 +71,7 @@ if (!problems.length) {
 	if (!door) problems.push('editors.json, facts: no fact has "link": { "word": …, "to": "#legal" }. Nobody can reach the legal popup');
 	else if (!door.label.includes(door.link.word)) problems.push(`editors.json, facts: the label "${door.label}" does not contain the link word "${door.link.word}"`);
 	for (const c of legal.clauses) { filled(c, ["title", "text"], `legal.json, ${c.title}`); oneOf(c.side, ["left", "right"], `legal.json, ${c.title}, side`); if (!Array.isArray(c.point) || c.point.length !== 3) problems.push(`legal.json, ${c.title}: "point" must be three numbers`); }
+	if (!Array.isArray(bill.collected) || !bill.collected.length) problems.push('bill.json: "collected" needs at least one thing for The Union to take');
 	popups.forEach((p, i) => filled(p, ["title", "big", "text", "link"], `popups.json, popup ${i + 1}`));
 	ticker.feed.forEach((l, i) => { if (!(l.tag && (l.up || l.down)) && !l.news && !l.alert) problems.push(`ticker.json, feed, line ${i + 1}: needs tag + up, tag + down, news or alert`); });
 }

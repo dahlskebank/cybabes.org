@@ -1,6 +1,6 @@
 {
   "name": "cybabes-org",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "private": true,
   "description": "CYBABES, Chrome Culture Quarterly: a satirical magazine from 2077, made entirely of code",
   "engines": {

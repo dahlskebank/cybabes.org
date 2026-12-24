@@ -60,6 +60,17 @@ const CHECKS = {
 		// cover 4.99 + 20% tip = 5.99. Next time: 5.99 × 1.196 = 7.16, plus a new cover charge of 5.99
 		is(await text(q, "#tab"), "TAB ¤13.15");
 	},
+	async "tab: at the limit The Union collects, and takes something else next time"(is) {
+		const c = await browser.newContext(DESK);
+		for (const thing of ["a kidney", "your liver"]) {
+			const p = await open("/", { ctx: c }); await p.evaluate(() => { BILL.add("fees", 2e6); BILL.add("dollar"); document.getElementById("tab").click(); }); await sleep(2600);
+			is(await text(p, "#tab"), "TAB ¤999,999.99"); is(await text(p, ".b-sum"), "Everything");
+			await p.goto("about:blank"); await p.close();
+			const q = await open("/", { ctx: c }); await sleep(200); await q.evaluate(() => document.getElementById("tab").click()); await sleep(200);
+			is(await text(q, "#tab"), "TAB ¤5.99"); is(await q.evaluate((t) => document.getElementById("bill").textContent.includes("We took " + t), thing), true); is(q.errors.join(), "");
+			await q.goto("about:blank"); await q.close();
+		}
+	},
 	async "blocked storage: the magazine still works"(is) {
 		const p = await open("/", { before: () => Object.defineProperty(window, "localStorage", { get() { throw new DOMException("blocked", "SecurityError"); } }) });
 		await sleep(400); is(await card(p), "CYBABES"); is(p.errors.join(), "");

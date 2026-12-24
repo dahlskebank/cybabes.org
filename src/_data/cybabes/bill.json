@@ -1,11 +1,24 @@
 {
 	"_comment": [
 		"The tab. prices: what each thing is called on the receipt, and what it costs (per piece or per second). The keys are used by the scripts and in ads.json (bill).",
-		"tip = 0.2 is 20%. interest = per cent added to an unpaid tab at the next visit; the text of \"old\" mentions it too."
+		"tip = 0.2 is 20%. interest = per cent added to an unpaid tab at the next visit; the text of \"old\" mentions it too.",
+		"limit = what the receipt says at ¤999,999.99. Then The Union collects: the next visit starts from zero, and collected is what they took, one thing each time, from the top."
 	],
 	"tip": 0.2,
 	"interest": 19.6,
+	"limit": { "owe": "Everything", "said": "The Union knows where you live" },
+	"collected": [
+		"a kidney",
+		"your liver",
+		"an eye",
+		"a knee",
+		"the other kidney",
+		"your childhood",
+		"your heart ♥",
+		"nothing. You were empty"
+	],
 	"prices": {
+		"settled": { "text": "Debt settled. We took {thing}", "price": 0 },
 		"cover": { "text": "Cover charge", "price": 4.99 },
 		"old": { "text": "Left over from last time, plus 19.6%", "price": 0 },
 		"armitage": { "text": "Looking at Armitage, seconds", "price": 0.25 },
