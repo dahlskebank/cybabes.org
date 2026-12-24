@@ -39,6 +39,7 @@ Every word is in `src/_data/cybabes/`. Edit the JSON, save, and `npm run watch` 
 | `ads.json`, `companies.json`, `sponsors.json` | The 24 ads, who pays for them, and the full-page ads |
 | `ticker.json`, `popups.json` | The news belt and what it says about the reader, and the popups |
 | `bill.json`, `visionplus.json` | The tab with its prices, and the eyes that expire |
+| `legal.json` | The legal popup, by Joi Yutani. Its facts must be true: `npm run check:live` tests them |
 | `interface.json` | Status bar, Quick-Dial, 403, 404, buffering ads, too-small screen |
 | `holograms.json` | How each hologram looks and moves. Tuned by hand: change with care |
 

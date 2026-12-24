@@ -56,8 +56,17 @@ const self = args.includes("--self");
 /* v15 against itself differs in up to 11 of a million pixels: the graphics card rounds a point now and then */
 const NOISE = 50;
 
-/* Differences we made on purpose. v15's names on the left. */
+/* Differences made on purpose. v15's names on the left. */
 const RENAMED = { "ad-top": "hype-top" };
+/* What Daniel has changed since v15 was approved. It is done to v15 before the comparison, so the two should still
+   agree. New things that v15 doesn't have are left out of the measurement instead (NEW). */
+const NEW = "#joi"; // 24 Dec 2026: the legal popup
+const SINCE_V15 = () => {
+	// 24 Dec 2026: Trish became Joi Yutani, and "legal" opens the legal popup
+	const fact = [...document.querySelectorAll(".facts div")].find((d) => d.lastChild.textContent === "Trish, a licensed hologram");
+	fact.firstChild.innerHTML = 'Advice, <a href="#legal">legal</a>, HR';
+	fact.lastChild.textContent = "Joi Yutani, a licensed hologram";
+};
 
 /* ---------- a tiny web server: the site at /, v15 at /__v15 ---------- */
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json" };
@@ -126,10 +135,10 @@ const freeze = () => {
 		} catch (e) { /* an animation without an end */ }
 	}
 };
-const measure = (renamed) => {
+const measure = ([renamed, fresh]) => {
 	const where = (e) => {
 		let p = "";
-		for (; e && e !== document.body; e = e.parentElement) p = "/" + (e.id ? "#" + (Object.entries(renamed).find(([, n]) => n === e.id) || [e.id])[0] : e.tagName.toLowerCase() + ":" + [...e.parentElement.children].indexOf(e)) + p;
+		for (; e && e !== document.body; e = e.parentElement) p = "/" + (e.id ? "#" + (Object.entries(renamed).find(([, n]) => n === e.id) || [e.id])[0] : e.tagName.toLowerCase() + ":" + [...e.parentElement.children].filter((x) => !x.matches(fresh)).indexOf(e)) + p;
 		return p;
 	};
 	const styles = (e, pseudo) => {
@@ -147,6 +156,7 @@ const measure = (renamed) => {
 	const trim = (o) => o && Object.fromEntries(Object.entries(o).filter(([k, v]) => base[k] !== v));
 	const out = {};
 	for (const e of document.querySelectorAll("#city,#stage,#stage *,#small,#small *")) {
+		if (e.closest(fresh)) continue;
 		const r = e.getBoundingClientRect();
 		out[where(e)] = {
 			box: [r.left, r.top, r.width, r.height].map((v) => Math.round(v * 100) / 100),
@@ -217,6 +227,7 @@ async function tour(browser, url, name, label) {
 	page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 	await page.addInitScript(prepare);
 	await page.goto(url + (t.hash || ""));
+	if (url.endsWith("/__v15")) await page.evaluate(SINCE_V15);
 	await page.evaluate(() => document.fonts.ready);
 	// Asked from here, because the page's own timers stand still
 	for (let i = 0; !(await page.evaluate(allReady)); i++) {
@@ -240,7 +251,7 @@ async function tour(browser, url, name, label) {
 	const key = async (k, ms = 700) => { await page.keyboard.press(k); await run(ms); };
 	const snap = async (state) => {
 		await page.evaluate(freeze);
-		data[state] = await page.evaluate(measure, RENAMED);
+		data[state] = await page.evaluate(measure, [RENAMED, NEW]);
 		shots[state] = await page.screenshot({ path: path.join(OUT, `${state}-${label}.png`) });
 	};
 	try {

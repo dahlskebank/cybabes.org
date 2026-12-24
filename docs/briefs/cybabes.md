@@ -5,6 +5,14 @@ Goes in the project as `docs/briefs/cybabes.md`.
 
 **Before you write any code:** explore. Read this brief, the project's `CLAUDE.md` and `README.md`, `eleventy.config.js`, and the whole prototype. Open the prototype in Chrome and use it for five minutes: swipe, close an ad, open the tab, press 3, 4, M and F. Then write a short plan and show it to Daniel.
 
+## Changed since this was written
+
+- **24 Dec 2026, no legal page.** It is a popup in the style of Quick-Dial, without the angular frame, hosted by a new hologram:
+  Joi Yutani. She opens from the word "legal" on the editors' card and at `/#legal`. She replaces Trish, by name too.
+- **24 Dec 2026, no class or id with "ad" in it.** Ad blockers hid the whole magazine. The ads are called `hype` in the code.
+- **24 Dec 2026, one copy per frame.** v15 copied every hologram on its own, which cost Firefox two thirds of its speed.
+- The repo is public. The local domain is `cybabes.org`.
+
 ## What this is
 
 A satirical magazine from 2077, "CYBABES, Chrome Culture Quarterly": a one-page site framed by fake ads, packed with film and game references. Everything you see and hear is made by code. There are no images, videos or sound files.

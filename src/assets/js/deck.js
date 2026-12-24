@@ -134,7 +134,7 @@ const prevCard=()=>goCard(cardPos[CY.si]-1,-1);
 /* mouse-drag swipe (desktop): drag anywhere on the content to swipe */
 let mx=null,my=null,dragging=false;
 window.addEventListener("mousedown",e=>{
-  if(e.target.closest(".hype,.popup,#hud,#qd,#toast,#bill,button,a"))return;
+  if(e.target.closest(".hype,.popup,#hud,#qd,#joi,#toast,#bill,button,a"))return;
   mx=e.clientX;my=e.clientY;dragging=true;
 });
 window.addEventListener("mouseup",e=>{
@@ -148,6 +148,7 @@ window.addEventListener("mouseup",e=>{
 window.addEventListener("keydown",e=>{
   if(document.getElementById("qd").classList.contains("open")){
     if(e.key==="Escape")CY.closeQD();return;}
+  if(CY.legalOpen()){if(e.key==="Escape")CY.closeLegal();return}
   if(e.key==="4"){CY.showErr("404");return}if(e.key==="3"){CY.showErr("403");return}
   if(e.key==="Escape"&&BILL.open){BILL.show(false);return}if(e.key===" "&&e.target.matches&&e.target.matches("button"))return;
   if(CY.errNow){if(/^(Arrow|Page|Escape| )/.test(e.key))CY.hideErr();return}
@@ -161,7 +162,7 @@ window.addEventListener("keydown",e=>{
 /* wheel: deltaY = cards, deltaX (trackpads) = sections */
 let wl=false;
 window.addEventListener("wheel",e=>{
-  if(wl||CY.qd.classList.contains("open"))return;
+  if(wl||CY.qd.classList.contains("open")||CY.legalOpen())return;
   if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>14){
     wl=true;goSec(CY.si+(e.deltaX>0?1:-1),e.deltaX>0?1:-1);
   }else if(Math.abs(e.deltaY)>12){
@@ -174,7 +175,7 @@ window.addEventListener("wheel",e=>{
 let tx=null,tyy=null;
 window.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;tyy=e.touches[0].clientY},{passive:true});
 window.addEventListener("touchend",e=>{
-  if(tx===null)return;
+  if(tx===null||CY.legalOpen())return;
   const dx=tx-e.changedTouches[0].clientX,dy=tyy-e.changedTouches[0].clientY;
   if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>48)goSec(CY.si+(dx>0?1:-1),dx>0?1:-1);
   else if(Math.abs(dy)>48)dy>0?nextCard():prevCard();

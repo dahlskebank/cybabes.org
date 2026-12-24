@@ -772,3 +772,38 @@ h1,h2,.coverline,blockquote,.big1,.big2,.big3,.hype-h1,.hype-h2,.kicker,.t-h{tex
 #bill ol+.b-r{margin-top:7px}
 
 .holo-off .media.live .cap::before{content:"SIGNAL LOST. "}
+
+/* ============================================================
+   LEGAL: Joi Yutani. Like Quick-Dial the GUI steps back into the dark and she steps
+   forward. No frame: the angular one belongs to Quick-Dial alone
+   ============================================================ */
+#joi{position:absolute;inset:0;z-index:80;visibility:hidden;opacity:0;outline:0;transition:opacity .35s,visibility 0s .35s}
+#joi.open{visibility:visible;opacity:1;transition-delay:0s}
+#joi::before{content:"";position:absolute;inset:-900px -1400px;pointer-events:none;background:
+  radial-gradient(ellipse 560px 460px at 50% 50%,rgba(150,40,150,.42),transparent 100%),
+  radial-gradient(ellipse 1050px 700px at 50% 50%,rgba(12,3,24,.82) 30%,rgba(5,2,14,.50) 100%)}
+#joi canvas.holo{inset:auto;left:350px;top:104px;width:580px;height:560px;transition:transform .5s cubic-bezier(.2,.8,.2,1);-webkit-mask-image:linear-gradient(#000 82%,transparent 98%);mask-image:linear-gradient(#000 82%,transparent 98%)}
+#joi:not(.open) canvas.holo{transform:scale(.86)}
+#joi-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#joi-wires .w{fill:none;stroke:rgba(255,150,225,.30);stroke-width:1.2}
+#joi-wires .w.on{stroke:#ffb3e8;stroke-width:1.8;filter:drop-shadow(0 0 4px #ff5fc8)}
+#joi-wires .dot{fill:rgba(255,200,240,.65)}#joi-wires .dot.on{fill:none;stroke:#fff;stroke-width:1.6}
+#joi-head{position:absolute;left:0;right:0;top:34px;text-align:center}
+#joi-head p{font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#ff9be0}
+#joi-head h3{font:700 25px/1.15 var(--display);letter-spacing:.02em;text-transform:uppercase;color:#fff;margin:9px 0 8px;text-shadow:0 0 26px rgba(255,80,200,.9)}
+#joi-head .line{letter-spacing:.1em;color:#ffc02e}
+.clauses{position:absolute;top:166px;width:276px;display:flex;flex-direction:column;gap:18px;z-index:3}
+.clauses.left{left:58px}.clauses.right{right:58px}
+.clause{min-height:126px;padding:14px 16px;border:1px solid rgba(255,150,225,.30);background:linear-gradient(100deg,rgba(150,40,140,.30),rgba(14,8,34,.68));transition:border-color .25s,background .25s}
+.clause.on{border-color:#ff8fdc;background:linear-gradient(100deg,rgba(190,50,170,.44),rgba(14,8,34,.68))}
+.clause h4{font:11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#ff9be0;margin-bottom:7px}
+.clause p{font-size:15px;line-height:1.42;color:var(--ink);text-wrap:pretty}
+.clause .links{display:flex;gap:16px;margin-top:7px;font:12px var(--mono)}
+#joi a{color:#ffc9ef;text-underline-offset:3px}#joi a:hover{color:#fff}
+#joi-foot{position:absolute;left:0;right:0;bottom:34px;text-align:center;z-index:3}
+#joi-status{font:700 14px var(--display);text-transform:uppercase;color:#fff;min-height:20px;text-shadow:0 0 14px rgba(255,80,200,.9)}
+#joi-status.bad{color:#ffd37a;text-shadow:0 0 14px rgba(255,170,40,.8)}
+#joi .qd-btns{margin-top:11px}
+#joi-yes{background:linear-gradient(100deg,#ff2d95,#7b2cff);border:0;box-shadow:0 0 24px rgba(255,45,149,.5)}
+#joi-no{background:none;border:1px solid #ff9be0;color:#ffc9ef!important}#joi-no:hover{background:#ff9be0;color:#12030b!important}
+#joi .network{font:11px var(--mono);letter-spacing:.04em;color:#b9a6cf;margin-top:12px}#joi .network a{margin-left:14px}

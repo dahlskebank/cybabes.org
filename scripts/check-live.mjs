@@ -105,6 +105,33 @@ const CHECKS = {
 		const line = await p.evaluate(() => [...document.querySelectorAll("#bill li")].map((l) => l.textContent).find((l) => l.startsWith("Being somewhere else")) || "no such line");
 		is(/seconds × [34]/.test(line) || line, true); // 3.2 seconds, or 4 on a busy computer
 	},
+	async "legal: opens from the editors' card, holds the keyboard, and closes again"(is) {
+		const p = await open(); await sleep(300);
+		const legal = () => p.evaluate(() => document.getElementById("joi").classList.contains("open"));
+		is(await p.evaluate(() => HOLO.has("joi")), false); // she is not made for people who never get there
+		await p.keyboard.press("ArrowDown"); await sleep(700);
+		await p.click(".facts a[href='#legal']"); await sleep(500); is(await legal(), true);
+		await p.mouse.wheel(0, 300); await p.keyboard.press("ArrowRight"); await sleep(800); is(await card(p), "Welcome Back, Chassis-Holders");
+		const seen = new Set(); for (let i = 0; i < 12; i++) { await p.keyboard.press("Tab"); seen.add(await p.evaluate(() => document.activeElement.closest("#joi") ? "in" : document.activeElement === document.body ? "browser" : "out")); }
+		is(seen.has("out"), false);
+		await p.click("#joi-no"); is(await legal(), true); is(await text(p, "#joi-status") !== "By reading this, you have read it", true);
+		for (let i = 0; i < 150 && !(await p.evaluate(() => HOLO_VIEWS.some((v) => v.name === "joi" && v.shown))); i++) await sleep(100);
+		is(await p.evaluate(() => document.querySelectorAll("#joi-wires .w[d]").length), 6);
+		await p.keyboard.press("Escape"); await sleep(500); is(await legal(), false);
+		is(await p.evaluate(() => location.hash + "|" + document.documentElement.scrollTop + document.getElementById("stage").scrollTop + document.getElementById("viewport").scrollTop), "|000");
+		await p.keyboard.press("ArrowRight"); await sleep(700); is(await card(p), "Vanta Jensen"); is(p.errors.join(), "");
+		const q = await open("/#legal"); await sleep(400); is(await q.evaluate(() => document.getElementById("joi").classList.contains("open")), true); await q.click("#joi-yes"); await sleep(400); is(await q.evaluate(() => location.hash), "");
+	},
+	async "legal: Joi tells the truth (no cookies, two saved values, only Google Fonts)"(is) {
+		const c = await browser.newContext(DESK), hosts = new Set(); c.on("request", (r) => { if (/^https?:/.test(r.url())) hosts.add(new URL(r.url()).host); });
+		const p = await open("/", { ctx: c }); await sleep(500);
+		for (const k of ["ArrowDown", "ArrowRight", "ArrowRight", "m", "Escape", "4", "3", "Escape"]) { await p.keyboard.press(k); await sleep(600); }
+		await p.evaluate(() => { document.getElementById("audio").click(); document.getElementById("tab").click(); document.querySelector("#rail-left [aria-label^='Close ad']").click(); }); await sleep(1500);
+		await p.reload(); await sleep(500);
+		is((await c.cookies()).length, 0);
+		is(await p.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)].sort().join()), "cybabes-audio,cybabes-tab");
+		is([...hosts].filter((h) => !h.startsWith("127.0.0.1")).sort().join(), "fonts.googleapis.com,fonts.gstatic.com");
+	},
 	async "holograms: all 23 arrive from the worker, and the cover is drawn"(is) {
 		const p = await open(); await holograms(is, p);
 	},

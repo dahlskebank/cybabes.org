@@ -57,6 +57,10 @@ const HAIR={
     d=uni(d,ell(x,y,z,-.40,.42,.42,.36,.22,.30),.2);
     d=uni(d,ell(x,y,z,-.58,-.04,.20,.13,.34,.22),.16);
     d=sub(d,ell(x,y,z,.10,-.22,.72,.54,.66,.52),.06);return Math.max(d,-(y+.42))},
+  parted:(x,y,z)=>{const m=Math.abs(x);let d=ell(x,y,z,0,.375,-.16,.715,.715,.85);
+    d=uni(d,ell(m,y,z,.545,-.20,-.06,.185,.52,.40),.20);
+    d=uni(d,ell(x,y,z,0,-.16,-.52,.54,.50,.33),.2);
+    d=sub(d,ell(x,y,z,0,-.14,.70,.485,.80,.60),.05);d=sub(d,ell(x,y,z,0,1.12,-.10,.020,.07,.72),.04);return Math.max(d,-(y+.66))},
 };
 /* ---------- turn a distance field into points on its surface ---------- */
 const E=.0015;
@@ -170,7 +174,22 @@ const FIT={
       const S=[[.12,-1.36],[.58,-1.41],[.70,-1.52],[.40,-1.62],[.14,-1.52]];plate(out,0,s>0?S:flip(S),1700,{lift:.022})}
     for(const s of[-1,1])for(let i=0;i<4;i++){const y=-.66-i*.115,z=-.20;port(out,[s*.30,y,z],.044,{n:420,lift:.034});cable(out,[s*.33,y,z],[s*.62,y+.04,z-.02],[s*(.86+.05*i),y-.40,z-.10],[s*(1.02-.10*i),-2.02,-.30],.020,1200,i%2?2:9)}
     for(let i=0;i<4;i++)band(out,-1.17+i*.12,-1.09+i*.12,800,34,.014);
-    port(out,[0,-1.70,.18],.115,{n:1500,lift:.045,teeth:12});plate(out,0,[[0,.215],[.052,.29],[0,.365],[-.052,.29]],420,{bolts:0})}
+    port(out,[0,-1.70,.18],.115,{n:1500,lift:.045,teeth:12});plate(out,0,[[0,.215],[.052,.29],[0,.365],[-.052,.29]],420,{bolts:0})},
+  joi(out){
+    /* the H on her forehead: she is a hologram, and the law says it must show. It floats a little in front of the skin */
+    const bar=(x0,x1,y0,y1,n)=>{for(let i=0;i<n;i++){let x=rr(x0,x1),y=rr(y0,y1);const e=rnd();if(e<.5){if(rnd()<(y1-y0)/(x1-x0+y1-y0))x=rnd()<.5?x0:x1;else y=rnd()<.5?y0:y1}const q=stick(0,x,y);if(q)out.push(x,y,q[2]+.055,0,.1,.99,2,rnd(),e<.5?.72:.6)}};
+    bar(-.082,-.044,.325,.495,620);bar(.044,.082,.325,.495,620);bar(-.044,.044,.393,.427,360);
+    /* the blazer: lapels, a collar, and the shirt under it */
+    for(const s of[-1,1]){const L=[[.13,-1.27],[.38,-1.29],[.52,-1.43],[.38,-1.47],[.45,-1.56],[.10,-2.02],[.045,-1.96]];plate(out,0,s>0?L:flip(L),3000,{lift:.030,bolts:0});
+      inkline(out,0,[[s*.09,-1.27],[s*.05,-1.42],[s*.02,-1.66],[s*.01,-1.98]],420,9,.8);inkline(out,0,[[s*.52,-1.36],[s*.74,-1.42],[s*.98,-1.60]],420,9,.8);
+      /* her earrings are the two pans of a balance */
+      const X=s*.565,Y=-.20,Z=.06,D=-.80;for(let i=0;i<260;i++){const t=rnd();out.push(X,Y+(D-Y)*t,Z,s*.5,0,.86,2,rnd(),.62)}port(out,[X,D,Z],.016,{n:90,core:0,lift:.01,nrm:[0,0,1]});
+      for(let i=0;i<900;i++){const a=rnd()*6.283,k=rnd();if(k<.36){const t=rnd(),c=Math.floor(rnd()*3)*2.094+.5;out.push(X+Math.cos(c)*.092*t,D-.145*t,Z+Math.sin(c)*.092*t,s*.4,0,.9,2,rnd(),.6)}else{const e=k<.62,r=e?.096:.096*Math.sqrt(rnd());out.push(X+Math.cos(a)*r,D-.148-(e?0:.036*(1-r*r/.0092)),Z+Math.sin(a)*r,Math.cos(a)*.5,e?.2:-.5,.7,e?2:9,rnd(),.78)}}}
+    port(out,[0,-1.985,.12],.030,{n:200,lift:.034});
+    /* her licence, pinned to the lapel */
+    plate(out,0,[[-.62,-1.60],[-.44,-1.58],[-.44,-1.70],[-.62,-1.72]],700,{lift:.036,slots:1,bolts:0});
+    /* the light she is made of comes up from below */
+    for(let i=0;i<56;i++){const a=i/56*6.283,h=.30+.42*rnd();for(let j=0;j<16;j++){const t=j/15;out.push(Math.cos(a)*(1.08-.10*t),-2.12+h*t,-.2+Math.sin(a)*(1.08-.10*t),0,1,0,6,rnd(),.75*(1-t))}}}
 };
 /* skin that is cut away */
 const CUT={dolly:hole(0,[[.185,-.07],[.47,-.02],[.54,-.16],[.44,-.35],[.24,-.345]]),armitage:hole(0,[[-.495,-.07],[-.285,-.07],[-.285,-.31],[-.495,-.31]])};
@@ -194,11 +213,18 @@ function sweptBack(out,hair){
     P.push([s*mixr(.46,.70,u[2]),-.42,-.50],[s*mixr(.50,.94,u[2]),-.95,-.40],[s*mixr(.44,1.08,u[3]),mixr(-2.0,-1.4,u[4]),-.24]);strand(out,P,Math.round(120*lit),.76,.03)});
   /* the length, down her back */
   clumps(74,6,.030,(u,s,lit)=>strand(out,[[s*mixr(.06,.52,u[0]),mixr(.02,.40,u[4]),-.72+.16*u[0]],[s*mixr(.10,.60,u[0]),-.14,-.62],[s*mixr(.16,.70,u[0]),-.50,-.52],[s*mixr(.22,.90,u[1]*.4+u[0]*.6),-1.0,-.42],[s*mixr(.20,1.02,u[1]*.5+u[0]*.5),-1.45,-.32],[s*mixr(.16,1.08,u[2]*.5+u[0]*.5),mixr(-2.05,-1.55,u[3]),-.24]],Math.round(150*lit),1.0,.045))}
+/* Joi: a bob combed out from a line in the middle, and two locks that frame the face */
+function middlePart(out,hair){
+  clumps(250,5,.016,(u,s,lit)=>{const z0=mixr(-.92,.56,u[0]),N=Math.round(70*lit)+26,end=mixr(2.05,2.45,u[1]);
+    for(let j=0;j<N;j++){const t=(j+rnd()*.5)/N,th=.03+t*end,k=Math.sqrt(Math.max(.04,1-Math.pow((z0+.16)/.87,2))),p=land(hair,[s*Math.sin(Math.min(th,1.62))*.73*k,.375+Math.cos(th)*.73*k-(th>1.62?(th-1.62)*.75:0),z0-.10*t+(z0>.2?-.22*t:0)]);
+      if(!p||skin(...p)<0||p[1]<-.655)continue;out.push(...p,...grad(hair,p),5,rnd(),.74)}});
+  clumps(58,6,.026,(u,s,lit)=>{const w=u[0],P=[[.035,mixr(.70,.99,w),mixr(.60,.26,w)],[mixr(.15,.24,w),mixr(.665,.88,w),mixr(.625,.40,w)],[mixr(.31,.40,w),mixr(.52,.62,w),mixr(.605,.47,w)],[mixr(.455,.53,w),mixr(.24,.30,w),mixr(.535,.42,w)],[mixr(.525,.60,w),-.06,mixr(.44,.36,w)],[mixr(.535,.615,w),-.34,mixr(.40,.33,w)],[mixr(.44,.56,u[2]),mixr(-.70,-.55,u[3]),mixr(.45,.36,w)]];
+    strand(out,P.map(([x,y,z])=>[s*x,y,z]),Math.round(130*lit),.72,.010)})}
 function babe(o){
   SMILE=o.smile||0;seed(o.seed||7);const out=[],hair=HAIR[o.hair],q=o.q||1;
   const cut=CUT[o.who]||(()=>false),bare=p=>hair(p[0],p[1],p[2])>-.002&&p[1]>-2.22&&!cut(p);
   const T0=p=>!o.patch?0:(p[0]>.02+.05*Math.sign(Math.sin(p[1]*9))&&p[1]>-.80&&p[1]<.40)||(p[0]<-.30&&p[1]<-1.3)||(p[1]>-1.62&&p[1]<-1.14)?7:0;
-  cloud(out,skin,34000*q,[-.75,.75,-.95,.95,.0,1.0],{tone:T0,rings:.38,gap:.0175,keep:p=>bare(p)&&p[2]>.05,band:.05,size:.92});
+  cloud(out,skin,34000*q,[-.75,.75,-.95,.95,.0,1.0],{tone:T0,rings:o.scan||.38,gap:o.scan?.0205:.0175,keep:p=>bare(p)&&p[2]>.05,band:.05,size:o.scan?1.16:.92});
   cloud(out,skin,24000*q,[-1.2,1.2,-2.3,-.55,-.75,.5],{tone:T0,rings:.62,gap:.030,keep:bare,size:1.05});
   cloud(out,hair,9000*q,[-.9,.9,-.95,1.2,-1.1,.8],{tone:1,rings:.25,gap:.045,keep:p=>skin(p[0],p[1],p[2])>0,size:.95});
   /* seams: panel lines cut into the skin */
@@ -220,6 +246,7 @@ function babe(o){
     for(let i=0;i<(o.strands||0);i++)fall(rr(-.07,.07),rr(.50,.66),rr(-.98,-.90),i,rr(1.5,2.5),rr(-.42,.42),rr(.18,.50),.95);
     for(let i=0;i<700;i++){const a=rnd()*6.283,u=rr(-1,1);out.push(Math.cos(a)*.105,.60+Math.sin(a)*.105,-.96+u*.05,Math.cos(a),Math.sin(a),-.3,2,rnd(),.7)}}
   else if(o.hair==="long")sweptBack(out,hair);
+  else if(o.hair==="parted")middlePart(out,hair);
   else for(let i=0;i<(o.strands||0);i++){const a=rr(-3.14,3.14),t0=rr(.0,.3);
       for(let j=0;j<96;j++){const t=t0+(1-t0)*j/95,ph=1.45-t*(o.drop||2.1);
         const r0=Math.cos(ph),p=land(hair,[Math.sin(a)*r0*.74,.36+Math.sin(ph)*.74,-.16-Math.cos(a)*r0*.84]);
@@ -503,7 +530,8 @@ const CAST={
   vanta:()=>babe({who:"vanta",hair:"sleek",visor:true,strands:150,seams:[mid],seed:7}),
   motoko:()=>babe({who:"motoko",hair:"bob",eyes:true,strands:300,drop:2.6,seams:[mid],seed:11}),
   dolly:()=>babe({who:"dolly",lens:true,hair:"sleek",eyes:true,strands:90,seams:[half,{f:p=>{p[1]=.40+.03*Math.sign(Math.sin(p[0]*30))},box:[-.5,.5,.32,.48,.3,.8],n:900}],seed:21,patch:true}),
-  armitage:()=>babe({who:"armitage",hair:"long",eyes:true,smile:.034,seams:[],seed:33})
+  armitage:()=>babe({who:"armitage",hair:"long",eyes:true,smile:.034,seams:[],seed:33}),
+  joi:()=>babe({who:"joi",hair:"parted",eyes:true,smile:.046,scan:.74,seams:[],seed:49})
 };
 
 if(typeof document==="undefined")onmessage=e=>{for(const n of e.data){const d=(OBJ[n]||CAST[n])();postMessage({n,d},[d.buffer])}close()};

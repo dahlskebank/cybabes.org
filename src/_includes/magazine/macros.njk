@@ -36,7 +36,7 @@
 {# The row of facts at the bottom of a card #}
 {% macro facts(list) -%}
 <div class="facts">
-	{% for fact in list %}<div><i>{{ fact.label }}</i>{% if fact.url %}<a href="{{ fact.url }}" target="_blank" rel="noopener">{{ fact.text }}</a>{% else %}{{ fact.text }}{% endif %}</div>
+	{% for fact in list %}<div><i>{% if fact.link %}{# one word of the label is a link: the way in to the legal popup #}{{ fact.label | escape | replace(fact.link.word, '<a href="' ~ fact.link.to ~ '">' ~ fact.link.word ~ '</a>') | safe }}{% else %}{{ fact.label }}{% endif %}</i>{% if fact.url %}<a href="{{ fact.url }}" target="_blank" rel="noopener">{{ fact.text }}</a>{% else %}{{ fact.text }}{% endif %}</div>
 	{% endfor %}
 </div>
 {%- endmacro %}

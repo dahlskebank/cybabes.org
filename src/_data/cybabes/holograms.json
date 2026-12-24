@@ -34,6 +34,7 @@
 		"off": [0, -0.34, 0]
 	},
 	"motoko": { "A": "#24e0ff", "B": "#8c5cff", "C": "#ff4d9d", "yaw": 0.26, "face": 1 },
+	"joi": { "A": "#ff8fdc", "B": "#6a5cff", "C": "#fff0a8", "H": "#3d8bff", "L": "#ff2f6e", "Y": "#bdf3ff", "yaw": -0.05, "face": 1, "zoom": 3.55, "off": [0, -0.4, 0] },
 	"dahl": { "A": "#7fe9ff", "B": "#ff3d9a", "C": "#ffc02e", "yaw": -0.1, "face": 1, "turn": 1.3, "round": 1, "head": 2, "zoom": 3.35, "off": [0, -0.06, 0] },
 	"mind": { "A": "#b7caff", "B": "#4664ff", "C": "#ffc02e", "zoom": 4.12, "spin": 0.34, "pitch": 0.08, "calm": 0.22, "off": [0, -0.13, 0], "fade": 0.16 },
 	"loader": { "A": "#d9dbe3", "B": "#747a8c", "C": "#f2f3f7", "zoom": 3.9, "spin": 1.15, "pitch": 0.42 },

@@ -29,7 +29,7 @@ function sculpt(names){
     loading.then(()=>names.forEach((n,i)=>setTimeout(()=>got(n,(SCULPT.OBJ[n]||SCULPT.CAST[n])()),i*60)))}
 }
 /* a phone only gets one figure. The rest is made when the real magazine opens */
-let woke=false;window.WAKE=()=>{if(woke||!ok)return;woke=true;sculpt(["loader","acs","pyramid","arm","heart","drop","ghost","shells","brain","mask","logo","knee","kseries","stem","case","eye","lens","mind","dahl"]);sculpt(window.SMALL&&HOLO.has("vanta")?["armitage"]:["vanta","armitage"]);sculpt(["dolly","motoko"])};
+const asked=new Set();let woke=false;window.WAKE=()=>{if(woke||!ok)return;woke=true;sculpt(["loader","acs","pyramid","arm","heart","drop","ghost","shells","brain","mask","logo","knee","kseries","stem","case","eye","lens","mind","dahl"]);sculpt(window.SMALL&&HOLO.has("vanta")?["armitage"]:["vanta","armitage"]);sculpt(["dolly","motoko"])};
 if(ok&&window.SMALL)sculpt(["vanta"]);else WAKE();
 
 /* ---------- one view = one small canvas on the page ---------- */
@@ -50,6 +50,10 @@ window.HoloAd={
   /* the buffering ring starts grey and takes the colours of whoever wins the slot */
   bid(v,co){v.bid={L:LOOK[shape(co)],t:now()}},
   load(v){v.name="loader";v.bid=null;v.ph=0;v.flip=false;v.born=0;v.dying=0;v.lay=null;v.wake=0},
+  /* make one more hologram, when somebody needs it */
+  need(name){if(ok&&!HOLO.has(name)&&!asked.has(name)){asked.add(name);sculpt([name])}},
+  /* where on its canvas is this spot of the body right now? */
+  spot(v,p){return project(p,v.o,v.c.clientWidth,v.c.clientHeight)},
   big(canvas,name,when,extra){const v=view(canvas,name,extra);v.big=true;v.when=when;return v}
 };
 const mix=(a,b,q)=>{q=Math.round(q*24)/24;let r='#';for(const i of[1,3,5]){const x=parseInt(a.substr(i,2),16),y=parseInt(b.substr(i,2),16);r+=Math.round(x+(y-x)*q).toString(16).padStart(2,'0')}return r};
@@ -115,7 +119,7 @@ function depth(dt){if(window.SMALL)return;ex+=(lookX-ex)*Math.min(1,dt*5);ey+=(l
     const r=deck.getBoundingClientRect(),k=S();deck.style.setProperty("--mx",((mx-r.left)/k|0)+"px");deck.style.setProperty("--my",((my-r.top)/k|0)+"px")}}
 
 /* ---------- reticle: brackets lock on to what you aim at ---------- */
-const lock=document.getElementById("lock"),/* the popups are too old: the reticle does not know what they are */AIM=".hype-x,.hype,.qd-node,button,.sdot,.cdot,#hud-logo,.facts a";let aim=null;
+const lock=document.getElementById("lock"),/* the popups are too old: the reticle does not know what they are */AIM=".hype-x,.hype,.qd-node,button,.sdot,.cdot,#hud-logo,.facts a,#joi a";let aim=null;
 function lockOn(el){if(el===aim)return;aim=el;if(!el){lock.classList.remove("on");return}SND.tick();place();lock.classList.add("on")}
 function place(){if(!aim)return;if(!aim.isConnected){lockOn(null);return}const r=aim.getBoundingClientRect(),q=stage.getBoundingClientRect(),k=S(),g=aim.classList.contains("hype")?-3:3,co=aim.closest(".hype");
   lock.style.width=r.width/k+g*2+"px";lock.style.height=r.height/k+g*2+"px";lock.style.transform=`translate(${(r.left-q.left)/k-g}px,${(r.top-q.top)/k-g}px)`;lock.style.color=aim.matches(".hype-x,.px")?"#ff3b3b":co?`rgb(${getComputedStyle(co).getPropertyValue("--g")})`:"#24e0ff"}

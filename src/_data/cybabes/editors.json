@@ -23,6 +23,6 @@
 		{ "label": "Publisher", "text": "ACS. They provide everything", "url": "https://alphaconsumerservices.com" },
 		{ "label": "Cover shoot", "text": "Pyun Stages. 23 days, on somebody else's set" },
 		{ "label": "Styling", "text": "Pris Luv" },
-		{ "label": "Advice, legal, HR", "text": "Trish, a licensed hologram" }
+		{ "label": "Advice, legal, HR", "text": "Joi Yutani, a licensed hologram", "link": { "word": "legal", "to": "#legal" } }
 	]
 }

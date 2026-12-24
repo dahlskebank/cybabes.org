@@ -34,7 +34,7 @@ const filled = (item, keys, where) => {
 };
 
 if (!problems.length) {
-	const { companies, ads, sponsors, bill, babes, upgrades, editors, issue, popups, ticker, holograms } = data;
+	const { companies, ads, sponsors, bill, babes, upgrades, editors, issue, popups, ticker, holograms, legal } = data;
 	const co = names(companies), holo = names(holograms), prices = names(bill.prices);
 
 	for (const k of co) {
@@ -66,6 +66,11 @@ if (!problems.length) {
 	}
 	for (const b of babes) for (const s of b.specs) if (!Array.isArray(s.point) || s.point.length !== 3) problems.push(`babes.json, ${b.name}, ${s.label}: "point" must be three numbers`);
 	for (const id of ["knees", "stem"]) if (!upgrades.some((u) => u.id === id)) problems.push(`upgrades.json: no review with "id": "${id}". Its script looks for that id`);
+	// The only way in to the legal popup is one word on the editors' card
+	const door = editors.facts.find((f) => f.link && f.link.to === "#legal");
+	if (!door) problems.push('editors.json, facts: no fact has "link": { "word": …, "to": "#legal" }. Nobody can reach the legal popup');
+	else if (!door.label.includes(door.link.word)) problems.push(`editors.json, facts: the label "${door.label}" does not contain the link word "${door.link.word}"`);
+	for (const c of legal.clauses) { filled(c, ["title", "text"], `legal.json, ${c.title}`); oneOf(c.side, ["left", "right"], `legal.json, ${c.title}, side`); if (!Array.isArray(c.point) || c.point.length !== 3) problems.push(`legal.json, ${c.title}: "point" must be three numbers`); }
 	popups.forEach((p, i) => filled(p, ["title", "big", "text", "link"], `popups.json, popup ${i + 1}`));
 	ticker.feed.forEach((l, i) => { if (!(l.tag && (l.up || l.down)) && !l.news && !l.alert) problems.push(`ticker.json, feed, line ${i + 1}: needs tag + up, tag + down, news or alert`); });
 }

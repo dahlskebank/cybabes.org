@@ -1,0 +1,32 @@
+{# ============================================================
+	THE LEGAL POPUP  —  src/_includes/magazine/legal.njk
+	============================================================
+	Joi Yutani explains the terms. There is no legal page: this is it.
+	Opens from the word "legal" on the editors' card and at /#legal
+	(legal.js). Text: src/_data/cybabes/legal.json, and the network
+	links from src/_data/site.json, footer.links.
+
+	The id is "joi", not "legal", on purpose: a browser scrolls to the
+	element whose id matches the #address, and nothing on the stage may
+	ever scroll.
+	============================================================ #}
+{% set terms = cybabes.legal %}
+<div id="joi" role="dialog" aria-modal="true" aria-label="{{ terms.label }}" tabindex="-1">
+	<svg id="joi-wires" aria-hidden="true"></svg>
+	<canvas class="holo" id="joi-holo" role="img" aria-label="{{ terms.alt }}"></canvas>
+	<div id="joi-head"><p>{{ terms.name }}</p><h3>{{ terms.title }}</h3><p class="line">{{ terms.line }}</p></div>
+	{% for side in ["left", "right"] %}<div class="clauses {{ side }}">
+		{% for clause in terms.clauses %}{% if clause.side == side %}<section class="clause" data-point="{{ clause.point | join(',') }}">
+			<h4>{{ clause.title }}</h4>
+			<p>{{ clause.text | rich | safe }}</p>
+			{% if clause.links %}<p class="links">{% for link in clause.links %}<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.text }}</a>{% endfor %}</p>{% endif %}
+		</section>
+		{% endif %}{% endfor %}
+	</div>
+	{% endfor %}
+	<div id="joi-foot">
+		<div id="joi-status" role="status">{{ terms.status }}</div>
+		<div class="qd-btns"><button type="button" id="joi-yes">{{ terms.agree }}</button><button type="button" id="joi-no">{{ terms.disagree }}</button></div>
+		<p class="network">{{ terms.network }} {% for link in site.footer.links %}<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>{% endfor %}</p>
+	</div>
+</div>

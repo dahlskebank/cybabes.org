@@ -84,6 +84,7 @@ const SITE_WIDE_JS = [
 	{ file: "quick-dial.js" },
 	{ file: "errors.js" }, // the 404 and 403 cards
 	{ file: "reader.js" }, // what the magazine notices about you
+	{ file: "legal.js" }, // Joi Yutani and the terms
 	{ file: "too-small.js" },
 	{ file: "knees.js" },
 	{ file: "start.js" },
