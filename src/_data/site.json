@@ -30,7 +30,7 @@
 	"alternateName": ["CYBABES", "cybabes.org"],
 
 	"_comment_version": "Footer version. Bump with `npm run bump:patch|minor|major`. (On Daniel's machine, a global Claude Code Stop hook reminds you if src/ changes go uncommitted without a bump.)",
-	"version": "v0.4.0",
+	"version": "v0.4.1",
 
 	"_comment_author": [
 		"Who BUILT the website — Daniel on every site, also when the site is ABOUT someone else (credit the subject in the page content, not here).",
@@ -134,10 +134,10 @@
 		"copyrightUrl": "https://danieldahl.com",
 		"startYear": 2026,
 		"links": [
-			{ "label": "Powered by dB", "url": "https://dahlskebank.com", "title": "Dahlske Bank" },
-			{ "label": "Fueled by dD", "url": "https://danieldahl.com", "title": "Daniel Dahl" },
-			{ "label": "Pinnacle of dxD", "url": "https://dxd.no", "title": "deus ex Dahl" },
-			{ "label": "D-Fault Pending", "url": "https://dfault.it", "title": "D-Fault Pending" }
+			{ "label": "DFp", "url": "https://dfault.it" },
+			{ "label": "dB", "url": "https://dahlskebank.com" },
+			{ "label": "dD", "url": "https://danieldahl.com" },
+			{ "label": "dxD", "url": "https://dxd.no" }
 		]
 	}
 }

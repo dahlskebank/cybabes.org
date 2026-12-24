@@ -89,7 +89,7 @@ function render(v,t,i){
   if(v.stutter&&!still&&!v.about){const c=t%3.1;if(c<1.05){const q=(c/.13|0)%3;o.sx=(o.sx||0)+[0,.055,-.03][q];v.yaw=L.yaw+[.27,-.25,.08][q]}}
   o.yaw=v.yaw+(v.about||0);if(L.coin){const h=Math.PI;o.yaw-=.40*Math.sin(2*o.yaw);o.yaw=((o.yaw+h/2)%h+h)%h-h/2}o.pitch=v.pitch;o.F=Math.max(0,Math.min(F,o.F??1));
   o.M=[px*2-1,1-py*2,v.hover*(.06+stir)];const age=t-v.rip;o.R=age<2.4?[v.R[0],v.R[1],age]:[9,9,9];
-  HOLO.draw(v.name,v.ctx,still?2:t,o);v.shown=true;v.o=o;if(v.card&&!v.sung){v.sung=true;SND.form()}}
+  HOLO.draw(v.name,v.ctx,still?2:t,o);v.shown=true;v.o=o;if((v.card||v.sings)&&!v.sung){v.sung=true;SND.form()}}
 
 /* ---------- click: rings and sparks ---------- */
 const fx=document.getElementById("fx"),fc=fx.getContext("2d"),dust=[],rings=[];

@@ -7,7 +7,7 @@ Goes in the project as `docs/briefs/cybabes.md`.
 
 ## Changed since this was written
 
-- **24 Dec 2026, no legal page.** It is a popup in the style of Quick-Dial, without the angular frame, hosted by a new hologram:
+- **24 Dec 2026, no legal page.** It is a popup in the style of Quick-Dial, in the same angular frame, hosted by a new hologram:
   Joi Yutani. She opens from the word "legal" on the editors' card and at `/#legal`. She replaces Trish, by name too.
 - **24 Dec 2026, no class or id with "ad" in it.** Ad blockers hid the whole magazine. The ads are called `hype` in the code.
 - **24 Dec 2026, one copy per frame.** v15 copied every hologram on its own, which cost Firefox two thirds of its speed.

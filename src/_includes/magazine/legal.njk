@@ -12,6 +12,11 @@
 	============================================================ #}
 {% set terms = cybabes.legal %}
 <div id="joi" role="dialog" aria-modal="true" aria-label="{{ terms.label }}" tabindex="-1">
+	<svg id="joi-frame" viewBox="0 0 1280 800" aria-hidden="true">
+		{% include "magazine/frame.njk" %}
+		<text x="78" y="54">{{ terms.corners.topLeft }}</text><text x="1202" y="54" text-anchor="end">{{ terms.corners.topRight }}</text>
+		<text x="78" y="754" class="am" id="joi-filed">{{ terms.corners.bottomLeft | replace("{count}", 0) }}</text><text x="1202" y="754" text-anchor="end">{{ terms.corners.bottomRight }}</text>
+	</svg>
 	<svg id="joi-wires" aria-hidden="true"></svg>
 	<canvas class="holo" id="joi-holo" role="img" aria-label="{{ terms.alt }}"></canvas>
 	<div id="joi-head"><p>{{ terms.name }}</p><h3>{{ terms.title }}</h3><p class="line">{{ terms.line }}</p></div>
@@ -19,7 +24,6 @@
 		{% for clause in terms.clauses %}{% if clause.side == side %}<section class="clause" data-point="{{ clause.point | join(',') }}">
 			<h4>{{ clause.title }}</h4>
 			<p>{{ clause.text | rich | safe }}</p>
-			{% if clause.links %}<p class="links">{% for link in clause.links %}<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.text }}</a>{% endfor %}</p>{% endif %}
 		</section>
 		{% endif %}{% endfor %}
 	</div>
@@ -27,6 +31,7 @@
 	<div id="joi-foot">
 		<div id="joi-status" role="status">{{ terms.status }}</div>
 		<div class="qd-btns"><button type="button" id="joi-yes">{{ terms.agree }}</button><button type="button" id="joi-no">{{ terms.disagree }}</button></div>
-		<p class="network">{{ terms.network }} {% for link in site.footer.links %}<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>{% endfor %}</p>
 	</div>
+	{# « DFp ‹› dB ‹› dD ‹› dxD », as on dxd.no, in the notch at the bottom of the frame #}
+	<p id="joi-network"><span aria-hidden="true">«</span>{% for link in site.footer.links %} <a href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.label }}, {{ link.url | hostname }}">{{ link.label }}</a>{% if not loop.last %} <span aria-hidden="true">‹›</span>{% endif %}{% endfor %} <span aria-hidden="true">»</span></p>
 </div>

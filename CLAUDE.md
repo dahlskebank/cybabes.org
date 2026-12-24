@@ -15,7 +15,7 @@ with film and game references. Every picture and sound is made by code: no image
 - `noindexSite` stays `true` until Daniel says otherwise.
 - Public repo. Tracked files must never hold server users, server paths or credentials.
 - Cloned from Daniel's dfault boilerplate (remote `boilerplate`, fetch only). Bootstrap and the boilerplate's whole interface are removed.
-- Changed from the brief by Daniel: no legal page. It becomes a popup in the style of the Neural Quick-Dial, hosted by a new
+- Changed from the brief by Daniel: no legal page. It becomes a popup in the style of the Neural Quick-Dial, in its angular frame, hosted by a new
   hologram: **Joi Yutani** (Joi from Blade Runner 2049, with Red Dwarf's H on her forehead). She replaces Trish, by name too.
 - `npm run baseline` compares the built site with v15: position, style and pixels of every state. Run it after every change
   that shouldn't be visible.
