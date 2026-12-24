@@ -33,6 +33,8 @@ The voice is **corporate wellness** ("Your Body Is A Subscription!™"): glamour
 | Cyberpunk 2077 | NetWatch Navigator, NightCity_Public_9, netrunner, choom | Status bar, badges, ticker, 403 |
 | Battle Angel Alita | Motorball, Zalem, Iron City | Ticker |
 | Killing Heat | ACS, with a link to alphaconsumerservices.com | Editors' card |
+| Blade Runner 2049 and Alien | Joi Yutani, the licensed hologram (was Trish until 24 Dec 2026): Joi's look, and the Yutani that Weyland-Tyrell left out | Legal popup, editors' card, the tab |
+| Red Dwarf | The H on her forehead, the mark of a hologram | Legal popup |
 
 ## The old web
 | What | Where |

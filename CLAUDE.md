@@ -15,7 +15,10 @@ with film and game references. Every picture and sound is made by code: no image
 - `noindexSite` stays `true` until Daniel says otherwise.
 - Public repo. Tracked files must never hold server users, server paths or credentials.
 - Cloned from Daniel's dfault boilerplate (remote `boilerplate`, fetch only). Bootstrap and the boilerplate's whole interface are removed.
-- Changed from the brief by Daniel: no legal page. It becomes a popup in the style of the Neural Quick-Dial.
+- Changed from the brief by Daniel: no legal page. It becomes a popup in the style of the Neural Quick-Dial, hosted by a new
+  hologram: **Joi Yutani** (Joi from Blade Runner 2049, with Red Dwarf's H on her forehead). She replaces Trish, by name too.
+- `npm run baseline` compares the built site with v15: position, style and pixels of every state. Run it after every change
+  that shouldn't be visible.
 
 ## Commands
 
@@ -28,6 +31,9 @@ with film and game references. Every picture and sound is made by code: no image
   `.htmlvalidate.json` / `.htmlvalidateignore` from the checked files' folders, so a folder outside it is validated
   with the default rules (hundreds of false errors).
 - Single checks: `npm run lint:css`, `npm run lint:js`, `npm run validate` (html-validate on `_site/`), `npm run check:refs`.
+- `npm run baseline` (after a build, 40 s): the site against v15 in 46 frozen states. `--only=cards,ads`, `--fresh`, `--self`: see the
+  top of scripts/baseline.mjs. Pictures land in `_temp/baseline/`.
+- `npm run check:live` (35 s): sound, storage, ad blocker, error addresses, workers, no WebGL2, on a real clock.
 - `npm run bump:patch|minor|major`: bumps the footer version in site.json, plus package.json and package-lock.json.
 - Deploy only when Daniel asks. `npm run deploy` = build + `deploy.sh` (lftp `mirror --delete` to production);
   `DRY_RUN=1 ./deploy.sh _site` previews it. lftp hangs in a shell without a terminal (Claude's): use the additive

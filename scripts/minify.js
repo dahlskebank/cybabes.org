@@ -72,6 +72,12 @@ function walk(dir, re) {
   return results;
 }
 
+// clean-css runs at level 0: it removes spaces and comments and leaves every
+// value alone. Level 1 (the boilerplate's setting) also rewrites values, and has
+// a BUG in 5.3.3: `.01ms` becomes `NaNs`, which browsers drop, so "reduced
+// motion" silently stopped working here. Found 2026-12-24 by scripts/baseline.mjs.
+// Cost of level 0: about 2.6 KB after gzip.
+
 // Short path for log lines: "_site/assets/js/bundle.js" instead of the full
 // absolute Windows path.
 const rel = (file) => path.relative(process.cwd(), file).split(path.sep).join("/");
@@ -86,7 +92,7 @@ async function run() {
   // Minify CSS
   for (const file of walk(SITE_DIR, /\.css$/i)) {
     const src = fs.readFileSync(file, "utf8");
-    const result = new CleanCSS({ level: 1 }).minify(src);
+    const result = new CleanCSS({ level: 0 }).minify(src);
     // clean-css reports most problems (e.g. "Missing '}'") as warnings, not
     // errors. Show them; only real errors fail the build. stylelint already
     // blocks broken CSS in src/assets/css/ before Eleventy runs.
