@@ -1,0 +1,6 @@
+{
+	"_comment": "The last card of each section. company = a key in companies.json (gives the colour and the hologram). zoom = how big the hologram is.",
+	"cover": { "zoom": 2.55, "big": "Weyland-Tyrell", "slogan": "More Babe Than Babe™", "line": "Four-year life span. Five-year payment plan.", "company": "wt" },
+	"featured": { "zoom": 3.9, "big": "DermaTrue™", "slogan": "Skin That Blushes Back", "line": "Goosebumps now ¤0.99 each.", "company": "derma" },
+	"upgrades": { "zoom": 2.6, "big": "96 Days Past Due?", "slogan": "We'll Come To You ♥", "line": "The Union. Chrome now, pay forever™", "company": "union" }
+}

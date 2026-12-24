@@ -1,0 +1,50 @@
+{
+	"_comment": [
+		"The tab. prices: what each thing is called on the receipt, and what it costs (per piece or per second). The keys are used by the scripts and in ads.json (bill).",
+		"tip = 0.2 is 20%. interest = per cent added to an unpaid tab at the next visit; the text of \"old\" mentions it too."
+	],
+	"tip": 0.2,
+	"interest": 19.6,
+	"prices": {
+		"cover": { "text": "Cover charge", "price": 4.99 },
+		"old": { "text": "Left over from last time, plus 19.6%", "price": 0 },
+		"armitage": { "text": "Looking at Armitage, seconds", "price": 0.25 },
+		"gap": { "text": "Looking at empty ad slots", "price": 0.05 },
+		"thought": { "text": "Thoughts, refused", "price": 0.49 },
+		"up": { "text": "VisionPlus, not optional", "price": 9.99 },
+		"blink": { "text": "Blinking, estimated", "price": 0.1 },
+		"goodwill": { "text": "Seeing on goodwill", "price": 4.2 },
+		"goose": { "text": "Goose bumps", "price": 0.99 },
+		"dollar": { "text": "One item, bought for a dollar", "price": 1 },
+		"fees": { "text": "Small fees", "price": 4999 },
+		"her": { "text": "Deleting her, per year", "price": 29 },
+		"popup": { "text": "Popups, disposal", "price": 0.1 },
+		"away": { "text": "Being somewhere else, seconds", "price": 0.02 },
+		"dispute": { "text": "Dispute, handling", "price": 2 },
+		"card": { "text": "Trying to pay", "price": 1.5 }
+	},
+	"receipt": {
+		"label": "Your tab",
+		"top": "Your tab",
+		"title": "You have been reading",
+		"lump": "Assorted, trust us",
+		"tip": "Tip, already added",
+		"owe": "You owe",
+		"thanks": "Thank you for existing with us",
+		"pay": "Try to pay",
+		"dispute": "Dispute",
+		"close": "Close"
+	},
+	"declined": [
+		"Declined. We prefer you in debt",
+		"Declined. You are worth more unpaid",
+		"Declined. The Union says hello",
+		"Declined. Try owing us less"
+	],
+	"disputed": [
+		"Dispute lost. There was a fee",
+		"Trish has read it. Trish disagrees",
+		"The bill disputes you back",
+		"Dispute accepted, then billed"
+	]
+}

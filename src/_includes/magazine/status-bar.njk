@@ -1,0 +1,24 @@
+{# The status bar. Every field has a fixed width, so nothing shifts when a babe takes one over (reader.js).
+	 Text: interface.json, statusBar. #}
+{% import "magazine/macros.njk" as m %}
+{% set bar = cybabes.interface.statusBar %}
+<footer id="hud">
+	<span id="hud-logo" style="cursor:pointer" role="button" aria-label="{{ bar.open }}">
+		{{ m.logo(14, 19, 'aria-hidden="true"') }}
+		{{ bar.brand }}
+	</span>
+	<span class="sep">│</span>
+	<span><span id="batt-icon"><span id="batt-fill"></span></span><span id="batt-pct">87%</span> <span id="batt-unit">{{ bar.unit }}</span></span>
+	<div id="pager">
+		<div id="sec-dots" role="group" aria-label="{{ bar.labels.sections }}"></div>
+		<div id="pos-label"></div>
+		<div id="card-dots" role="group" aria-label="{{ bar.labels.cards }}"></div>
+	</div>
+	<span class="warn"><span id="net">{{ bar.network }}</span> <span class="blink" id="net-note">{{ bar.note }}</span></span>
+	<span class="sep">│</span>
+	<button id="tab" type="button" aria-expanded="false" aria-controls="bill">{{ bar.tab }} ¤0.00</button>
+	<span class="sep">│</span>
+	<button id="audio" type="button">{{ bar.audio.on }}</button>
+	<span class="sep">│</span>
+	<span id="clock">--:--:--</span>
+</footer>

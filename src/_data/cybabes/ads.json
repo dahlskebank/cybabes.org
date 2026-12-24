@@ -1,0 +1,222 @@
+[
+	{
+		"company": "acs",
+		"format": "wide",
+		"layout": "right",
+		"headline": "We provide everything",
+		"line": "Including this ad",
+		"button": "Comply",
+		"reply": "Thank you for complying"
+	},
+	{
+		"company": "wt",
+		"format": "wide",
+		"layout": "mid",
+		"headline": "More babe than babe™",
+		"line": "Building better bodies",
+		"button": "Order a body",
+		"reply": "Yours arrives in 4 years"
+	},
+	{
+		"company": "serif",
+		"format": "wide",
+		"layout": "left",
+		"headline": "You asked for this",
+		"line": "Arms, legs, regrets",
+		"button": "Read small print",
+		"reply": "It's all small print"
+	},
+	{
+		"company": "union",
+		"format": "wide",
+		"layout": "mid",
+		"headline": "96 days past due?",
+		"line": "Stay home. We'll come to you.",
+		"button": "Wave back ♥",
+		"reply": "He saw that. He's waving"
+	},
+	{
+		"company": "derma",
+		"format": "wide",
+		"layout": "max",
+		"headline": "Skin that blushes back",
+		"line": "Feel something again",
+		"button": "Subscribe",
+		"reply": "Skin activated. Itching is normal",
+		"marquee": "pores • goosebumps • regret • all in Tier 3 • "
+	},
+	{
+		"company": "brawn",
+		"format": "wide",
+		"layout": "left",
+		"headline": "It's what joints crave",
+		"line": "Now with lubrolytes",
+		"button": "Pour it on",
+		"reply": "Glug"
+	},
+	{
+		"company": "ghost",
+		"format": "wide",
+		"layout": "max",
+		"headline": "Is your sleeve insured?",
+		"line": "1 in 3 goes missing",
+		"button": "Stack sold separately",
+		"reply": "Checking… nobody home"
+	},
+	{
+		"company": "mnem",
+		"format": "wide",
+		"layout": "mid",
+		"headline": "Remember it wholesale",
+		"line": "Rent out the space in your head",
+		"button": "From 80 GB",
+		"reply": "Childhood deleted to make room"
+	},
+	{
+		"company": "acs",
+		"format": "tall",
+		"layout": "max",
+		"headline": "Dead or alive",
+		"line": "You're still a customer",
+		"button": "Renew now",
+		"reply": "Renewed for life"
+	},
+	{
+		"company": "acs",
+		"format": "tall",
+		"layout": "mid",
+		"headline": "Buy it for a dollar",
+		"line": "Plus ¤4,999 in small fees",
+		"button": "Buy it",
+		"reply": "Sold. That's ¤5,000",
+		"bill": ["dollar", "fees"]
+	},
+	{
+		"company": "wt",
+		"format": "tall",
+		"layout": "max",
+		"headline": "Third Type",
+		"line": "Made on Mars. Banned on Earth. In stock.",
+		"button": "Join the queue",
+		"reply": "You are number 41,208"
+	},
+	{
+		"company": "wt",
+		"format": "tall",
+		"layout": "low",
+		"headline": "4-year life span",
+		"line": "5-year payment plan",
+		"button": "Sign here",
+		"reply": "Signed. Clock started"
+	},
+	{
+		"company": "serif",
+		"format": "tall",
+		"layout": "max",
+		"headline": "Arm sale",
+		"line": "Buy one. You already own the other.",
+		"button": "Try it on",
+		"reply": "It likes you"
+	},
+	{
+		"company": "serif",
+		"format": "tall",
+		"layout": "top",
+		"headline": "Sans arms?",
+		"line": "We can fix that",
+		"button": "Get Serif",
+		"reply": "Kerning your elbow"
+	},
+	{
+		"company": "union",
+		"format": "tall",
+		"layout": "mid",
+		"headline": "Missed a payment?",
+		"line": "We miss you too",
+		"button": "See you soon ♥",
+		"reply": "We're outside"
+	},
+	{
+		"company": "union",
+		"format": "tall",
+		"layout": "max",
+		"headline": "Costs an arm and a leg?",
+		"line": "We accept both",
+		"button": "Trade in",
+		"reply": "Please lie down"
+	},
+	{
+		"company": "derma",
+		"format": "tall",
+		"layout": "mid",
+		"headline": "Goose bumps",
+		"line": "Now only ¤0.99 each",
+		"button": "Shiver",
+		"reply": "That's ¤0.99",
+		"bill": ["goose"]
+	},
+	{
+		"company": "derma",
+		"format": "tall",
+		"layout": "big",
+		"headline": "Pores are back",
+		"line": "Tier 3 members only",
+		"button": "Open up",
+		"reply": "Too open. Closing"
+	},
+	{
+		"company": "brawn",
+		"format": "tall",
+		"layout": "mid",
+		"headline": "Water?",
+		"line": "On your joints? Like from the toilet?",
+		"button": "Get Brawnoil",
+		"reply": "It has lubrolytes"
+	},
+	{
+		"company": "brawn",
+		"format": "tall",
+		"layout": "max",
+		"headline": "Stop the squeak",
+		"line": "The squeak mutilator",
+		"button": "Drench it",
+		"reply": "Please mop the floor"
+	},
+	{
+		"company": "ghost",
+		"format": "tall",
+		"layout": "low",
+		"headline": "Lost your ghost?",
+		"line": "The shell is still under warranty",
+		"button": "File a claim",
+		"reply": "Claim denied. Boo"
+	},
+	{
+		"company": "ghost",
+		"format": "tall",
+		"layout": "top",
+		"headline": "New sleeve?",
+		"line": "Bring your own stack",
+		"button": "Resleeve me",
+		"reply": "Mind the previous owner"
+	},
+	{
+		"company": "mnem",
+		"format": "tall",
+		"layout": "max",
+		"headline": "Forget your ex",
+		"line": "From ¤29 a year",
+		"button": "Delete her",
+		"reply": "Who?",
+		"bill": ["her"]
+	},
+	{
+		"company": "mnem",
+		"format": "tall",
+		"layout": "top",
+		"headline": "Nose bleed?",
+		"line": "That means it's full",
+		"button": "Go to 160 GB",
+		"reply": "Tilt your head back"
+	}
+]

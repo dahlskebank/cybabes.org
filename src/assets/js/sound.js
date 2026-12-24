@@ -6,9 +6,9 @@
    ============================================================ */
 window.SND=(function(){
 "use strict";
-const AC=window.AudioContext||window.webkitAudioContext;let ac,out,verb,amb,drone=[],mode="on",on=true,awake=false,last={};
+const AC=window.AudioContext||window.webkitAudioContext;let ac,out,verb,amb,drone=[],mode="on",on=true,awake=false,last={};const WORDS=DATA.interface.statusBar.audio;
 try{const m=ddStore.get("cybabes-audio");if(m==="off"||m==="anc")mode=m;else if(m==="click")mode="anc";on=mode!=="off"}catch(e){}
-const btn=document.getElementById("audio"),label=()=>{if(btn){btn.textContent=!AC?"AUDIO: N/A":!on?"AUDIO: OFF":!awake?"AUDIO: STANDBY":mode==="anc"?"AUDIO: ANC":"AUDIO: ON";btn.setAttribute("aria-pressed",mode==="anc"?"mixed":String(on));btn.setAttribute("aria-label",{on:"Audio: on",anc:"Audio: noise cancelling, no rain, hum or noise",off:"Audio: off"}[mode])}};
+const btn=document.getElementById("audio"),label=()=>{if(btn){btn.textContent=!AC?WORDS.missing:!on?WORDS.off:!awake?WORDS.standby:WORDS[mode];btn.setAttribute("aria-pressed",mode==="anc"?"mixed":String(on));btn.setAttribute("aria-label",WORDS.labels[mode])}};
 let nb;const noise=()=>{if(nb)return nb;nb=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return nb};
 function begin(){
   if(!AC||awake)return;ac=ac||new AC();if(ac.state==="suspended")ac.resume();awake=true;
@@ -42,8 +42,7 @@ function hiss(o){const t=ac.currentTime+(o.at||0),s=ac.createBufferSource(),f=ac
 const N=n=>440*Math.pow(2,(n-69)/12);
 function boot(){[45,57,64,69,76].forEach((n,i)=>tone(N(n),{at:.05+i*.085,d:.9,v:.05,type:"triangle",wet:1}))}
 /* every company has its own little jingle */
-const JINGLE={acs:[["square",60,.1],["square",60,.1],["square",67,.22]],wt:[["triangle",57,.2],["triangle",64,.2],["triangle",71,.45]],serif:[["triangle",74,.12],["triangle",69,.12],["triangle",62,.35]],union:"heart",
-  derma:[["sine",76,.12],["sine",79,.12],["sine",83,.3]],brawn:[["sawtooth",45,.08],["sawtooth",48,.08],["sawtooth",52,.2]],ghost:[["sine",81,.3],["sine",80,.3],["sine",76,.5]],mnem:[["square",72,.05],["square",84,.05],["square",79,.05],["square",91,.12]]};
+const JINGLE=Object.fromEntries(Object.entries(DATA.companies).map(([co,c])=>[co,c.jingle]));
 const S={
   swipe(axis,dir){if(!ready("sw",.1))return;const up=dir>0;hiss({a:up?500:2400,b:up?2600:480,d:axis==="x"?.38:.26,v:axis==="x"?.085:.055,q:.9,wet:1});tone(axis==="x"?N(45):N(57),{to:axis==="x"?N(40):N(52),d:.18,v:.07})},
   form(){if(!alone("fm",.5))return;const sc=[69,71,72,76,79,81,83,84];for(let i=0;i<13;i++)tone(N(sc[(Math.random()*8|0)]+(Math.random()<.4?12:0)),{at:.15+i*.06+Math.random()*.05,d:.35,v:.010+.004*Math.random(),wet:1})},

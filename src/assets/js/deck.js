@@ -9,7 +9,7 @@ const CY=window.CY;
 const secs=[...document.querySelectorAll(".sec")];
 const cardsOf=secs.map(s=>[...s.querySelectorAll(".cardf")]);
 const cardPos=secs.map(()=>0);
-CY.si=0;let locked=false;
+CY.si=0;let locked=false;const BAR=DATA.interface.statusBar;
 
 /* build section dots */
 const secDots=document.getElementById("sec-dots");
@@ -30,7 +30,7 @@ function buildCardDots(){
     const d=document.createElement("div");
     d.className="cdot"+(c.dataset.hype!==undefined?" hypedot":"")+(i===cardPos[CY.si]?" on":"");
     d.tabIndex=0;d.setAttribute("role","button");
-    d.setAttribute("aria-label","Card "+(i+1));
+    d.setAttribute("aria-label",SAY(BAR.labels.card,{number:i+1}));
     d.addEventListener("click",()=>goCard(i));
     cardDots.appendChild(d);
   });
@@ -39,7 +39,7 @@ function updateLabel(){
   sdots.forEach((d,i)=>d.classList.toggle("on",i===CY.si));
   const total=cardsOf[CY.si].length,cur=cardPos[CY.si];
   const isAd=cardsOf[CY.si][cur].dataset.hype!==undefined;
-  posLabel.innerHTML=`<b>${secs[CY.si].dataset.title}</b><span>${isAd?"SPONSOR":"CARD "+(cur+1)+"/"+(total-1)}</span>`;if(window.CARD)CARD();
+  posLabel.innerHTML=`<b>${secs[CY.si].dataset.title}</b><span>${isAd?BAR.sponsor:BAR.card+" "+(cur+1)+"/"+(total-1)}</span>`;if(window.CARD)CARD();
 }
 function showCard(){
   cardsOf[CY.si].forEach((c,i)=>{
@@ -180,5 +180,5 @@ window.addEventListener("touchend",e=>{
   else if(Math.abs(dy)>48)dy>0?nextCard():prevCard();
   tx=tyy=null;
 },{passive:true});
-Object.assign(CY,{cardsOf,cardPos,posLabel,cardDots,updateLabel,secs});
+Object.assign(CY,{cardsOf,cardPos,posLabel,cardDots,updateLabel});
 })();

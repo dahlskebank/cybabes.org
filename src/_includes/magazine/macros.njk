@@ -1,0 +1,42 @@
+{# ============================================================
+	MACROS  —  src/_includes/magazine/macros.njk
+	============================================================
+	A macro is a small function that returns HTML. A template that
+	needs them starts with:
+		{% import "magazine/macros.njk" as m %}
+	and then writes {{ m.eyebrow(card.eyebrow) }}.
+
+	`rich` (eleventy.config.js) lets <b>, <em> and <br> through and
+	escapes everything else, so a stray < in a JSON file can't break
+	the page. `safe` then tells Nunjucks not to escape it again.
+	============================================================ #}
+
+{# The logo: a power button and the sign for woman in one #}
+{% macro logo(width, height, attributes) -%}
+<svg class="logo" width="{{ width }}" height="{{ height }}" viewBox="0 0 100 140" {{ attributes | safe }}><path d="M 35.6 14.2 A 34 34 0 1 0 64.4 14.2"/><line x1="50" y1="4" x2="50" y2="42"/><line x1="50" y1="79" x2="50" y2="118"/><line x1="30" y1="99" x2="70" y2="99"/></svg>
+{%- endmacro %}
+
+{# The small line on top of a card: parts with a pink square between them #}
+{% macro eyebrow(parts) -%}
+<div class="eyebrow">{% for part in parts %}{{ part }}{% if not loop.last %} <b>■</b> {% endif %}{% endfor %}</div>
+{%- endmacro %}
+
+{# A hologram in its frame. pic = anything with hologram, colour, alt and (optional) caption.
+	 holo-page.js finds the canvas by data-holo and draws in it. #}
+{% macro picture(pic, kind, style) -%}
+<div class="media{% if kind %} {{ kind }}{% endif %} live" style="{{ style }}--m:{{ pic.colour }}"><canvas class="holo" data-holo="{{ pic.hologram }}" role="img" aria-label="{{ pic.alt }}"></canvas>{% if pic.caption %}<div class="cap"><span>{{ pic.caption[0] }}</span><span>{{ pic.caption[1] }}</span></div>{% endif %}</div>
+{%- endmacro %}
+
+{# Body text: a list of short pieces, so mobile can show them one at a time later #}
+{% macro body(pieces) -%}
+{% for piece in pieces %}<p class="copy{% if piece.dim %} dim{% endif %}">{{ piece.text | rich | safe }}</p>
+{% endfor %}
+{%- endmacro %}
+
+{# The row of facts at the bottom of a card #}
+{% macro facts(list) -%}
+<div class="facts">
+	{% for fact in list %}<div><i>{{ fact.label }}</i>{% if fact.url %}<a href="{{ fact.url }}" target="_blank" rel="noopener">{{ fact.text }}</a>{% else %}{{ fact.text }}{% endif %}</div>
+	{% endfor %}
+</div>
+{%- endmacro %}

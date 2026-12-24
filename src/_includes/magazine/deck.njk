@@ -1,0 +1,18 @@
+{# The cards: three sections sideways, cards up and down. deck.js turns the pages.
+	 The last card of each section is its sponsor. #}
+{% set sections = cybabes.interface.sections %}
+<section class="sec" data-title="{{ sections.cover | upper }}">
+	{% include "magazine/cover.njk" %}
+	{% include "magazine/editors.njk" %}
+	{% set sponsor = cybabes.sponsors.cover %}{% include "magazine/sponsor.njk" %}
+</section>
+
+<section class="sec" data-title="{{ sections.featured | upper }}">
+	{% for babe in cybabes.babes %}{% include "magazine/babe.njk" %}{% endfor %}
+	{% set sponsor = cybabes.sponsors.featured %}{% include "magazine/sponsor.njk" %}
+</section>
+
+<section class="sec" data-title="{{ sections.upgrades | upper }}">
+	{% for review in cybabes.upgrades %}{% include "magazine/upgrade.njk" %}{% endfor %}
+	{% set sponsor = cybabes.sponsors.upgrades %}{% include "magazine/sponsor.njk" %}
+</section>

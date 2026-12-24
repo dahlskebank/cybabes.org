@@ -1,0 +1,37 @@
+{
+	"_comment": [
+		"feed = the news belt. Each line is one of: { tag, up } (green), { tag, down } (red), { news } or { alert } (amber).",
+		"reader = what the ticker says about the reader. {words in braces} are filled in by the scripts."
+	],
+	"feed": [
+		{ "tag": "NCX", "up": "22,417.06 ▲0.8%" },
+		{ "tag": "WEYLAND-TYRELL", "up": "▲2.4%" },
+		{ "tag": "SERIF", "down": "▼6.1%" },
+		{ "news": "WEYLAND-TYRELL IN TALKS TO BUY SERIF. SERIF HAS NO COMMENT, OR LEGS" },
+		{ "tag": "UNION-CR", "down": "▼0.8%" },
+		{ "tag": "BRAWNOIL", "up": "▲11.3%" },
+		{ "alert": "⚠ ALERT: SMOG ADVISORY LVL 4 — BREATHE RESPONSIBLY™" },
+		{ "tag": "DERMA", "down": "▼0.2%" },
+		{ "tag": "ACS", "up": "▲0.3% (ACS PROVIDES THIS TICKER)" },
+		{ "news": "RECALL: K-SERIES KNEES, BATCH 77-C. SQUEAK NOT DANGEROUS, JUST SAD" },
+		{ "tag": "GHOST+SHELL", "up": "▲1.1%" },
+		{ "news": "MOTORBALL: ZALEM 4–2 IRON CITY" },
+		{ "tag": "MNEMONIC", "down": "▼80 GB" },
+		{ "alert": "⚠ WANTED: NETRUNNER. ARMED, POLITE." },
+		{ "news": "WEATHER: RAIN (SPONSORED)" },
+		{ "news": "RESLEEVING CLINIC APOLOGISES: ONE SLEEVE, TWO CUSTOMERS" },
+		{ "news": "SHODAN CALLS FANS “INSECTS”. FANS THRILLED" },
+		{ "news": "YOUR DATA WAS SOLD 14× WHILE READING THIS" },
+		{ "alert": "PRESS 4 TO GET LOST. PRESS 3 TO BE REFUSED" }
+	],
+	"reader": {
+		"owes": "READER NOW OWES {amount}. LENDERS EXCITED",
+		"dispute": "READER DISPUTES BILL. BILL DISPUTES READER",
+		"closedAd": "READER CLOSED AN AD. {company} ▲4%",
+		"stared": "READER STARED AT {name} FOR {seconds} SECONDS",
+		"left": "READER LEFT FOR {seconds} SECONDS. WE COUNTED",
+		"soundOff": "READER TURNED OFF THE SOUND. WE CAN STILL HEAR READER",
+		"error404": "READER GOT LOST. THERE IS ONE ROAD",
+		"error403": "READER REFUSED ENTRY. READER TAKES IT WELL"
+	}
+}

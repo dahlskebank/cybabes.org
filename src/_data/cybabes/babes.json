@@ -1,0 +1,108 @@
+[
+	{
+		"id": "vanta",
+		"name": "Vanta Jensen",
+		"hologram": "vanta",
+		"colour": "255,95,176",
+		"alt": "Hologram of Vanta Jensen, golden visor and red lips",
+		"caption": ["Live", "Please do not touch"],
+		"eyebrow": ["Featured Babes", "Cover Star"],
+		"kicker": "Asked for all of it.",
+		"specs": [
+			{ "label": "CHASSIS", "text": "Serif full set, matte black", "point": [0.62, -1.42, -0.1] },
+			{ "label": "CHROME", "text": "98%", "point": [0.36, -0.22, 0.5] },
+			{ "label": "STILL ORIGINAL", "text": "one ear, for sentimental reasons", "point": [0.63, 0.02, -0.08] },
+			{ "label": "SUNGLASSES", "text": "built in, do not come off", "point": [-0.3, 0.075, 0.72] },
+			{ "label": "SPONSOR", "text": "Serif Enterprises", "point": [0.06, -1.62, 0.22] }
+		],
+		"body": [
+			{
+				"text": "Most people get chrome after an accident. Vanta got hers after a catalogue. She started with one arm, liked it, and asked what else they had."
+			},
+			{ "text": "Serif has since named a colour after her. It is black." }
+		],
+		"quote": "“I asked for this. Twice. They got the left hand wrong.”",
+		"warranty": { "text": "WARRANTY: ACTIVE, FRAMED, ON THE WALL", "kind": "ok" },
+		"note": "Styling by <em>Pris Luv</em>. Shot at Pyun Stages",
+		"statusBar": { "battery": "98%", "unit": "CHROME" }
+	},
+	{
+		"id": "dolly",
+		"name": "Dolly Nine",
+		"hologram": "dolly",
+		"colour": "255,179,71",
+		"alt": "Hologram of Dolly Nine, a camera for an eye and gears in her cheek",
+		"caption": ["Live", "Parts may come loose"],
+		"eyebrow": ["Featured Babes", "Vintage Corner"],
+		"kicker": "Discontinued. Still running.",
+		"specs": [
+			{ "label": "LEFT ARM", "text": "ex-Detroit police", "point": [0.9, -1.48, 0] },
+			{ "label": "RIGHT ARM", "text": "found in a steel mill", "point": [-0.9, -1.48, 0] },
+			{ "label": "EYES", "text": "used, have seen things", "point": [0.218, 0.05, 0.7] },
+			{ "label": "TORSO", "text": "Pinwheel, do not drop", "point": [0, -1.66, 0.22] },
+			{ "label": "HUMAN", "text": "86.5%, she claims", "point": [-0.16, 0.44, 0.6] }
+		],
+		"body": [
+			{ "text": "Dolly's model was cancelled nine years ago. No parts, no updates, no helpline. So she shops around." },
+			{
+				"text": "The left arm still reads people their rights. The right one gives a thumbs up on its own, usually near heat. She had one demand for this interview: no disassembly."
+			}
+		],
+		"quote": "“I'm not vintage. I'm in stock.”",
+		"warranty": { "text": "WARRANTY: VOID SINCE 2068", "kind": "void" },
+		"note": "Know whose arm this is? <em>Please don't tell us</em>",
+		"statusBar": { "network": "Property of Detroit PD", "note": "" }
+	},
+	{
+		"id": "armitage",
+		"name": "Armitage Reese",
+		"hologram": "armitage",
+		"colour": "255,106,69",
+		"alt": "Hologram of Armitage Reese, long blue hair and an open panel in her cheek",
+		"caption": ["Live", "Viewing time is billed"],
+		"eyebrow": ["Featured Babes", "On Duty"],
+		"kicker": "Built on Mars. Sent to protect you. Billed hourly.",
+		"specs": [
+			{ "label": "CHASSIS", "text": "Weyland-Tyrell Third Type", "point": [0.05, -0.98, 0.02] },
+			{ "label": "ORIGIN", "text": "Mars, officially denied", "point": [0.36, -0.16, 0.52] },
+			{ "label": "JOB", "text": "personal security", "point": [0.9, -1.48, 0] },
+			{ "label": "RATE", "text": "¤900 an hour, time travel extra", "point": [0.218, 0.05, 0.7] },
+			{ "label": "OPENING LINE", "text": "“Come with me if you want an invoice”", "point": [0.04, -0.43, 0.7] }
+		],
+		"body": [
+			{
+				"text": "She looks completely human, which is the illegal part. The Third Type was banned on Earth for being too convincing, so naturally there is a waiting list."
+			},
+			{ "text": "Clients call her warm, punctual and slightly from the future. She has never lost one. She has invoiced a few twice." }
+		],
+		"quote": "“I'll be back. That's a separate booking.”",
+		"warranty": { "text": "WARRANTY: OFF-WORLD ONLY", "kind": "" },
+		"note": "Queue for a Third Type: <em>14 months, or one favour</em>",
+		"statusBar": { "meter": 0.25 }
+	},
+	{
+		"id": "motoko",
+		"name": "Motoko Shodan",
+		"hologram": "motoko",
+		"colour": "36,224,255",
+		"alt": "Hologram of Motoko Shodan, circuits in her face and cables from her neck",
+		"caption": ["Live", "She can see you too"],
+		"eyebrow": ["Featured Babes", "By Her Permission"],
+		"kicker": "Perfect body. Looks down on yours.",
+		"specs": [
+			{ "label": "SLEEVE", "text": "her fourth. The others resigned", "point": [0.9, -1.48, 0] },
+			{ "label": "GHOST", "text": "present, unimpressed", "point": [0.05, 0.4, 0.63] },
+			{ "label": "FIRMWARE", "text": "writes her own", "point": [0.12, -1.02, 0.02] },
+			{ "label": "RANK", "text": "first-degree black belt", "point": [-0.9, -1.48, 0] },
+			{ "label": "FANS", "text": "4.1 million, she calls them insects", "point": [-0.218, 0.05, 0.7] }
+		],
+		"body": [
+			{ "text": "We asked for thirty minutes. She had already read our questions, our inbox and our medical records, and answered in that order." },
+			{ "text": "When we were done, she stepped off the roof. Backwards. Our photographer has not spoken since." }
+		],
+		"quote": "“Look at you. Meat, with a notebook.”",
+		"warranty": { "text": "WARRANTY: SHE WROTE IT", "kind": "void" },
+		"note": "Ghost insured by <em>Ghost & Shell</em>, at her suggestion",
+		"statusBar": { "network": "I let you in", "note": "(you're welcome)" }
+	}
+]

@@ -1,0 +1,22 @@
+{
+	"_comment": "The cover card. eyebrow = the small line on top, printed with ■ between the parts. Tags allowed in texts: <b>, <b class='pk'> (pink), <b class='cy'> (cyan), <b class='rd'> (red), <em> and <br>.",
+	"eyebrow": ["Chrome Culture Quarterly", "Issue #412", "July 2077"],
+	"title": "CYBABES",
+	"tagline": "Your Body Is A Subscription!™",
+	"cover": {
+		"hologram": "vanta",
+		"colour": "255,45,149",
+		"alt": "Hologram of Vanta Jensen, golden visor and red lips",
+		"headline": ["“I asked", "for this”"],
+		"copy": "<b class='pk'>VANTA JENSEN</b> is 98% chrome, has zero regrets and one very long invoice.",
+		"teasers": [
+			{ "name": "Dolly Nine", "text": "Whose arm is that?" },
+			{ "name": "Armitage Reese", "text": "Your bodyguard, billed hourly" },
+			{ "name": "Motoko Shodan", "text": "Perfect, and tired of you" },
+			{ "name": "Tested", "text": "We put a chip in our reviewer's neck. It loved it" }
+		]
+	},
+	"visitors": 8442193004,
+	"badges": [{ "text": "BEST VIEWED IN NETWATCH NAVIGATOR 12.0" }, { "text": "100% GHOST-SAFE COOKIES", "pink": true }],
+	"construction": "PERPETUALLY UNDER CONSTRUCTION"
+}

@@ -1,0 +1,12 @@
+{# The last card of a section, an ad (`sponsor` is set in deck.njk). Text: src/_data/cybabes/sponsors.json,
+	 colour and hologram: the company in companies.json. data-hype marks it for deck.js. #}
+{% set company = cybabes.companies[sponsor.company] %}
+<article class="cardf hypecard" data-hype>
+	<div class="hype-fill {{ company.class }}">
+		<canvas class="holo" data-holo="{{ company.hologram }}" data-zoom="{{ sponsor.zoom }}" aria-hidden="true"></canvas>
+		<span class="hype-tag">{{ cybabes.interface.ad.sponsor }}</span>
+		<div class="txt"><div class="big1">{{ sponsor.big }}</div><div class="big2">{{ sponsor.slogan }}</div></div>
+		<div class="txt"><div class="big3">{{ sponsor.line }}</div></div>
+		<div class="continue">{{ cybabes.interface.ad.continue }}</div>
+	</div>
+</article>

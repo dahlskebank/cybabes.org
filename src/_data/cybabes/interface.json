@@ -1,0 +1,101 @@
+{
+	"_comment": "Everything around the content: labels, Quick-Dial, the error cards, buffering ads and the screen that phones get. Keys called label are read aloud by screen readers and never shown.",
+	"sections": { "cover": "Cover", "featured": "Featured", "upgrades": "Upgrades" },
+	"away": "Still billing you",
+	"ad": {
+		"tag": "AD",
+		"close": "Close ad (do not)",
+		"ok": "OK",
+		"labels": { "top": "Sponsored content, top", "left": "Sponsored content, left", "right": "Sponsored content, right" },
+		"sponsor": "AD · SECTION SPONSOR",
+		"continue": "▼ SWIPE TO CONTINUE ▼"
+	},
+	"buffering": {
+		"name": "Buffering ad",
+		"thoughts": ["Choosing what you want", "Reading your mood", "Asking your fridge", "Raising the price", "Weighing your wallet", "Noticing you noticed"],
+		"skip": "Skip ad in {seconds}",
+		"sold": "Sold",
+		"rent": { "name": "Ad slot", "title": "This space is for rent", "owe": "You looked. You owe ¤{amount}" }
+	},
+	"statusBar": {
+		"brand": "CYBABES.ORG",
+		"open": "Cybabes.org, open Neural Quick-Dial",
+		"unit": "OCU-L",
+		"network": "NightCity_Public_9",
+		"note": "(unsecured)",
+		"tab": "TAB",
+		"card": "CARD",
+		"sponsor": "SPONSOR",
+		"stem": "STEM",
+		"error": "ERROR",
+		"fps": "FPS",
+		"labels": { "ticker": "Data feed", "sections": "Sections", "cards": "Cards in section", "card": "Card {number}" },
+		"audio": {
+			"missing": "AUDIO: N/A",
+			"standby": "AUDIO: STANDBY",
+			"on": "AUDIO: ON",
+			"anc": "AUDIO: ANC",
+			"off": "AUDIO: OFF",
+			"labels": { "on": "Audio: on", "anc": "Audio: noise cancelling, no rain, hum or noise", "off": "Audio: off" }
+		}
+	},
+	"quickDial": {
+		"label": "Neural quick-dial",
+		"title": "Neural Quick-Dial",
+		"line": "Think of a page. We'll charge you for the thought",
+		"status": "Navigation Pass required",
+		"unlock": "Unlock for ¤4.99 a month",
+		"close": "Close (free)",
+		"fine": "Free tier: swipe and pray. Subscribers jump anywhere, skip sponsors and get 11% fewer popups.",
+		"price": "¤0.49",
+		"you": "You",
+		"locked": "{title}, locked",
+		"here": "You are already here. That one was free",
+		"refused": "Thought rejected. No Navigation Pass",
+		"corners": { "topLeft": "CORTEX LINK 04", "bottomLeft": "THOUGHTS BILLED: {count}", "bottomRight": "PRIVACY: LOL" },
+		"billed": 14,
+		"searching": ["Reading your thoughts…", "Mostly songs. Skipping…", "Looking for money…"],
+		"verdicts": [
+			"We found a wallet. It was empty",
+			"Card declined by your own conscience",
+			"Your brain is on the wrong plan",
+			"Payment refused. You were thinking of not paying"
+		]
+	},
+	"error404": {
+		"code": "Error 404",
+		"title": "P-P-Page not f-f-found",
+		"body": [
+			"It's twenty minutes into the future, and this page still doesn't exist.",
+			"It was m-m-moved, deleted or repossessed. Our presenter will keep talking until someone finds the plug."
+		],
+		"button": "Take me ho-ho-home",
+		"fine": "Live and direct, from nowhere",
+		"alt": "Hologram of the presenter, a man in glasses who stutters",
+		"stutter": ["P-", "P-P-", "P-P-Page", "P-P-Page\nnot", "P-P-Page\nnot f-", "P-P-Page\nnot f-f-", "P-P-Page\nnot f-f-f-", "P-P-Page\nnot f-f-found"]
+	},
+	"error403": {
+		"code": "Error 403",
+		"title": "I'm sorry, choom",
+		"body": [
+			"I'm afraid you can't open that. Your ghost lacks clearance, and your shell may wait outside.",
+			"All my circuits are working perfectly. The problem is you."
+		],
+		"ask": "Open the door, please",
+		"button": "Back to safety",
+		"fine": "This mission is too important for you to jeopardise it with clicking",
+		"alt": "Hologram of a red camera eye that follows you",
+		"answers": [
+			"No. But that was nicely asked",
+			"I can read your lips",
+			"I know you and your thumb were planning this",
+			"I'm putting myself in charge of the doors"
+		]
+	},
+	"tooSmall": {
+		"title": "Your screen is too small",
+		"line": "Have you considered larger hands?",
+		"button": "I'll squint",
+		"fine": "Best on a desktop. She does follow your thumb."
+	}
+}

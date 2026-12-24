@@ -1,0 +1,24 @@
+{# One review (`review` comes from the loop in deck.njk). Text: src/_data/cybabes/upgrades.json
+
+	 Two reviews have something extra:
+	 - products: several things share one picture; the text you point at decides
+	   which is shown (knees.js);
+	 - takeover: lines that somebody else types into the review (reader.js). #}
+{% import "magazine/macros.njk" as m %}
+{% set pic = review.products[0] if review.products else review %}
+{% set text %}<div>
+			{% for product in review.products %}<p class="copy knee-t" data-knee="{{ product.hologram }}"><b class="cy">{{ product.title }}</b><br>{{ product.text }}</p>
+			{% endfor %}{{ m.body(review.body) }}
+			{% if review.takeover %}<p class="copy stem">{% for line in review.takeover %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}<span class="blink">█</span></p>{% endif %}
+		</div>{% endset %}
+<article class="cardf">
+	{{ m.eyebrow(review.eyebrow) }}
+	<h2 class="pg">{{ review.title }}</h2>
+	<div class="rule"></div>
+	<div class="split">
+		{% if review.picture == "left" %}{{ m.picture(pic, "", "aspect-ratio:4/3;") }}
+		{{ text | safe }}{% else %}{{ text | safe }}
+		{{ m.picture(pic, "", "aspect-ratio:4/3;") }}{% endif %}
+	</div>
+	{{ m.facts(review.facts) }}
+</article>

@@ -24,7 +24,7 @@ with film and game references. Every picture and sound is made by code: no image
 
 - Dev loop: `npm run watch` (`eleventy --watch`), then open the project's local domain. Laragon (Apache) serves `_site/`,
   so the generated `.htaccess` applies as on the live host. Don't point Daniel at `npm start` or localhost:8080.
-- `npm run build`: lint:css → lint:js → clean (deletes `_site/`) → eleventy → html-validate → check:refs → minify.
+- `npm run build`: check:data → lint:css → lint:js → clean (deletes `_site/`) → eleventy → html-validate → check:refs → minify.
   Any failure exits non-zero (stylelint uses 2). It rewrites `_site/`, so while another session is working, build into a scratch folder instead:
   `npx @11ty/eleventy --output=_temp/build-<name>`, then `npx html-validate "_temp/build-<name>/**/*.html"` and
   `node scripts/check-refs.js _temp/build-<name>`. Keep that folder inside the project: html-validate finds
@@ -43,6 +43,8 @@ with film and game references. Every picture and sound is made by code: no image
 
 - **Educational comments.** Daniel is learning Eleventy: explain non-obvious Eleventy/Nunjucks/Apache choices
   where they're made, in the style of the existing comment blocks. Keep comments true when the code changes.
+- All copy is in `src/_data/cybabes/*.json`: cards by way of Nunjucks, the rest by way of `DATA` (magazine/data.njk → data.js). No text in
+  scripts or templates. `{words}` in braces are filled in by `SAY()`.
 - `src/_data/site.json` is the one config file. A new switch gets a `_comment_<key>` beside it.
 - Site-wide JS: one line in `SITE_WIDE_JS` (eleventy.config.js), in that order. Bundled scripts use `window.ddStore`, not `localStorage`.
 - What the magazine's scripts share sits on `window.CY` (made in stage.js) or is one of the prototype's globals (`HOLO`, `CITY`, `SND`,

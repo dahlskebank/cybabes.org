@@ -28,6 +28,22 @@ points npm at Git for Windows' bash). Serve `_site/` with Apache, or run `npm st
 | 3, 4 | Be refused, get lost |
 | Esc | Close |
 
+## Change the text
+
+Every word is in `src/_data/cybabes/`. Edit the JSON, save, and `npm run watch` rebuilds the page.
+
+| File | What it holds |
+|---|---|
+| `issue.json`, `editors.json` | The cover, and the letter from the editors |
+| `babes.json`, `upgrades.json` | The four babes and the four reviews |
+| `ads.json`, `companies.json`, `sponsors.json` | The 24 ads, who pays for them, and the full-page ads |
+| `ticker.json`, `popups.json` | The news belt and what it says about the reader, and the popups |
+| `bill.json`, `visionplus.json` | The tab with its prices, and the eyes that expire |
+| `interface.json` | Status bar, Quick-Dial, 403, 404, buffering ads, too-small screen |
+| `holograms.json` | How each hologram looks and moves. Tuned by hand: change with care |
+
+`npm run check:data` (also part of the build) tells you if a name in one file doesn't match another.
+
 ## Where things are
 
 | What | Where |

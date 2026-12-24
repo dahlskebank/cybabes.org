@@ -1,0 +1,26 @@
+{# ============================================================
+	DATA FOR THE SCRIPTS  —  src/_includes/magazine/data.njk
+	============================================================
+	The cards above are written by Nunjucks. But some text appears
+	later, put there by JavaScript: ads, popups, news, the receipt.
+	This prints that part of src/_data/cybabes/ once, as JSON. A
+	<script> with this type is not run; data.js reads it.
+
+	forScripts (eleventy.config.js) leaves out the _comment keys and
+	writes "<" as \u003c, so a text can never end the block early.
+	pick keeps only the named keys: the rest is in the HTML already.
+	============================================================ #}
+{% set forTheScripts = {
+	companies: cybabes.companies,
+	ads: cybabes.ads,
+	ticker: cybabes.ticker,
+	popups: cybabes.popups,
+	bill: cybabes.bill,
+	visionplus: cybabes.visionplus,
+	interface: cybabes.interface,
+	holograms: cybabes.holograms,
+	visitors: cybabes.issue.visitors,
+	babes: cybabes.babes | pick("id", "name", "statusBar"),
+	upgrades: cybabes.upgrades | pick("id", "products", "facts")
+} %}
+<script type="application/json" id="cy-data">{{ forTheScripts | forScripts | safe }}</script>

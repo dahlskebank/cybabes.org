@@ -1,0 +1,19 @@
+[
+	{ "title": "WINNER.EXE", "big": "CONGRATULATIONS", "text": "$100 has been deposited*", "link": "Click to accept", "loud": true },
+	{
+		"title": "SECURITY_CTR",
+		"big": "WARNING",
+		"text": "ALERT! VIRUS DETECTED IN OCULAR NODE",
+		"link": "To Remove Viruses, Click here",
+		"warning": true
+	},
+	{ "title": "FREE_MONEY", "big": "You win $$$$$!!!", "text": "(payable in ad impressions)", "link": "Claim now", "loud": true },
+	{ "title": "HELPFUL.SYS", "big": "DOWNLOAD", "text": "our solution!", "link": "solution.exe (666 MB)", "loud": true },
+	{ "title": "GHOST+SHELL", "big": "IS YOUR SLEEVE INSURED?", "text": "1 in 3 goes missing", "link": "Check if yours is home" },
+	{ "title": "HOT_FIRMWARE", "big": "HOT SINGLES", "text": "need firmware updates in your area", "link": "Update them", "loud": true },
+	{ "title": "WRRNTY.DLL", "big": "YOUR WARRANTY", "text": "misses you. Call now.", "link": "Reconnect ♥" },
+	{ "title": "SRVO_TRICK", "big": "1 WEIRD SERVO TRICK", "text": "repairmen HATE her", "link": "Learn the trick", "loud": true },
+	{ "title": "MNEMONIC.EXE", "big": "YOUR HEAD IS FULL", "text": "80 of 80 GB used", "link": "Delete childhood", "warning": true },
+	{ "title": "STACK.BAK", "big": "YOUR SLEEVE HAS EXPIRED", "text": "Please vacate the body", "link": "Resleeve now" },
+	{ "title": "STEM.SYS", "big": "PERMISSION NEEDED", "text": "Let Stem operate your body?", "link": "Yes / Also yes", "warning": true }
+]

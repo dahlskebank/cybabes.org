@@ -1,0 +1,28 @@
+{
+	"_comment": "The letter from the editors: the second card of the cover section. dim = smaller, greyer text. A fact with a url becomes a link.",
+	"eyebrow": ["Cover", "From The Editors"],
+	"title": "Welcome Back, Chassis-Holders",
+	"hologram": "logo",
+	"colour": "255,45,149",
+	"alt": "Hologram: logo",
+	"caption": ["Cybabes", "Est. 2069"],
+	"body": [
+		{
+			"text": "Whether you're 4% chrome or 98%, remember: maintenance is self-love, warranties are boundaries, and repossession is just the universe redistributing you."
+		},
+		{
+			"text": "This issue is about ownership. Vanta owns every part of herself. Dolly owns parts of several other people. Most of you are still leasing, and we think that's beautiful."
+		},
+		{
+			"text": "Swipe sideways for sections. Swipe up and down for cards. There is no scrolling. There is no page. You are the page. You're the page. We sent it to your brain.",
+			"dim": true
+		},
+		{ "text": "Resistance voids your warranty.", "dim": true }
+	],
+	"facts": [
+		{ "label": "Publisher", "text": "ACS. They provide everything", "url": "https://alphaconsumerservices.com" },
+		{ "label": "Cover shoot", "text": "Pyun Stages. 23 days, on somebody else's set" },
+		{ "label": "Styling", "text": "Pris Luv" },
+		{ "label": "Advice, legal, HR", "text": "Trish, a licensed hologram" }
+	]
+}

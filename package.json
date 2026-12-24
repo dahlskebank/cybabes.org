@@ -1,6 +1,6 @@
 {
   "name": "cybabes-org",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "CYBABES, Chrome Culture Quarterly: a satirical magazine from 2077, made entirely of code",
   "engines": {
@@ -9,11 +9,12 @@
   "scripts": {
     "start": "eleventy --serve",
     "watch": "eleventy --watch",
-    "build": "npm run lint:css && npm run lint:js && npm run clean && eleventy && html-validate \"_site/**/*.html\" && npm run check:refs && node scripts/minify.js",
+    "build": "npm run check:data && npm run lint:css && npm run lint:js && npm run clean && eleventy && html-validate \"_site/**/*.html\" && npm run check:refs && node scripts/minify.js",
     "clean": "node scripts/clean.js",
     "validate": "html-validate \"_site/**/*.html\"",
     "lint:css": "stylelint \"src/assets/css/*.css\"",
     "lint:js": "node scripts/check-js.js",
+    "check:data": "node scripts/check-data.js",
     "check:refs": "node scripts/check-refs.js",
     "baseline": "node scripts/baseline.mjs",
     "check:live": "node scripts/check-live.mjs",

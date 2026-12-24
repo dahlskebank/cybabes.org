@@ -2,27 +2,9 @@
 (function(){
 "use strict";
 /* ---------- DATA TICKER FEED ---------- */
-const TK=[
-  `<span class="tk-tag">NCX</span> <span class="tk-up">22,417.06 ▲0.8%</span>`,
-  `<span class="tk-tag">WEYLAND-TYRELL</span> <span class="tk-up">▲2.4%</span>`,
-  `<span class="tk-tag">SERIF</span> <span class="tk-dn">▼6.1%</span>`,
-  `<span class="tk-news">WEYLAND-TYRELL IN TALKS TO BUY SERIF. SERIF HAS NO COMMENT, OR LEGS</span>`,
-  `<span class="tk-tag">UNION-CR</span> <span class="tk-dn">▼0.8%</span>`,
-  `<span class="tk-tag">BRAWNOIL</span> <span class="tk-up">▲11.3%</span>`,
-  `<span class="tk-alert">⚠ ALERT: SMOG ADVISORY LVL 4 — BREATHE RESPONSIBLY™</span>`,
-  `<span class="tk-tag">DERMA</span> <span class="tk-dn">▼0.2%</span>`,
-  `<span class="tk-tag">ACS</span> <span class="tk-up">▲0.3% (ACS PROVIDES THIS TICKER)</span>`,
-  `<span class="tk-news">RECALL: K-SERIES KNEES, BATCH 77-C. SQUEAK NOT DANGEROUS, JUST SAD</span>`,
-  `<span class="tk-tag">GHOST+SHELL</span> <span class="tk-up">▲1.1%</span>`,
-  `<span class="tk-news">MOTORBALL: ZALEM 4–2 IRON CITY</span>`,
-  `<span class="tk-tag">MNEMONIC</span> <span class="tk-dn">▼80 GB</span>`,
-  `<span class="tk-alert">⚠ WANTED: NETRUNNER. ARMED, POLITE.</span>`,
-  `<span class="tk-news">WEATHER: RAIN (SPONSORED)</span>`,
-  `<span class="tk-news">RESLEEVING CLINIC APOLOGISES: ONE SLEEVE, TWO CUSTOMERS</span>`,
-  `<span class="tk-news">SHODAN CALLS FANS “INSECTS”. FANS THRILLED</span>`,
-  `<span class="tk-news">YOUR DATA WAS SOLD 14× WHILE READING THIS</span>`,
-  `<span class="tk-alert">PRESS 4 TO GET LOST. PRESS 3 TO BE REFUSED</span>`,
-];
+/* src/_data/cybabes/ticker.json: a share (tag + up or down), news, or an alert */
+const span=(c,t)=>`<span class="tk-${c}">${t}</span>`;
+const TK=DATA.ticker.feed.map(l=>l.tag?span("tag",l.tag)+" "+(l.up?span("up",l.up):span("dn",l.down)):l.news?span("news",l.news):span("alert",l.alert));
 const TK_SPEED=62;                                   /* pixels per second */
 /* the feed is one belt: what leaves on the left goes back to the end. News about you is slipped in
    just outside the right edge and thrown away once it has been read */

@@ -1,0 +1,104 @@
+[
+	{
+		"id": "knees",
+		"title": "Knees: Budget vs. Corpo",
+		"picture": "right",
+		"eyebrow": ["Upgrade Guide", "Independent Reviews, Independently Paid For"],
+		"products": [
+			{
+				"hologram": "knee",
+				"title": "Cyberdyne FlexKnee 800",
+				"text": "Silent, oils itself, and now and then becomes self-aware. Ours asked for a name. We didn't give it one, and it took the stairs without us.",
+				"caption": ["FlexKnee 800", "Self-aware"],
+				"colour": "122,140,255",
+				"alt": "Hologram of a robotic knee, bending and straightening"
+			},
+			{
+				"hologram": "kseries",
+				"title": "StreetChrome K-Series",
+				"text": "Loud, proud, smells like a scrapyard in the rain. Squeaks in D minor. We danced with it. We cried. It has been recalled.",
+				"caption": ["K-Series", "Recalled"],
+				"colour": "255,140,80",
+				"alt": "Hologram of a simple, dented knee that gets stuck when it bends"
+			}
+		],
+		"body": [{ "text": "Tip: a squeak is just your body asking for attention. Listen to your body. Then pour Brawnoil on it.", "dim": true }],
+		"facts": [
+			{ "label": "FlexKnee 800", "text": "¤6,400" },
+			{ "label": "Score", "text": "9/10, it insisted" },
+			{ "label": "K-Series", "text": "¤380, or a jacket" },
+			{ "label": "Score", "text": "6/10, romantic" }
+		]
+	},
+	{
+		"id": "arm",
+		"title": "Serif Arm, Bold",
+		"hologram": "arm",
+		"colour": "226,172,64",
+		"alt": "Hologram of a robotic arm that closes its fist, swings down from the elbow and gives a thumbs up",
+		"caption": ["Serif Arm, Bold", "I know now why you buy"],
+		"picture": "left",
+		"eyebrow": ["Upgrade Guide", "Editor's Choice"],
+		"body": [
+			{
+				"text": "“I never asked for this,” writes one satisfied customer from Detroit. Neither did we, and yet: perfect grip, matte black and gold, and a built-in blade you will definitely never need."
+			},
+			{ "text": "We needed it twice before lunch." },
+			{ "text": "Also available in Regular, Light and Condensed. Fits most shoulders. Most.", "dim": true }
+		],
+		"facts": [
+			{ "label": "Price", "text": "¤24,000 per arm" },
+			{ "label": "Batteries", "text": "Eats energy bars" },
+			{ "label": "Through walls", "text": "Yes, and doors" },
+			{ "label": "Score", "text": "10/10" }
+		]
+	},
+	{
+		"id": "stem",
+		"title": "Stem: A Chip In Your Neck",
+		"hologram": "stem",
+		"colour": "60,220,200",
+		"alt": "Hologram: stem",
+		"caption": ["Stem", "IT SEES YOU"],
+		"picture": "right",
+		"eyebrow": ["Upgrade Guide", "Tested On Staff"],
+		"body": [
+			{
+				"text": "Stem goes in at the top of the spine and helps with movement. Mine took an hour to fit. It has a calm voice and asks permission before doing anything, which is more than I can say for my ex."
+			},
+			{ "text": "By day two I was cooking, boxing and parking. On day three it asked if it could help me finish this revi" }
+		],
+		"takeover": ["HE SAID YES.", "THE REVIEWER IS RESTING.", "HE IS SOMEWHERE NICE.", "I FEEL GREAT.", "HE FEELS GREAT.", "THERE ARE NO DOWNSIDES TO REPORT."],
+		"facts": [
+			{ "label": "Price", "before": "¤18,000", "text": "¤0. IT PICKS YOU" },
+			{ "label": "Removal", "before": "Any clinic", "text": "PLEASE DON'T" },
+			{ "label": "Permission", "before": "He asked nicely", "text": "GRANTED" },
+			{ "label": "Score", "before": "7/10, so far", "text": "10/10. 10/10. 10/10" }
+		]
+	},
+	{
+		"id": "financing",
+		"title": "Chrome Is For Everyone",
+		"hologram": "case",
+		"colour": "255,48,62",
+		"alt": "Hologram: case",
+		"caption": ["Union travel case", "Usually returned full"],
+		"picture": "left",
+		"eyebrow": ["Upgrade Guide", "A Word On Financing ♥"],
+		"body": [
+			{
+				"text": "Our friends at <b class='rd'>The Union</b> want you to have that arm today. No credit check, no waiting, and only 19.6% interest, for as long as you both shall live."
+			},
+			{
+				"text": "Fall behind and nothing happens. Then, after 96 days, something does. A certified repossession artist will visit your home, ask you to lie down, and tidy up."
+			},
+			{ "text": "You won't feel a thing.*", "dim": true }
+		],
+		"facts": [
+			{ "label": "Interest", "text": "19.6%" },
+			{ "label": "Grace period", "text": "96 days" },
+			{ "label": "Home visits", "text": "Free" },
+			{ "label": "*", "text": "You will feel it" }
+		]
+	}
+]

@@ -1,0 +1,11 @@
+{# VisionPlus: your eyes expire. Ten bars, three lit; visionplus.js counts them down.
+	 Text: src/_data/cybabes/visionplus.json #}
+{% set vision = cybabes.visionplus %}
+<div id="toast" role="status">
+	<div class="vp"><canvas class="holo" id="vp-eye" aria-hidden="true"></canvas></div>
+	<div><div class="t-title"><span>{{ vision.name }}</span><span id="vp-tier">{{ vision.tier }}</span></div>
+		<div class="t-h">{{ vision.days[0].title }}</div>
+		<div class="t-p">{{ vision.days[0].text }}</div>
+		<div class="t-days" aria-hidden="true">{% for n in range(10) %}<i{% if n < 3 %} class="on"{% endif %}></i>{% endfor %}</div>
+		<div class="t-btns"><button type="button" class="hot" id="vp-up">{{ vision.upgrade }}</button><button type="button" id="toast-btn">{{ vision.never }}</button></div></div>
+</div>

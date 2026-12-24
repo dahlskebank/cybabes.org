@@ -1,0 +1,58 @@
+{
+	"_comment": [
+		"The eight advertisers. The key (acs, wt …) is used in ads.json and sponsors.json.",
+		"class = their look in style.css. colour = red, green, blue. hologram = a key in holograms.json; hologramTall = another one for tall ads.",
+		"jingle = [wave, note, seconds] …, or \"heart\" for a heartbeat. Notes are MIDI numbers: 60 is middle C, +1 is one key up."
+	],
+	"acs": {
+		"name": "Alpha Consumer Services",
+		"class": "hype-acs",
+		"colour": [255, 122, 20],
+		"hologram": "acs",
+		"jingle": [["square", 60, 0.1], ["square", 60, 0.1], ["square", 67, 0.22]]
+	},
+	"wt": {
+		"name": "Weyland-Tyrell",
+		"class": "hype-gradient-anim",
+		"colour": [214, 96, 255],
+		"hologram": "pyramid",
+		"jingle": [["triangle", 57, 0.2], ["triangle", 64, 0.2], ["triangle", 71, 0.45]]
+	},
+	"serif": {
+		"name": "Serif Enterprises",
+		"class": "hype-serif",
+		"colour": [226, 172, 64],
+		"hologram": "arm",
+		"jingle": [["triangle", 74, 0.12], ["triangle", 69, 0.12], ["triangle", 62, 0.35]]
+	},
+	"union": { "name": "The Union", "class": "hype-red", "colour": [255, 48, 62], "hologram": "heart", "jingle": "heart" },
+	"derma": {
+		"name": "DermaTrue™",
+		"class": "hype-pink",
+		"colour": [255, 64, 168],
+		"hologram": "mask",
+		"jingle": [["sine", 76, 0.12], ["sine", 79, 0.12], ["sine", 83, 0.3]]
+	},
+	"brawn": {
+		"name": "Brawnoil",
+		"class": "hype-brawn",
+		"colour": [150, 240, 20],
+		"hologram": "drop",
+		"jingle": [["sawtooth", 45, 0.08], ["sawtooth", 48, 0.08], ["sawtooth", 52, 0.2]]
+	},
+	"ghost": {
+		"name": "Ghost & Shell",
+		"class": "hype-cyan",
+		"colour": [36, 200, 255],
+		"hologram": "ghost",
+		"hologramTall": "shells",
+		"jingle": [["sine", 81, 0.3], ["sine", 80, 0.3], ["sine", 76, 0.5]]
+	},
+	"mnem": {
+		"name": "Mnemonic Storage",
+		"class": "hype-mnem",
+		"colour": [92, 124, 255],
+		"hologram": "brain",
+		"jingle": [["square", 72, 0.05], ["square", 84, 0.05], ["square", 79, 0.05], ["square", 91, 0.12]]
+	}
+}

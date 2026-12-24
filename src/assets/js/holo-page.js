@@ -5,39 +5,14 @@
 (function(){
 "use strict";
 const stage=document.getElementById("stage"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-/* look of each hologram: colours, size, how it moves. spin = turns all the way round, sway = looks left and right */
-const LOOK={
-  acs:{A:"#ffb067",B:"#ff5a00",C:"#ffe3bd",zoom:4.0,spin:.62,coin:1,pitch:.10},
-  pyramid:{A:"#ff8ad0",B:"#5a7bff",C:"#ffe28a",zoom:3.2,yaw:.62,sway:.10,pitch:.30,off:[0,.16,0],K:5,creep:.34},
-  arm:{A:"#ffe7b0",B:"#c8952c",C:"#ffd24a",zoom:3.9,yaw:.30,sway:.42,pitch:.04,off:[0,-.10,0],K:1},
-  heart:{A:"#ff7a7a",B:"#d0142f",C:"#ffc0c0",zoom:4.0,sway:.14,pitch:.08,beat:1,jump:.26,off:[0,-.06,0]},
-  case:{A:"#ff8a8a",B:"#b3122a",C:"#ff3b3b",zoom:3.7,sway:.8,pitch:.32,beat:.5},
-  mask:{A:"#ffa0d4",B:"#c24bff",C:"#ff3d7f",zoom:5.2,Y:"#8fe6ff",sway:.34,pitch:.04,off:[0,-.13,.2],K:4},
-  drop:{A:"#efff6a",B:"#58e000",C:"#ffffff",zoom:3.3,sway:.06,pitch:.26,off:[0,.0,0],K:2},
-  shells:{A:"#a9f1ff",B:"#2a86ff",C:"#ffffff",zoom:4.3,sway:.16,pitch:.13,off:[0,-.06,0],K:11},
-  ghost:{A:"#8df5ff",B:"#2a7bff",C:"#ffffff",zoom:3.8,yaw:-.28,sway:.22,pitch:.04,off:[.10,.0,0],K:7},
-  brain:{A:"#b7caff",B:"#4664ff",C:"#ffffff",zoom:4.0,spin:.5,pitch:.12,off:[0,-.03,0],K:3},
-  kseries:{A:"#ffd9ae",B:"#ff6a3c",C:"#fff0a8",px:1.42,zoom:3.75,yaw:1.12,sway:.30,pitch:.06,off:[0,-.03,0],K:12},
-  knee:{A:"#9fe8ff",B:"#7a5cff",C:"#ffb800",zoom:4.15,yaw:1.12,sway:.30,pitch:.06,off:[0,.02,0],K:8},
-  stem:{A:"#7dffd8",B:"#2a8cff",C:"#ffb800",zoom:3.6,sway:.9,yaw:2.6,pitch:.05},
-  logo:{A:"#ffffff",B:"#ff2d95",C:"#24e0ff",zoom:3.7,spin:.5,pitch:.10,off:[0,-.04,0]},
-  /* H = hair, Y = eyes, L = lips */
-  vanta:{A:"#ff5fb0",B:"#5a7bff",C:"#ffc02e",L:"#ff1e46",yaw:-.34,face:1},
-  dolly:{A:"#ffb347",B:"#ff5a7a",C:"#ff7a55",D:"#2fd6c8",H:"#dfe9ff",yaw:-.18,face:1},
-  armitage:{A:"#ffa892",B:"#c04a8c",C:"#ff3a3a",H:"#3d74ff",L:"#ff2f4a",yaw:.30,face:1,fade:.45,zoom:3.55,off:[0,-.34,0]},
-  motoko:{A:"#24e0ff",B:"#8c5cff",C:"#ff4d9d",yaw:.26,face:1},
-  dahl:{A:"#7fe9ff",B:"#ff3d9a",C:"#ffc02e",yaw:-.10,face:1,turn:1.3,round:1,head:2,zoom:3.35,off:[0,-.06,0]},
-  mind:{A:"#b7caff",B:"#4664ff",C:"#ffc02e",zoom:4.12,spin:.34,pitch:.08,calm:.22,off:[0,-.13,0],fade:.16}
-};
-LOOK.loader={A:"#d9dbe3",B:"#747a8c",C:"#f2f3f7",zoom:3.9,spin:1.15,pitch:.42};
-LOOK.lens={A:"#ff5038",B:"#8a0010",C:"#ff3018",zoom:4.0,gaze:1,slow:1};
-LOOK.eye={A:"#ffd98a",B:"#b46a10",C:"#ffc02e",zoom:3.7,gaze:1};
+/* look of each hologram: src/_data/cybabes/holograms.json */
+const LOOK=DATA.holograms;
 const BUST={zoom:3.62,off:[0,-.36,0],fade:.7,pitch:.03,head:1};
 /* ad layouts: how much bigger, and pushed where */
 const LAYOUT={wide:{big:{k:1.75,sx:.34,sy:.02},max:{k:2.75,sx:.46,sy:-.04},mid:{k:1.95,sx:0,sy:0}},tall:{top:{k:1.10,sx:0,sy:0},low:{k:1.06,sx:0,sy:0},big:{k:1.02,sx:0,sy:.20},max:{k:1.85,sx:.12,sy:.24},mid:{k:1.30,sx:0,sy:.02}}};
 /* some logos sit better a little bigger, smaller or higher when they are huge */
 const TRIM={top:{brain:{k:1.22,sy:-.02},drop:{k:1}},max:{arm:{k:.95,sy:-.30},mask:{k:.86,sy:-.06},ghost:{k:.62,sy:-.62},heart:{k:.47,sy:.06},pyramid:{k:.66,sy:-.02},brain:{k:.70},drop:{k:.74,sy:.26},acs:{k:.86}},mid:{drop:{k:.90},heart:{k:.80},brain:{k:.86},ghost:{k:.98,sy:-.04},mask:{k:.96}}};
-const COMPANY={acs:"acs",wt:"pyramid",serif:"arm",union:"heart",derma:"mask",brawn:"drop",ghost:"ghost",mnem:"brain"};
+const shape=(co,fmt)=>fmt==="tall"&&DATA.companies[co].hologramTall||DATA.companies[co].hologram;
 const ok=HOLO.start();document.documentElement.classList.add(ok?"holo-on":"holo-off");
 const views=[],now=()=>performance.now()/1000;
 let quality=1,stir=0,mx=-1e4,my=-1e4,lookX=0,lookY=0,tick=0,frames=0,since=now(),fps=0;
@@ -67,13 +42,13 @@ function active(v){return v.when?v.when():!v.card||(v.card.classList.contains("a
 /* used by the ad system: an ad falls apart, the next one builds itself */
 window.HoloAd={
   attach(el){const c=document.createElement("canvas");c.className="holo";c.setAttribute("aria-hidden","true");el.prepend(c);return view(c,null)},
-  show(v,co,lay,fmt){v.name=co==="ghost"&&fmt==="tall"?"shells":COMPANY[co];v.born=0;v.dying=0;v.bid=null;v.turn=Math.random()*6;v.ph=Math.random()*9;v.flip=fmt==="wide";v.lay=(LAYOUT[fmt]||{})[lay]||null;v.layN=lay},
+  show(v,co,lay,fmt){v.name=shape(co,fmt);v.born=0;v.dying=0;v.bid=null;v.turn=Math.random()*6;v.ph=Math.random()*9;v.flip=fmt==="wide";v.lay=(LAYOUT[fmt]||{})[lay]||null;v.layN=lay},
   poke(v,x,y){v.R=[x||0,y||0];v.rip=now()},
   drop(v){v.dying=now()},
   /* a picture on a card becomes another one: dust, then the new shape */
   swap(canvas,name){const v=views.find(q=>q.c===canvas);if(!v||v.next===name||(!v.next&&v.name===name))return false;v.next=name;v.dying=now();setTimeout(()=>{v.name=v.next;v.next="";v.born=0;v.dying=0},still?0:640);return true},
   /* the buffering ring starts grey and takes the colours of whoever wins the slot */
-  bid(v,co){v.bid={L:LOOK[COMPANY[co]],t:now()}},
+  bid(v,co){v.bid={L:LOOK[shape(co)],t:now()}},
   load(v){v.name="loader";v.bid=null;v.ph=0;v.flip=false;v.born=0;v.dying=0;v.lay=null;v.wake=0},
   big(canvas,name,when,extra){const v=view(canvas,name,extra);v.big=true;v.when=when;return v}
 };
@@ -171,13 +146,13 @@ function wire(w,t){const v=w.v,on=active(v)&&v.o&&v.born&&t-v.born>1.5;w.show+=(
 /* inside a frame (the preview): a click also hands the keyboard to the page */
 if(window!==window.top)addEventListener("pointerup",()=>window.focus(),{passive:true});
 /* F: the clock in the status bar shows the frame rate instead */
-const meter=document.getElementById("clock"),qFps=document.getElementById("qd-fps");let fpsOn=false;const showFps=()=>{meter.textContent=Math.round(fps||0)+" FPS"};
+const meter=document.getElementById("clock"),qFps=document.getElementById("qd-fps");let fpsOn=false;const FPS=" "+DATA.interface.statusBar.fps,showFps=()=>{meter.textContent=Math.round(fps||0)+FPS};
 addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F")&&!e.ctrlKey&&!e.metaKey){fpsOn=window.FPS_ON=!fpsOn;meter.classList.toggle("fps",fpsOn);if(fpsOn)showFps();else window.CLOCK()}});
 let prev=now(),start=now();
 function loop(){const t=now(),dt=Math.min(.05,t-prev);prev=t;tick++;frames++;stir*=Math.pow(.18,dt);
   if(ok){views.forEach((v,i)=>render(v,t,i));HOLO.flush()}overlay(dt);if(window.CITY)CITY.frame(t,quality);depth(dt);wires.forEach(w=>wire(w,t));if(aim&&tick%6===0)place();
   if(t-since>1.5){fps=frames/(t-since);frames=0;since=t;if(t-start>8&&!document.hidden){if(fps<38&&quality>.5)quality=Math.max(.5,quality*.82);else if(fps>57&&quality<1)quality=Math.min(1,quality*1.06)}
-    if(fpsOn)showFps();if(qFps)qFps.textContent=Math.round(fps)+" FPS";if(window.SMALL)document.getElementById("sm-fps").textContent=Math.round(fps)+" FPS"}
+    if(fpsOn)showFps();if(qFps)qFps.textContent=Math.round(fps)+FPS;if(window.SMALL)document.getElementById("sm-fps").textContent=Math.round(fps)+FPS}
   if(!(still&&t-start>12))requestAnimationFrame(loop);else setTimeout(loop,400)}
 document.addEventListener("visibilitychange",()=>{frames=0;since=now();prev=now()});
 requestAnimationFrame(loop);

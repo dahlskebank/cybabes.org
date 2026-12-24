@@ -58,6 +58,7 @@ const { loadSiteData } = require("./scripts/site-data");
  *  into the bundle. No file needs it today.
  *
  *  The order is the prototype's order, and it matters:
+ *    - data.js makes DATA (all text the scripts need) and SAY();
  *    - holo-render.js, city.js and sound.js make HOLO, CITY and SND;
  *    - holo-page.js needs HOLO and makes HoloAd;
  *    - stage.js makes CY, the object the rest of the files share;
@@ -67,6 +68,7 @@ const { loadSiteData } = require("./scripts/site-data");
  *  must be a file of its own (see magazine.njk).
  * ---------------------------------------------------------- */
 const SITE_WIDE_JS = [
+	{ file: "data.js" }, // reads the text for the scripts (magazine/data.njk)
 	{ file: "holo-render.js" }, // draws the holograms (WebGL2)
 	{ file: "city.js" }, // the rainy city behind the page (WebGL2)
 	{ file: "sound.js" }, // every sound (Web Audio)
@@ -252,6 +254,31 @@ module.exports = function (eleventyConfig) {
 			return url;
 		}
 	});
+
+	// {{ "<b>The Union</b> & 3 < 4" | rich | safe }}  →  <b>The Union</b> &amp; 3 &lt; 4
+	// For text from src/_data/cybabes/: lets <b>, <b class='pk'>, <em> and
+	// <br> through and escapes everything else. Single quotes in the class
+	// (easier to write in JSON) become double quotes.
+	eleventyConfig.addFilter("rich", (text) =>
+		String(text ?? "")
+			.replace(/&(?!#?\w+;)/g, "&amp;")
+			.replace(/<(?!(?:b|em|br|\/b|\/em)(?: class='[\w -]+')?>)/g, "&lt;")
+			.replace(/ class='([\w -]+)'>/g, ' class="$1">')
+	);
+
+	// {{ 8442193004 | thousands }}  →  "8,442,193,004"
+	eleventyConfig.addFilter("thousands", (n) => Number(n).toLocaleString("en-US"));
+
+	// {{ cybabes.babes | pick("id", "name") }}  →  the same list, only those keys
+	eleventyConfig.addFilter("pick", (list, ...keys) =>
+		(list || []).map((item) => Object.fromEntries(keys.filter((k) => k in item).map((k) => [k, item[k]])))
+	);
+
+	// {{ data | forScripts | safe }}  →  JSON for a <script type="application/json">
+	// (magazine/data.njk). Without the _comment keys, and with "<" escaped.
+	eleventyConfig.addFilter("forScripts", (data) =>
+		JSON.stringify(data, (key, value) => (key.startsWith("_") ? undefined : value)).replace(/</g, "\\u003c")
+	);
 
 	// {{ page.date | isoDate }}  →  "2026-03-22"
 	// Formats a date as YYYY-MM-DD. No boilerplate template uses it since

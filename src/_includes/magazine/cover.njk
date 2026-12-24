@@ -1,0 +1,27 @@
+{# The cover. Text: src/_data/cybabes/issue.json #}
+{% import "magazine/macros.njk" as m %}
+{% set issue = cybabes.issue %}
+<article class="cardf">
+	{{ m.picture(issue.cover, "fill", "") }}
+	<div class="scrim"></div>
+	{{ m.eyebrow(issue.eyebrow) }}
+	<h1 class="masthead">
+		{{ m.logo(52, 70, 'role="img" aria-label="Cybabes logo"') }}
+		<span class="word">{{ issue.title }}</span>
+	</h1>
+	<div class="tagline">{{ issue.tagline }}</div>
+	<div class="rule" style="max-width:420px"></div>
+	<div style="max-width:470px">
+		<h2 class="coverline">{% for line in issue.cover.headline %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h2>
+		<p class="copy">{{ issue.cover.copy | rich | safe }}</p>
+		<ul class="teasers">
+			{% for teaser in issue.cover.teasers %}<li><b>{{ teaser.name }}</b> {{ teaser.text }}</li>
+			{% endfor %}
+		</ul>
+	</div>
+	<div class="geo-row" style="margin-top:auto">
+		<span class="counter" id="visitors">{{ issue.visitors | thousands }}</span>
+		{% for badge in issue.badges %}<span class="geo-badge{% if badge.pink %} pink{% endif %}">{{ badge.text }}</span>
+		{% endfor %}<span class="construction">{{ issue.construction }}</span>
+	</div>
+</article>

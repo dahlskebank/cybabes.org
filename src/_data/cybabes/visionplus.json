@@ -1,0 +1,28 @@
+{
+	"_comment": "The popup about your eyes. It comes back about every third minute and counts down through days, then sends goodwill. still = the sentence used after \"Remind me never\". On day two the magazine turns grey.",
+	"name": "VisionPlus™",
+	"tier": "Free tier",
+	"upgrade": "Keep seeing ¤9.99",
+	"never": "Remind me never",
+	"days": [
+		{
+			"title": "Eyes expire in 3 days",
+			"text": "Ads will increase to compensate. Thank you for seeing with us.",
+			"still": "Your eyes still expire in 3 days."
+		},
+		{
+			"title": "Eyes expire in 2 days",
+			"text": "Colours are now a premium feature. Grey stays free, for now.",
+			"still": "Your eyes still expire in 2 days."
+		},
+		{ "title": "Eyes expire tomorrow", "text": "Please look at anything you would like to remember.", "still": "Your eyes still expire tomorrow." },
+		{
+			"title": "Your eyes have expired",
+			"text": "You are now seeing on goodwill. Goodwill is billed by the minute.",
+			"still": "Your eyes are still expired."
+		}
+	],
+	"goodwill": { "title": "Still looking?", "text": "You owe ¤{amount} in goodwill. Closing your eyes does not stop the meter." },
+	"ignored": { "title": "Preference ignored", "text": "We heard “remind me constantly”. {still}" },
+	"upgraded": { "title": "Blinking now costs ¤0.10", "text": "Thank you for upgrading. Please keep them open." }
+}

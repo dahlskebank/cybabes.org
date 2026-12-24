@@ -1,0 +1,42 @@
+{
+	"_comment": [
+		"How each hologram looks and moves. Change with care: these were tuned by hand.",
+		"Colours: A = top, B = bottom, C = lamps, D = second skin, H = hair, Y = eyes, L = lips.",
+		"zoom = size. px = size of the dots. off = moves it (x, y, z). yaw, pitch = how it is turned. spin = turns all the way round, sway = looks left and right.",
+		"K = its own way of moving (a number in holo-render.js). beat, jump, creep, coin, gaze, slow, calm, turn, round, face, fade, head: see render() in holo-page.js."
+	],
+	"acs": { "A": "#ffb067", "B": "#ff5a00", "C": "#ffe3bd", "zoom": 4, "spin": 0.62, "coin": 1, "pitch": 0.1 },
+	"pyramid": { "A": "#ff8ad0", "B": "#5a7bff", "C": "#ffe28a", "zoom": 3.2, "yaw": 0.62, "sway": 0.1, "pitch": 0.3, "off": [0, 0.16, 0], "K": 5, "creep": 0.34 },
+	"arm": { "A": "#ffe7b0", "B": "#c8952c", "C": "#ffd24a", "zoom": 3.9, "yaw": 0.3, "sway": 0.42, "pitch": 0.04, "off": [0, -0.1, 0], "K": 1 },
+	"heart": { "A": "#ff7a7a", "B": "#d0142f", "C": "#ffc0c0", "zoom": 4, "sway": 0.14, "pitch": 0.08, "beat": 1, "jump": 0.26, "off": [0, -0.06, 0] },
+	"case": { "A": "#ff8a8a", "B": "#b3122a", "C": "#ff3b3b", "zoom": 3.7, "sway": 0.8, "pitch": 0.32, "beat": 0.5 },
+	"mask": { "A": "#ffa0d4", "B": "#c24bff", "C": "#ff3d7f", "zoom": 5.2, "Y": "#8fe6ff", "sway": 0.34, "pitch": 0.04, "off": [0, -0.13, 0.2], "K": 4 },
+	"drop": { "A": "#efff6a", "B": "#58e000", "C": "#ffffff", "zoom": 3.3, "sway": 0.06, "pitch": 0.26, "off": [0, 0, 0], "K": 2 },
+	"shells": { "A": "#a9f1ff", "B": "#2a86ff", "C": "#ffffff", "zoom": 4.3, "sway": 0.16, "pitch": 0.13, "off": [0, -0.06, 0], "K": 11 },
+	"ghost": { "A": "#8df5ff", "B": "#2a7bff", "C": "#ffffff", "zoom": 3.8, "yaw": -0.28, "sway": 0.22, "pitch": 0.04, "off": [0.1, 0, 0], "K": 7 },
+	"brain": { "A": "#b7caff", "B": "#4664ff", "C": "#ffffff", "zoom": 4, "spin": 0.5, "pitch": 0.12, "off": [0, -0.03, 0], "K": 3 },
+	"kseries": { "A": "#ffd9ae", "B": "#ff6a3c", "C": "#fff0a8", "px": 1.42, "zoom": 3.75, "yaw": 1.12, "sway": 0.3, "pitch": 0.06, "off": [0, -0.03, 0], "K": 12 },
+	"knee": { "A": "#9fe8ff", "B": "#7a5cff", "C": "#ffb800", "zoom": 4.15, "yaw": 1.12, "sway": 0.3, "pitch": 0.06, "off": [0, 0.02, 0], "K": 8 },
+	"stem": { "A": "#7dffd8", "B": "#2a8cff", "C": "#ffb800", "zoom": 3.6, "sway": 0.9, "yaw": 2.6, "pitch": 0.05 },
+	"logo": { "A": "#ffffff", "B": "#ff2d95", "C": "#24e0ff", "zoom": 3.7, "spin": 0.5, "pitch": 0.1, "off": [0, -0.04, 0] },
+	"vanta": { "A": "#ff5fb0", "B": "#5a7bff", "C": "#ffc02e", "L": "#ff1e46", "yaw": -0.34, "face": 1 },
+	"dolly": { "A": "#ffb347", "B": "#ff5a7a", "C": "#ff7a55", "D": "#2fd6c8", "H": "#dfe9ff", "yaw": -0.18, "face": 1 },
+	"armitage": {
+		"A": "#ffa892",
+		"B": "#c04a8c",
+		"C": "#ff3a3a",
+		"H": "#3d74ff",
+		"L": "#ff2f4a",
+		"yaw": 0.3,
+		"face": 1,
+		"fade": 0.45,
+		"zoom": 3.55,
+		"off": [0, -0.34, 0]
+	},
+	"motoko": { "A": "#24e0ff", "B": "#8c5cff", "C": "#ff4d9d", "yaw": 0.26, "face": 1 },
+	"dahl": { "A": "#7fe9ff", "B": "#ff3d9a", "C": "#ffc02e", "yaw": -0.1, "face": 1, "turn": 1.3, "round": 1, "head": 2, "zoom": 3.35, "off": [0, -0.06, 0] },
+	"mind": { "A": "#b7caff", "B": "#4664ff", "C": "#ffc02e", "zoom": 4.12, "spin": 0.34, "pitch": 0.08, "calm": 0.22, "off": [0, -0.13, 0], "fade": 0.16 },
+	"loader": { "A": "#d9dbe3", "B": "#747a8c", "C": "#f2f3f7", "zoom": 3.9, "spin": 1.15, "pitch": 0.42 },
+	"lens": { "A": "#ff5038", "B": "#8a0010", "C": "#ff3018", "zoom": 4, "gaze": 1, "slow": 1 },
+	"eye": { "A": "#ffd98a", "B": "#b46a10", "C": "#ffc02e", "zoom": 3.7, "gaze": 1 }
+}

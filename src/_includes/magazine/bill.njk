@@ -1,0 +1,12 @@
+{# The receipt. bill.js prints the lines. The slot is a window just above the ticker; the paper moves behind it.
+	 Text: src/_data/cybabes/bill.json #}
+{% set receipt = cybabes.bill.receipt %}
+<div id="bill-slot"><div id="bill" role="dialog" aria-label="{{ receipt.label }}">
+	<div class="b-top"><span>{{ receipt.top }}</span><button class="b-x" type="button" aria-label="{{ receipt.close }}">×</button></div>
+	<h3>{{ receipt.title }}</h3>
+	<ol></ol>
+	<div class="b-r"><span>{{ receipt.tip }}</span><i></i><b class="b-tip"></b></div>
+	<div class="b-r b-t"><span>{{ receipt.owe }}</span><i></i><b class="b-sum"></b></div>
+	<div class="b-said" role="status"></div>
+	<div class="b-btns"><button class="b-pay" type="button">{{ receipt.pay }}</button><button class="b-no" type="button">{{ receipt.dispute }}</button></div>
+</div></div>
