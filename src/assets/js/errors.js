@@ -1,7 +1,7 @@
 /* The 404 and 403 cards. */
 (function(){
 "use strict";
-const CY=window.CY,{FIT,cardPos,toast,posLabel,cardDots,updateLabel}=CY;
+const CY=window.CY,{cardPos,toast,posLabel,cardDots,updateLabel}=CY;
 /* ---------- 404 AND 403 ----------
    Open with #404 or #403 in the address, or press 4 or 3. */
 const errBox=document.getElementById("err"),e404=document.getElementById("e404"),e403=document.getElementById("e403"),lostH=e404.querySelector("h2"),noH=e403.querySelector("h2");CY.errNow="";let stT=0;
@@ -17,6 +17,6 @@ const deck2=document.getElementById("deck");
 document.getElementById("err-home").addEventListener("click",()=>{SND.swipe("x",1);hideErr()});
 document.getElementById("err-safe").addEventListener("click",()=>{SND.swipe("x",-1);hideErr()});
 const PLEA=NO_TEXT.answers;let plea=0;
-document.getElementById("err-open").addEventListener("click",()=>{noH.textContent=PLEA[plea++%PLEA.length];FIT(noH,37,24);SND.no()});
+document.getElementById("err-open").addEventListener("click",()=>{noH.textContent=PLEA[plea++%PLEA.length];SND.no()});
 Object.assign(CY,{hideErr,showErr});
 })();

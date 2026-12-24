@@ -60,6 +60,51 @@ const NOISE = 50;
 const RENAMED = { "ad-top": "hype-top" };
 /* What Daniel has changed since v15 was approved. It is done to v15 before the comparison, so the two should still
    agree. New things that v15 doesn't have are left out of the measurement instead (NEW). */
+/* Small things in the look: what v15 says, and what Daniel wants instead (24 Dec 2026). In order: the font and size of
+   Serif Enterprises, a level ticker, Dolly's network name, room for four lines on 403, the font's address, no shrinking
+   title on 403, no "I'll squint" on phones, the crossbar of the logo hologram. */
+const CHANGED = [
+	[
+		"font-family:Didot,\"Bodoni MT\",\"Playfair Display\",Georgia,serif;font-size:18px",
+		"font-family:\"Bodoni Moda\",Georgia,serif;font-size:18px"
+	],
+	[
+		".ad.ad-serif .ad-h1{font-size:17px;color:#ffe2a0}",
+		".ad.ad-serif .ad-h1{font-size:19px;color:#ffe2a0}"
+	],
+	[
+		".ad.tall.ad-serif .ad-h1{font-size:18px}",
+		".ad.tall.ad-serif .ad-h1{font-size:20px}"
+	],
+	[
+		"#tk-track{animation:none}",
+		"#tk-track{animation:none;align-items:baseline}"
+	],
+	[
+		"#hud[data-host=dolly] #net{font:inherit;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#0b1420;background:#b9cbe0;padding:2px 7px 1px;border-radius:2px;text-shadow:none;box-shadow:inset 3px 0 0 #2f62b8}",
+		"#hud[data-host=dolly] .warn{color:#fff;text-shadow:0 0 8px rgba(255,179,71,.9)}"
+	],
+	[
+		"#err h2{height:80px;min-height:0;display:grid;align-content:end;margin:14px 0 20px}",
+		"#err h2{height:80px;min-height:0;display:grid;align-content:end;margin:14px 0 20px}\n/* 403: room for four lines, so no answer changes the size of the type or moves what is below */\n#e403 .txt{top:78px}#e403 h2{height:158px;align-content:start}"
+	],
+	[
+		"family=Share+Tech+Mono&display=swap",
+		"family=Share+Tech+Mono&family=Bodoni+Moda:opsz,wght@6..96,700&display=swap"
+	],
+	[
+		"FIT(noH,37,24);",
+		""
+	],
+	[
+		"</style>",
+		"@media (pointer:coarse){#sm-go{display:none}}</style>"
+	],
+	[
+		"cap(x,y,z,-.42,-.66,0,.42,-.66,0,r,r)",
+		"cap(x,y,z,-.42,-.55,0,.42,-.55,0,r,r)"
+	]
+];
 const NEW = "#joi"; // 24 Dec 2026: the legal popup
 const SINCE_V15 = () => {
 	// 24 Dec 2026: Trish became Joi Yutani, and "legal" opens the legal popup
@@ -80,8 +125,7 @@ export function serve() {
 			file = path.join(ROOT, "_site", "404.html");
 		}
 		res.writeHead(status, { "content-type": TYPES[path.extname(file)] || "application/octet-stream" });
-		// 24 Dec 2026: the crossbar of the logo hologram sits higher
-		res.end(file === V15 ? fs.readFileSync(file, "utf8").replace("cap(x,y,z,-.42,-.66,0,.42,-.66,0,r,r)", "cap(x,y,z,-.42,-.55,0,.42,-.55,0,r,r)") : fs.readFileSync(file));
+		res.end(file === V15 ? CHANGED.reduce((text, [from, to]) => text.replace(from, () => to), fs.readFileSync(file, "utf8")) : fs.readFileSync(file));
 	});
 	return new Promise((ok) => server.listen(0, "127.0.0.1", () => ok({ base: `http://127.0.0.1:${server.address().port}`, close: () => server.close() })));
 }

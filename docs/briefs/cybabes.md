@@ -15,6 +15,8 @@ Goes in the project as `docs/briefs/cybabes.md`.
 - **24 Dec 2026, the magazine boots into your view** (boot.js, three seconds, not with reduced motion). It is not a loading page: the text
   can be read from the first second.
 - **24 Dec 2026, the crossbar of the logo hologram** sits at y = -0.55.
+- **24 Dec 2026, small things.** No "I'll squint" on phones. Dolly's network name looks like the rest of the bar. The 403 title never shrinks.
+  Serif Enterprises is set in Bodoni Moda from Google Fonts. What an ad's button says after a click is `buttonReply` in ads.json.
 - The repo is public. The local domain is `cybabes.org`.
 
 ## What this is
@@ -266,7 +268,6 @@ The site must not be slower. Firefox, Safari and weaker laptops have never been 
 | The cursor is a ring, also over popups | It is not a cursor. It is where the reader's eyes are looking |
 | Particles run through some ad text | Half-wild is the point. Do not tidy it up. Four places are already dimmed, and that is enough |
 | The active ad's button swells | Allowed. It stays in the same place |
-| "Property of Detroit PD" looks like a sticker | Dolly has somebody else's arm |
 | Quick-Dial can never be unlocked | Pay to use |
 | Paying the bill costs money | Yes |
 | The review stops in the middle of a word | Stem takes over |

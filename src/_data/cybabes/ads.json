@@ -6,7 +6,8 @@
 		"headline": "We provide everything",
 		"line": "Including this ad",
 		"button": "Comply",
-		"reply": "Thank you for complying"
+		"reply": "Thank you for complying",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "wt",
@@ -15,7 +16,8 @@
 		"headline": "More babe than babe™",
 		"line": "Building better bodies",
 		"button": "Order a body",
-		"reply": "Yours arrives in 4 years"
+		"reply": "Yours arrives in 4 years",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "serif",
@@ -24,7 +26,8 @@
 		"headline": "You asked for this",
 		"line": "Arms, legs, regrets",
 		"button": "Read small print",
-		"reply": "It's all small print"
+		"reply": "It's all small print",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "union",
@@ -33,7 +36,8 @@
 		"headline": "96 days past due?",
 		"line": "Stay home. We'll come to you.",
 		"button": "Wave back ♥",
-		"reply": "He saw that. He's waving"
+		"reply": "He saw that. He's waving",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "derma",
@@ -43,6 +47,7 @@
 		"line": "Feel something again",
 		"button": "Subscribe",
 		"reply": "Skin activated. Itching is normal",
+		"buttonReply": "OK",
 		"marquee": "pores • goosebumps • regret • all in Tier 3 • "
 	},
 	{
@@ -52,7 +57,8 @@
 		"headline": "It's what joints crave",
 		"line": "Now with lubrolytes",
 		"button": "Pour it on",
-		"reply": "Glug"
+		"reply": "Glug",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "ghost",
@@ -61,7 +67,8 @@
 		"headline": "Is your sleeve insured?",
 		"line": "1 in 3 goes missing",
 		"button": "Stack sold separately",
-		"reply": "Checking… nobody home"
+		"reply": "Checking… nobody home",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "mnem",
@@ -70,7 +77,8 @@
 		"headline": "Remember it wholesale",
 		"line": "Rent out the space in your head",
 		"button": "From 80 GB",
-		"reply": "Childhood deleted to make room"
+		"reply": "Childhood deleted to make room",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "acs",
@@ -79,7 +87,8 @@
 		"headline": "Dead or alive",
 		"line": "You're still a customer",
 		"button": "Renew now",
-		"reply": "Renewed for life"
+		"reply": "Renewed for life",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "acs",
@@ -89,6 +98,7 @@
 		"line": "Plus ¤4,999 in small fees",
 		"button": "Buy it",
 		"reply": "Sold. That's ¤5,000",
+		"buttonReply": "OK",
 		"bill": ["dollar", "fees"]
 	},
 	{
@@ -98,7 +108,8 @@
 		"headline": "Third Type",
 		"line": "Made on Mars. Banned on Earth. In stock.",
 		"button": "Join the queue",
-		"reply": "You are number 41,208"
+		"reply": "You are number 41,208",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "wt",
@@ -107,7 +118,8 @@
 		"headline": "4-year life span",
 		"line": "5-year payment plan",
 		"button": "Sign here",
-		"reply": "Signed. Clock started"
+		"reply": "Signed. Clock started",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "serif",
@@ -116,7 +128,8 @@
 		"headline": "Arm sale",
 		"line": "Buy one. You already own the other.",
 		"button": "Try it on",
-		"reply": "It likes you"
+		"reply": "It likes you",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "serif",
@@ -125,7 +138,8 @@
 		"headline": "Sans arms?",
 		"line": "We can fix that",
 		"button": "Get Serif",
-		"reply": "Kerning your elbow"
+		"reply": "Kerning your elbow",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "union",
@@ -134,7 +148,8 @@
 		"headline": "Missed a payment?",
 		"line": "We miss you too",
 		"button": "See you soon ♥",
-		"reply": "We're outside"
+		"reply": "We're outside",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "union",
@@ -143,7 +158,8 @@
 		"headline": "Costs an arm and a leg?",
 		"line": "We accept both",
 		"button": "Trade in",
-		"reply": "Please lie down"
+		"reply": "Please lie down",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "derma",
@@ -153,6 +169,7 @@
 		"line": "Now only ¤0.99 each",
 		"button": "Shiver",
 		"reply": "That's ¤0.99",
+		"buttonReply": "OK",
 		"bill": ["goose"]
 	},
 	{
@@ -162,7 +179,8 @@
 		"headline": "Pores are back",
 		"line": "Tier 3 members only",
 		"button": "Open up",
-		"reply": "Too open. Closing"
+		"reply": "Too open. Closing",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "brawn",
@@ -171,7 +189,8 @@
 		"headline": "Water?",
 		"line": "On your joints? Like from the toilet?",
 		"button": "Get Brawnoil",
-		"reply": "It has lubrolytes"
+		"reply": "It has lubrolytes",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "brawn",
@@ -180,7 +199,8 @@
 		"headline": "Stop the squeak",
 		"line": "The squeak mutilator",
 		"button": "Drench it",
-		"reply": "Please mop the floor"
+		"reply": "Please mop the floor",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "ghost",
@@ -189,7 +209,8 @@
 		"headline": "Lost your ghost?",
 		"line": "The shell is still under warranty",
 		"button": "File a claim",
-		"reply": "Claim denied. Boo"
+		"reply": "Claim denied. Boo",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "ghost",
@@ -198,7 +219,8 @@
 		"headline": "New sleeve?",
 		"line": "Bring your own stack",
 		"button": "Resleeve me",
-		"reply": "Mind the previous owner"
+		"reply": "Mind the previous owner",
+		"buttonReply": "OK"
 	},
 	{
 		"company": "mnem",
@@ -208,6 +230,7 @@
 		"line": "From ¤29 a year",
 		"button": "Delete her",
 		"reply": "Who?",
+		"buttonReply": "OK",
 		"bill": ["her"]
 	},
 	{
@@ -217,6 +240,7 @@
 		"headline": "Nose bleed?",
 		"line": "That means it's full",
 		"button": "Go to 160 GB",
-		"reply": "Tilt your head back"
+		"reply": "Tilt your head back",
+		"buttonReply": "OK"
 	}
 ]

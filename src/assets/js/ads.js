@@ -5,9 +5,9 @@ const CY=window.CY,{stage,FIT}=CY;
 /* ---------- AD SYSTEM (perimeter) ---------- */
 const ACS_LOGO=`<svg xmlns="http://www.w3.org/2000/svg" class="acs-logo" aria-hidden="true" viewBox="0 0 339.4 339.4" enable-background="new 0 0 339.359 339.359" xml:space="preserve"><path fill="#FF7800" d="M240 0H99.4L0 99.4v140.6l99.4 99.4h140.6l63.5-63.5v63.5h35.9v-99.4V169.7 99.4L240 0zM302.2 224.6l-77.6 77.6H114.8l-77.6-77.6V114.8l77.6-77.6h109.7l77.6 77.6v54.9V224.6z"/><polygon fill="#FF7800" points="207 259.8 132.3 259.8 79.5 207 79.5 132.3 132.3 79.5 207 79.5 259.8 132.3 295.2 117.7 221.7 44.2 117.7 44.2 44.2 117.7 44.2 221.7 117.7 295.2 221.7 295.2 295.2 221.7 259.8 207 "/><polygon fill="#FF7800" points="175.4 150.8 175.3 150.8 120.9 150.8 142.7 128.3 149.6 121.3 189.7 121.3 204.1 86.7 135.3 86.7 113.7 108.3 86.7 134.9 86.7 150.8 86.7 186.2 86.7 188.6 164.6 188.6 164.6 188.6 219.1 188.6 197.3 211.1 190.3 218 150.3 218 135.9 252.7 204.7 252.7 226.3 231.1 253.3 204.5 253.3 188.6 253.3 153.2 253.3 150.8 "/></svg>`;
 /* companies and ads: src/_data/cybabes/companies.json and ads.json. Every ad has one format only.
-   co = company, fmt = wide or tall, lay = layout, h = headline, s = line, cta = button, re = what it answers */
+   co = company, fmt = wide or tall, lay = layout, h = headline, s = line, cta = button, re = what it answers, ok = what the button says then */
 const COMPANIES=DATA.companies,WORDS=DATA.interface.ad,BUF=DATA.interface.buffering;
-const ADS=DATA.ads.map(a=>({co:a.company,fmt:a.format,lay:a.layout,h:a.headline,s:a.line,cta:a.button,re:a.reply,mq:a.marquee,bill:a.bill}));
+const ADS=DATA.ads.map(a=>({co:a.company,fmt:a.format,lay:a.layout,h:a.headline,s:a.line,cta:a.button,re:a.reply,ok:a.buttonReply,mq:a.marquee,bill:a.bill}));
 function adHTML(a){
   return `<div class="hype-inner">${a.co==="acs"?ACS_LOGO:""}<div class="hype-co${COMPANIES[a.co].name.length>18?" long":""}">${COMPANIES[a.co].name}</div><div class="hype-copy"><div class="hype-h1">${a.h}</div><div class="hype-h2">${a.s}</div><div class="hype-h1 hype-re" aria-hidden="true">${a.re}</div></div><div class="hype-cta${a.cta.length>18?" long":""}">${a.cta}</div></div>`+
     (a.mq?`<div class="hype-marquee"><span>${a.mq.repeat(2)}</span></div>`:"");
@@ -53,7 +53,7 @@ function paint(s,cls,html){
 }
 function showAd(s){s.ad=s.next||pickAd(s);s.next=null;s.el.style.removeProperty("--g");paint(s,COMPANIES[s.ad.co].class,adHTML(s.ad));s.el.dataset.co=s.ad.co;s.busy=false;HoloAd.show(s.holo,s.ad.co,s.ad.lay,s.fmt);const b=s.el.getBoundingClientRect(),q=stage.getBoundingClientRect();SND.land(s.ad.co,((b.left+b.width/2-q.left)/q.width*2-1)*.75)}
 /* click an ad and it answers back */
-function reply(s){if(s.busy||!s.ad)return;s.busy=true;const a=s.ad;for(const id of a.bill||[])BILL.add(id);SND.jingle(a.co);HoloAd.poke(s.holo);const re=s.el.querySelector(".hype-re"),cta=s.el.querySelector(".hype-cta");re.style.fontSize="";FIT(re,parseFloat(getComputedStyle(re).fontSize),8.5);{const c=getComputedStyle(cta);[cta.style.width,cta.style.height]=[c.width,c.height]}s.el.classList.add("told");re.removeAttribute("aria-hidden");cta.textContent=WORDS.ok;
+function reply(s){if(s.busy||!s.ad)return;s.busy=true;const a=s.ad;for(const id of a.bill||[])BILL.add(id);SND.jingle(a.co);HoloAd.poke(s.holo);const re=s.el.querySelector(".hype-re"),cta=s.el.querySelector(".hype-cta");re.style.fontSize="";FIT(re,parseFloat(getComputedStyle(re).fontSize),8.5);{const c=getComputedStyle(cta);[cta.style.width,cta.style.height]=[c.width,c.height]}s.el.classList.add("told");re.removeAttribute("aria-hidden");cta.textContent=a.ok;FIT(cta,parseFloat(getComputedStyle(cta).fontSize),7);
   setTimeout(()=>{if(s.ad===a&&s.busy){s.busy=false;paint(s,COMPANIES[a.co].class,adHTML(a))}},2800)}
 function makeSlot(container,fmt){
   const el=document.createElement("div");

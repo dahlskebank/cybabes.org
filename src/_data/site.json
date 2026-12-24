@@ -30,7 +30,7 @@
 	"alternateName": ["CYBABES", "cybabes.org"],
 
 	"_comment_version": "Footer version. Bump with `npm run bump:patch|minor|major`. (On Daniel's machine, a global Claude Code Stop hook reminds you if src/ changes go uncommitted without a bump.)",
-	"version": "v0.5.0",
+	"version": "v0.5.1",
 
 	"_comment_author": [
 		"Who BUILT the website — Daniel on every site, also when the site is ABOUT someone else (credit the subject in the page content, not here).",
@@ -118,8 +118,8 @@
 		"fediverse": ""
 	},
 
-	"_comment_fonts": "Google Fonts stylesheet (head-assets.njk): Syncopate = headlines, Space Grotesk = body text, Share Tech Mono = labels, ads and the status bar.",
-	"googleFontsUrl": "https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;400;500;700&family=Share+Tech+Mono&display=swap",
+	"_comment_fonts": "Google Fonts stylesheet (head-assets.njk): Syncopate = headlines, Space Grotesk = body text, Share Tech Mono = labels, ads and the status bar, Bodoni Moda = Serif Enterprises.",
+	"googleFontsUrl": "https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;400;500;700&family=Share+Tech+Mono&family=Bodoni+Moda:opsz,wght@6..96,700&display=swap",
 
 	"_comment_webmanifest": "PWA manifest → site.webmanifest.njk. name/shortName: \"\" = use site.name (shortName is the label under the home-screen icon, keep it ≤12 characters). theme_color comes from site.themeColor above (add webmanifest.themeColor only to override it). backgroundColor = splash-screen colour while an installed app starts.",
 	"webmanifest": {

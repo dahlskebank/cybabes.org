@@ -43,7 +43,7 @@ if (!problems.length) {
 	}
 	ads.forEach((ad, i) => {
 		const where = `ads.json, ad ${i + 1} (${ad.headline})`;
-		filled(ad, ["headline", "line", "button", "reply"], where);
+		filled(ad, ["headline", "line", "button", "reply", "buttonReply"], where);
 		oneOf(ad.company, co, where + ", company");
 		oneOf(ad.format, ["wide", "tall"], where + ", format");
 		oneOf(ad.layout, ad.format === "wide" ? ["left", "right", "big", "max", "mid"] : ["top", "low", "big", "max", "mid"], where + ", layout");

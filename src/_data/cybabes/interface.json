@@ -6,7 +6,6 @@
 	"ad": {
 		"tag": "AD",
 		"close": "Close ad (do not)",
-		"ok": "OK",
 		"labels": { "top": "Sponsored content, top", "left": "Sponsored content, left", "right": "Sponsored content, right" },
 		"sponsor": "AD · SECTION SPONSOR",
 		"continue": "▼ SWIPE TO CONTINUE ▼"

@@ -110,7 +110,7 @@ body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased
 .hype-acs .hype-h1{color:#fff}
 .hype-acs .hype-co{display:none}
 .hype-serif{background:linear-gradient(160deg,#16130c,#050402 60%,#1d170a);color:#e2b84f;border-color:#6d5622}
-.hype-serif .hype-h1{font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;font-size:18px;line-height:1.05;text-transform:none}
+.hype-serif .hype-h1{font-family:"Bodoni Moda",Georgia,serif;font-size:18px;line-height:1.05;text-transform:none}
 .hype-brawn{background:radial-gradient(circle at 50% 40%,#c6ff1a,#4fae00 75%);color:#0d2400}
 .hype-brawn .hype-h1{font-style:italic;transform:rotate(-3deg)}
 .hype-mnem{background:repeating-linear-gradient(0deg,#0a1a5c 0 3px,#0d2175 3px 6px);color:#c9d6ff}
@@ -377,7 +377,7 @@ canvas.holo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .hype .hype-h2{color:rgba(255,255,255,.86);opacity:1}
 .hype .hype-cta{color:#fff;border-color:rgb(var(--g));background:rgba(var(--g),.24);margin-top:4px}
 .hype .acs-logo{display:none}.hype-acs .hype-co{display:block}
-.hype.hype-serif .hype-h1{font-size:17px;color:#ffe2a0}.hype.tall.hype-serif .hype-h1{font-size:18px}
+.hype.hype-serif .hype-h1{font-size:19px;color:#ffe2a0}.hype.tall.hype-serif .hype-h1{font-size:20px}
 .hype .hype-marquee{display:none}
 .hype-acs{--g:255,122,20}.hype-gradient-anim{--g:214,96,255}.hype-serif{--g:226,172,64}.hype-red{--g:255,48,62}.hype-pink{--g:255,64,168}.hype-brawn{--g:150,240,20}.hype-cyan{--g:36,200,255}.hype-mnem{--g:92,124,255}
 .hype.hype-static,.hype.hype-forrent{--g:120,120,150}
@@ -661,6 +661,8 @@ h1,h2,.coverline,blockquote,.big1,.big2,.big3,.hype-h1,.hype-h2,.kicker,.t-h{tex
 /* error pages: always two lines */
 #err .txt{top:104px}
 #err h2{height:80px;min-height:0;display:grid;align-content:end;margin:14px 0 20px}
+/* 403: room for four lines, so no answer changes the size of the type or moves what is below */
+#e403 .txt{top:78px}#e403 h2{height:158px;align-content:start}
 /* VisionPlus: one line, two lines, always the same box */
 #toast .t-h{white-space:nowrap;height:17px;line-height:17px}#toast .t-p{height:38px;display:grid;align-content:center}
 #toast button{transition:background .2s,color .2s}
@@ -700,7 +702,7 @@ h1,h2,.coverline,blockquote,.big1,.big2,.big3,.hype-h1,.hype-h2,.kicker,.t-h{tex
 #bill .b-x{border:0;background:none!important;color:#7ef2c1!important;padding:0 2px;font-size:14px;line-height:10px}
 #stage.dial #bill{opacity:0;visibility:hidden}
 /* ticker: one belt, moved by script */
-#tk-track{animation:none}.tk-item{flex:none}.tk-you{color:#ff7cc4}
+#tk-track{animation:none;align-items:baseline}.tk-item{flex:none}.tk-you{color:#ff7cc4}
 /* VisionPlus: the text column never grows, so nothing beside it can move */
 #toast{grid-template-columns:112px minmax(0,1fr)}
 /* colours are a premium feature */
@@ -764,8 +766,8 @@ h1,h2,.coverline,blockquote,.big1,.big2,.big3,.hype-h1,.hype-h2,.kicker,.t-h{tex
 @media (orientation:landscape){.tiny #small .sm-txt{right:48%;padding-top:0;top:auto;background:none}}
 /* V15 */
 .popup{z-index:78}
-/* an asset label somebody forgot to peel off. Same type as the rest of the bar, wrong owner */
-#hud[data-host=dolly] #net{font:inherit;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#0b1420;background:#b9cbe0;padding:2px 7px 1px;border-radius:2px;text-shadow:none;box-shadow:inset 3px 0 0 #2f62b8}
+/* the network name is somebody else's while she is on. Same type as the rest of the bar */
+#hud[data-host=dolly] .warn{color:#fff;text-shadow:0 0 8px rgba(255,179,71,.9)}
 /* knees: the one you read about is the one you see */
 .knee-t{transition:opacity .35s}.knees .knee-t:not(.on){opacity:.5}.knee-t{cursor:inherit}
 .media[data-model]{transition:border-color .5s}
@@ -827,3 +829,6 @@ h1,h2,.coverline,blockquote,.big1,.big2,.big3,.hype-h1,.hype-h2,.kicker,.t-h{tex
 .boot #hud>*{animation:boot-on .45s .5s backwards}.boot #pager{animation-delay:.75s}.boot #hud>.warn{animation-delay:.2s}.boot #tab{animation-delay:1.25s}.boot #audio{animation-delay:1.45s}.boot #clock{animation-delay:1.65s}
 .boot #batt-fill{transform-origin:0 50%;animation:boot-fill 1.1s .1s ease-out backwards}
 @keyframes boot-fill{from{transform:scaleX(0)}}
+
+/* phones: no way past this screen, the magazine is not made for them yet */
+@media (pointer:coarse){#sm-go{display:none}}

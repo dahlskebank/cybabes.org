@@ -92,7 +92,7 @@ const CHECKS = {
 	},
 	async "small screens: a phone, #small, and I'll squint"(is) {
 		const tiny = (p) => p.evaluate(() => document.documentElement.classList.contains("tiny"));
-		const m = await open("/", { ctx: { viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true } }); is(await tiny(m), true); await m.close();
+		const m = await open("/", { ctx: { viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true } }); is(await tiny(m), true); is(await m.isVisible("#sm-go"), false); await m.close();
 		const p = await open("/#small"); is(await tiny(p), true);
 		await p.click("#sm-go"); await sleep(300); is(await tiny(p), false); is(await card(p), "CYBABES");
 	},
