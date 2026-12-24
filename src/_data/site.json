@@ -30,7 +30,7 @@
 	"alternateName": ["CYBABES", "cybabes.org"],
 
 	"_comment_version": "Footer version. Bump with `npm run bump:patch|minor|major`. (On Daniel's machine, a global Claude Code Stop hook reminds you if src/ changes go uncommitted without a bump.)",
-	"version": "v0.4.2",
+	"version": "v0.4.3",
 
 	"_comment_author": [
 		"Who BUILT the website — Daniel on every site, also when the site is ABOUT someone else (credit the subject in the page content, not here).",
@@ -66,7 +66,7 @@
 		"expires: \"\" = build date + 1 year, recomputed on every build (src/_data/build.js). Set a fixed ISO date (e.g. \"2027-05-06T00:00:00.000Z\") instead if you want the file to go stale as a reminder to re-check the contact — RFC 9116 recommends less than a year ahead."
 	],
 	"security": {
-		"contact": "https://dxd.no/#kontakt",
+		"contact": "mailto:x@danieldahl.com",
 		"expires": "",
 		"preferredLanguages": "en, no",
 		"policy": ""
@@ -107,7 +107,7 @@
 	],
 	"themeColor": "#07040e",
 	"ogImage": "/assets/img/og-image.jpg",
-	"ogImageAlt": "The cover of CYBABES: Vanta Jensen, a hologram with a golden visor and red lips, framed by glowing ads",
+	"ogImageAlt": "CYBABES: five cyborg women as glowing holograms, Vanta Jensen in the middle with a golden visor. Your body is a subscription",
 	"ogImageWidth": 1200,
 	"ogImageHeight": 630,
 	"ogImageType": "image/jpeg",
