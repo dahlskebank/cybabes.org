@@ -30,7 +30,7 @@
 	"alternateName": ["CYBABES", "cybabes.org"],
 
 	"_comment_version": "Footer version. Bump with `npm run bump:patch|minor|major`. (On Daniel's machine, a global Claude Code Stop hook reminds you if src/ changes go uncommitted without a bump.)",
-	"version": "v0.4.1",
+	"version": "v0.4.2",
 
 	"_comment_author": [
 		"Who BUILT the website — Daniel on every site, also when the site is ABOUT someone else (credit the subject in the page content, not here).",
@@ -106,8 +106,8 @@
 		"ogImageAlt describes the PICTURE, not the page. Width/height/type must match the real file. A page with its own ogImage can set ogImageAlt/ogImageWidth/ogImageHeight/ogImageType in front matter."
 	],
 	"themeColor": "#07040e",
-	"ogImage": "",
-	"ogImageAlt": "",
+	"ogImage": "/assets/img/og-image.jpg",
+	"ogImageAlt": "The cover of CYBABES: Vanta Jensen, a hologram with a golden visor and red lips, framed by glowing ads",
 	"ogImageWidth": 1200,
 	"ogImageHeight": 630,
 	"ogImageType": "image/jpeg",

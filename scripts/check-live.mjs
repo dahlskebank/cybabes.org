@@ -84,6 +84,12 @@ const CHECKS = {
 			is(p.errors.join(), ""); await p.close();
 		}
 	},
+	async "errors: on a real error page, the button and the keys lead home"(is) {
+		for (const [address, leave] of [["/made/up", (p) => p.click("#err-home")], ["/403.html", (p) => p.click("#err-safe")], ["/made/up", (p) => p.keyboard.press("ArrowRight")]]) {
+			const p = await open(address); await sleep(500); await leave(p); await p.waitForURL(server.base + "/"); await sleep(300); is(await card(p), "CYBABES"); await p.close();
+		}
+		const p = await open(); await sleep(300); await p.keyboard.press("4"); await sleep(300); await p.click("#err-home"); await sleep(300); is(await card(p), "CYBABES");
+	},
 	async "small screens: a phone, #small, and I'll squint"(is) {
 		const tiny = (p) => p.evaluate(() => document.documentElement.classList.contains("tiny"));
 		const m = await open("/", { ctx: { viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true } }); is(await tiny(m), true); await m.close();
