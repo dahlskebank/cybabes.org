@@ -264,6 +264,7 @@ module.exports = function (eleventyConfig) {
 	// Last line: a sentence should not start at the very end of a line. The
 	// first word of a sentence, if it is short ("She", "On"), gets a
 	// non-breaking space after it, so it moves down with the next word. The
+	// same goes for "and", "or", "a", "an" and "the": they never end a line. The
 	// CSS does the rest: text-wrap: balance makes the lines equally long.
 	eleventyConfig.addFilter("rich", (text) =>
 		String(text ?? "")
@@ -271,6 +272,7 @@ module.exports = function (eleventyConfig) {
 			.replace(/<(?!(?:b|em|br|\/b|\/em)(?: class='[\w -]+')?>)/g, "&lt;")
 			.replace(/ class='([\w -]+)'>/g, ' class="$1">')
 			.replace(/([.!?…][”"’']? )([\wÀ-ÿ'’]{1,5}) (?=\S)/g, "$1$2\u00a0")
+			.replace(/(?<=^|[\s\u00a0“(])(and|or|an?|the) (?=\S)/gi, "$1\u00a0")
 	);
 
 	// {{ 8442193004 | thousands }}  →  "8,442,193,004"
