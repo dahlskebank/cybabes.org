@@ -30,7 +30,7 @@
 	"alternateName": ["CYBABES", "cybabes.org"],
 
 	"_comment_version": "Footer version. Bump with `npm run bump:patch|minor|major`. (On Daniel's machine, a global Claude Code Stop hook reminds you if src/ changes go uncommitted without a bump.)",
-	"version": "v0.5.6",
+	"version": "v0.5.7",
 
 	"_comment_author": [
 		"Who BUILT the website — Daniel on every site, also when the site is ABOUT someone else (credit the subject in the page content, not here).",
@@ -38,6 +38,8 @@
 		"id = one stable URI for the same person on EVERY site (JSON-LD @id), so search engines can see that all the sites share one author.",
 		"sameAs = other pages that are unmistakably the same person (Daniel's site network)."
 	],
+	"_comment_showAuthor": "false = the author's name is nowhere in the pages: no <meta name=\"author\">, no article:author, no Person in the JSON-LD. Telegram shows that name in link previews, where it looks like the title of the site. (Daniel, 25 Dec 2026: off on all his sites.) humans.txt still has it.",
+	"showAuthor": false,
 	"author": {
 		"name": "Daniel Dahl",
 		"url": "https://danieldahl.com",
