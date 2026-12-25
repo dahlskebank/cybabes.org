@@ -55,7 +55,7 @@ The voice is **corporate wellness** ("Your Body Is A Subscription!™"): glamour
 | Transmetropolitan | Angry columnist |
 
 ## Later sections
-Wellness, Ask Trish, Scrapyard, Gossip, Firmware Forecast. Drafts are in `cybabes-v02.html`.
+Wellness, Ask Trish, Scrapyard, Gossip, Firmware Forecast. Drafts are in `docs/design/previous_iterations/cybabes-v02.html`.
 
 ## Old web ideas not used yet
 Webring, "MIDI: OFF" badge, 88×31 button wall, Top 8, song player, "Last updated: 34 seconds ago", away message, guestbook, one glitter GIF headline, fake site awards.

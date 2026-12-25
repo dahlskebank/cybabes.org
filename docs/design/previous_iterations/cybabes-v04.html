@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBABES.org — Chrome Culture Quarterly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CYBABES.org — prototype v0.4 (holograms)
+   Fixed 1280×800 stage, scaled to any monitor (incl. 4K/48"),
+   deep black letterbox. Horizontal = sections (infinite loop).
+   Vertical = card stack per section, looping THROUGH an ad card.
+   HUD at bottom. Quick-dial nav: pay2use (we haven't).
+   ============================================================ */
+
+:root{
+  --chrome-pink:#ff2d95;
+  --optic-cyan:#24e0ff;
+  --warranty-amber:#ffb800;
+  --union-red:#ff3b3b;
+  --glass:rgba(16,10,28,.58);
+  --glass-edge:rgba(255,255,255,.14);
+  --ink:#e8e4f2;
+  --ink-dim:#9a92b0;
+  --mono:'Share Tech Mono',monospace;
+  --body:'Space Grotesk',sans-serif;
+  --display:'Syncopate',sans-serif;
+  --hud-h:38px;
+  --ticker-h:28px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+/* ---------- THE STAGE: everything lives in 1280×800 ---------- */
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:800px;
+  transform:translate(-50%,-50%) scale(1);transform-origin:center;
+  overflow:hidden;border-radius:14px;background:#07040e}
+
+/* ---------- REALITY (inside the stage only; beyond = black) ----------
+   Swap for real footage:
+   <video autoplay muted loop playsinline src="street.mp4" style="position:absolute;
+   inset:0;width:100%;height:100%;object-fit:cover;
+   filter:blur(26px) saturate(1.5) brightness(.6)"></video>            */
+#reality{position:absolute;inset:0;overflow:hidden;background:
+  linear-gradient(180deg,#0a0616 0%,#120a24 45%,#1a0b20 70%,#070410 100%)}
+.blob{position:absolute;border-radius:50%;will-change:transform;opacity:.8}
+.b1{width:760px;height:760px;left:-190px;top:-90px;
+  background:radial-gradient(circle,rgba(255,45,149,.32) 0%,rgba(255,45,149,0) 60%);
+  animation:drift1 38s ease-in-out infinite alternate}
+.b2{width:700px;height:700px;right:-250px;top:160px;
+  background:radial-gradient(circle,rgba(36,224,255,.26) 0%,rgba(36,224,255,0) 60%);
+  animation:drift2 47s ease-in-out infinite alternate}
+.b3{width:520px;height:520px;left:330px;bottom:-190px;
+  background:radial-gradient(circle,rgba(255,184,0,.18) 0%,rgba(255,184,0,0) 60%);
+  animation:drift3 53s ease-in-out infinite alternate}
+.b4{width:380px;height:380px;left:700px;top:90px;
+  background:radial-gradient(circle,rgba(140,60,255,.22) 0%,rgba(140,60,255,0) 60%);
+  animation:drift1 29s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,35px) scale(1.12)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.05)}to{transform:translate(-60px,50px) scale(.95)}}
+@keyframes drift3{from{transform:translate(0,0)}to{transform:translate(50px,-40px)}}
+#reality::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(3,1,8,.75) 100%)}
+#rain{position:absolute;inset:0;pointer-events:none;opacity:.13;
+  background-image:repeating-linear-gradient(100deg,transparent 0 6px,rgba(200,220,255,.35) 6px 7px,transparent 7px 90px);
+  background-size:200% 200%;animation:rainfall 1.1s linear infinite}
+@keyframes rainfall{from{background-position:0 0}to{background-position:-8% 14%}}
+#scanlines{position:absolute;inset:0;z-index:90;pointer-events:none;mix-blend-mode:overlay;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+#lens{position:absolute;inset:0;z-index:91;pointer-events:none;
+  box-shadow:inset 0 0 90px 4px rgba(0,0,0,.42);border-radius:14px}
+
+/* ---------- LOGO ---------- */
+.logo{display:inline-block;vertical-align:middle}
+.logo path,.logo line{fill:none;stroke:url(#lg);stroke-width:11;stroke-linecap:round}
+
+/* ---------- AD PERIMETER (top strip + side rails) ---------- */
+/* ---------- AD FRAME: unified & clean, zero free real estate ----------
+   Top row of 5 (landscape) + 3 native-portrait ads per side.
+   Slots stretch to fill their zones completely, tight gaps, flush to content. */
+#ad-top{position:absolute;top:0;left:0;right:0;height:126px;z-index:40;
+  display:flex;gap:4px;padding:4px 4px 0}
+#ad-top .ad{flex:1 1 0;height:100%}
+.ad-rail{position:absolute;top:126px;bottom:calc(var(--hud-h) + var(--ticker-h));
+  width:150px;z-index:40;display:flex;flex-direction:column;gap:4px;padding:4px}
+#rail-left{left:0}#rail-right{right:0}
+.ad-rail .ad{width:100%;flex:1 1 0}
+.ad{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+  background:#000;cursor:pointer;border-radius:3px}
+.ad-body{position:absolute;inset:0}
+.ad-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:8px;gap:3px}
+.ad-tag{position:absolute;top:2px;left:4px;font:9px var(--mono);color:rgba(255,255,255,.45);
+  letter-spacing:.1em;z-index:2}
+.ad-x{position:absolute;top:1px;right:3px;font:13px var(--mono);color:rgba(255,255,255,.6);
+  z-index:3;padding:2px 6px;line-height:1;cursor:pointer}
+.ad-x:hover{color:#fff}
+.ad-h1{font-family:var(--display);font-weight:700;font-size:13px;line-height:1.15;text-transform:uppercase}
+.ad.tall .ad-h1{font-size:12px}
+.ad.tall.ad-serif .ad-h1{font-size:20px}
+.ad-h2{font-family:var(--mono);font-size:10px;opacity:.9}
+.ad-cta{font-family:var(--mono);font-size:9px;letter-spacing:.15em;border:1px solid currentColor;
+  padding:3px 8px;margin-top:3px;text-transform:uppercase}
+.ad-pink{background:linear-gradient(135deg,#ff2d95,#7a0ca8);color:#fff}
+.ad-pink .ad-h1{animation:throb 1.4s ease-in-out infinite}
+@keyframes throb{50%{transform:scale(1.03)}}
+.ad-cyan{background:repeating-linear-gradient(45deg,#052a33 0 12px,#063d4a 12px 24px);color:var(--optic-cyan)}
+.ad-amber{background:#241800;color:var(--warranty-amber)}
+.ad-amber .ad-h1{animation:blink .9s steps(2) infinite}
+.ad-red{background:radial-gradient(circle at 50% 120%,#5a0000,#1a0000);color:#ff8f8f}
+.ad-red .ad-h1{color:var(--union-red)}
+.ad-co{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.acs-logo{width:34px;height:34px;flex-shrink:0}
+.ad-acs{background:#0b0704;color:#ff9a45}
+.ad-acs .ad-h1{color:#fff}
+.ad-acs .ad-co{display:none}
+.ad-serif{background:linear-gradient(160deg,#16130c,#050402 60%,#1d170a);color:#e2b84f;border-color:#6d5622}
+.ad-serif .ad-h1{font-family:Didot,"Bodoni MT","Playfair Display",Georgia,serif;font-size:18px;line-height:1.05;text-transform:none}
+.ad-brawn{background:radial-gradient(circle at 50% 40%,#c6ff1a,#4fae00 75%);color:#0d2400}
+.ad-brawn .ad-h1{font-style:italic;transform:rotate(-3deg)}
+.ad-mnem{background:repeating-linear-gradient(0deg,#0a1a5c 0 3px,#0d2175 3px 6px);color:#c9d6ff}
+.ad-mnem .ad-h1{color:#fff}
+.ad-chrome{background:linear-gradient(160deg,#3c3f4c,#0d0e14 55%,#2a2d38);color:#dfe6ff}
+.ad-static{background:repeating-conic-gradient(#111 0% 25%,#1c1c1c 0% 50%);background-size:5px 5px;color:#888}
+.ad-forrent{background:#0c0c10;color:#5b5b6b;border-style:dashed}
+.ad-gradient-anim{background:linear-gradient(270deg,#ff2d95,#8c3cff,#24e0ff,#ff2d95);
+  background-size:600% 600%;animation:gradmove 6s ease infinite;color:#fff}
+@keyframes gradmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.ad-marquee{position:absolute;bottom:4px;white-space:nowrap;font:9px var(--mono);width:100%;overflow:hidden}
+.ad-marquee span{display:inline-block;padding-left:100%;animation:mq 8s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.buffer-ring{width:22px;height:22px;border:2px solid rgba(255,255,255,.15);
+  border-top-color:#888;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blink{animation:blink 1.1s steps(2) infinite}
+@keyframes blink{to{visibility:hidden}}
+
+/* ---------- POPUP CASCADE (retro OS windows) ---------- */
+.popup{position:absolute;z-index:70;width:230px;background:#e8e6e0;color:#222;
+  border:1px solid #1a1e5a;border-radius:3px;box-shadow:4px 4px 0 rgba(0,0,0,.45);
+  font-family:var(--body);animation:popin .15s ease-out}
+@keyframes popin{from{transform:scale(.6);opacity:0}}
+.popup .bar{background:#1a1e5a;color:#fff;display:flex;align-items:center;
+  padding:3px 6px;gap:5px;font:10px var(--mono)}
+.popup .bar .dots{margin-left:auto;display:flex;gap:3px}
+.popup .bar .dots i{width:10px;height:10px;border:1px solid #fff;border-radius:2px;
+  font-style:normal;font-size:8px;line-height:9px;text-align:center}
+.popup .bar .px{cursor:pointer;background:#fff;color:#1a1e5a}
+.popup .body{padding:12px 10px;text-align:center}
+.popup .p-big{font-weight:700;font-size:15px;color:#c22}
+.popup .p-mid{font-size:11px;margin-top:4px}
+.popup .p-link{color:#2255cc;font-size:11px;text-decoration:underline;cursor:pointer}
+.popup .p-warn{width:34px;height:30px;margin:4px auto;
+  background:#ffd400;clip-path:polygon(50% 0,100% 100%,0 100%);position:relative}
+.popup .p-warn::after{content:"!";position:absolute;left:0;right:0;bottom:1px;
+  text-align:center;font-weight:900;font-size:18px;color:#000}
+
+/* ---------- CONTENT VIEWPORT ---------- */
+#viewport{position:absolute;z-index:30;top:130px;bottom:calc(var(--hud-h) + var(--ticker-h) + 4px);
+  left:150px;right:150px;display:flex;align-items:center;justify-content:center;
+  overflow:hidden}
+
+/* ---------- DATA TICKER (above the status bar — the news chyron) ---------- */
+#ticker{position:absolute;left:0;right:0;bottom:var(--hud-h);height:var(--ticker-h);
+  z-index:41;overflow:hidden;display:flex;align-items:center;
+  background:rgba(4,2,10,.92);border-top:1px solid rgba(36,224,255,.15);
+  border-bottom:1px solid rgba(36,224,255,.1);
+  font-family:var(--mono);font-size:11px;letter-spacing:.05em}
+#tk-track{display:flex;white-space:nowrap;will-change:transform;
+  animation:tkscroll 60s linear infinite}
+.tk-half{display:inline-block;padding-right:60px}
+@keyframes tkscroll{to{transform:translateX(-50%)}}
+.tk-up{color:#7ef2c1}
+.tk-dn{color:var(--union-red)}
+.tk-alert{color:var(--warranty-amber)}
+.tk-news{color:var(--ink)}
+.tk-sep{color:#4a4460;padding:0 14px}
+.tk-tag{color:var(--optic-cyan)}
+#deck{position:relative;width:100%;height:100%}
+
+/* sections slide fully horizontally, cards fully vertically — carousel, no fade */
+.sec{position:absolute;inset:0;pointer-events:none;
+  transform:translateX(105%);transition:transform .5s cubic-bezier(.22,.8,.25,1)}
+.sec.active{pointer-events:auto;transform:translateX(0)}
+.sec.leave-l{transform:translateX(-105%)}
+.sec.enter-l{transform:translateX(-105%)}
+
+.cardf{position:absolute;inset:0;display:flex;flex-direction:column;
+  background:var(--glass);border:1px solid var(--glass-edge);border-radius:10px;
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  padding:18px 26px;overflow:hidden;
+  transform:translateY(105%);pointer-events:none;
+  transition:transform .5s cubic-bezier(.22,.8,.25,1)}
+.cardf.active{transform:translateY(0);pointer-events:auto}
+.cardf.leave-u{transform:translateY(-105%)}
+.cardf.enter-u{transform:translateY(-105%)}
+.cardf::before{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.09) 0%,transparent 30%);z-index:1}
+.cardf>*{position:relative;z-index:2}
+
+/* interstitial full-card ad (the toll booth of the vertical loop) */
+.cardf.adcard{padding:0;border-color:var(--warranty-amber);cursor:default}
+.adcard .ad-fill{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;text-align:center;border-radius:10px}
+.adcard .big1{font-family:var(--display);font-weight:700;font-size:44px;text-transform:uppercase;line-height:1}
+.adcard .big2{font-family:var(--mono);font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+.adcard .big3{font-size:16px}
+.adcard .continue{position:absolute;bottom:12px;left:0;right:0;text-align:center;
+  font:10px var(--mono);letter-spacing:.25em;color:rgba(255,255,255,.65);
+  animation:blink 1.4s steps(2) infinite}
+.adcard .ad-tag{font-size:10px}
+
+/* magazine typography */
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--optic-cyan);margin-bottom:8px;flex-shrink:0}
+.eyebrow b{color:var(--chrome-pink);font-weight:400}
+h1.masthead{font-family:var(--display);font-weight:700;font-size:64px;letter-spacing:.02em;
+  line-height:.95;display:flex;align-items:center;gap:16px;
+  filter:drop-shadow(0 0 18px rgba(255,45,149,.45))}
+h1.masthead .word{background:linear-gradient(180deg,#fff 30%,var(--chrome-pink) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h2.pg{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;
+  letter-spacing:.05em;margin-bottom:4px;color:#fff}
+h3.cardt{font-family:var(--display);font-size:15px;font-weight:700;text-transform:uppercase;
+  color:var(--chrome-pink);margin-bottom:6px}
+.tagline{font-family:var(--mono);color:var(--warranty-amber);font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+.kicker{color:var(--ink-dim);font-size:14.5px;margin-top:4px}
+.rule{height:1px;background:linear-gradient(90deg,var(--chrome-pink),transparent);
+  margin:12px 0 12px;flex-shrink:0}
+.spec{font-family:var(--mono);font-size:13px;color:var(--ink-dim);line-height:1.7}
+.spec b{color:var(--optic-cyan);font-weight:400}
+.badge{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;
+  text-transform:uppercase;border:1px solid var(--warranty-amber);color:var(--warranty-amber);
+  padding:2px 6px;border-radius:2px;margin-top:8px;align-self:flex-start}
+.badge.void{border-color:var(--union-red);color:var(--union-red)}
+.badge.ok{border-color:#7ef2c1;color:#7ef2c1}
+.sponsor-note{font-family:var(--mono);font-size:9px;color:var(--ink-dim);
+  letter-spacing:.1em;text-transform:uppercase;margin-top:auto;padding-top:10px;flex-shrink:0}
+.sponsor-note em{color:var(--chrome-pink);font-style:normal}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0}
+.split3{display:grid;grid-template-columns:auto 1fr;gap:22px;flex:1;min-height:0}
+p.copy{font-size:15.5px;line-height:1.5;margin-bottom:11px}
+p.copy.dim{color:var(--ink-dim);font-size:14px}
+p.copy.stem{font-family:var(--mono);font-size:15px;color:var(--optic-cyan);margin-top:-2px}
+.pk{color:var(--chrome-pink)}.cy{color:var(--optic-cyan)}.rd{color:var(--union-red)}
+.portrait{width:400px;aspect-ratio:3/4;align-self:start}
+.col{display:flex;flex-direction:column}
+.col .spec{margin-bottom:12px}
+blockquote{border-left:2px solid var(--chrome-pink);padding-left:14px;margin:6px 0 10px;
+  font-size:19px;line-height:1.35;color:#fff}
+.coverline{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.02;
+  text-transform:uppercase;color:#fff;margin-bottom:10px}
+.teasers{list-style:none;margin-top:14px;font-size:15px;line-height:1.85;color:var(--ink)}
+.teasers b{font-family:var(--mono);font-weight:400;color:var(--warranty-amber);
+  text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px;padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.14);font-size:13px;line-height:1.4;flex-shrink:0}
+.facts i{display:block;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--optic-cyan);margin-bottom:3px}
+.facts a{color:inherit}
+
+/* ---------- MEDIA PLACEHOLDERS (to be replaced by short video loops) ---------- */
+.media{position:relative;overflow:hidden;border:1px dashed rgba(36,224,255,.45);
+  border-radius:6px;background:
+    linear-gradient(110deg,rgba(255,45,149,.08) 0%,rgba(36,224,255,.10) 50%,rgba(255,45,149,.08) 100%),
+    #0c0818;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.media::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.10) 50%,transparent 70%);
+  background-size:250% 100%;animation:shimmer 3.2s linear infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+.media .m-label{position:relative;text-align:center;font:10px var(--mono);
+  color:var(--optic-cyan);letter-spacing:.12em;line-height:1.8;padding:8px;text-transform:uppercase}
+.media .m-label::before{content:"▶";display:block;font-size:20px;margin-bottom:4px;opacity:.7}
+.media.fill{position:absolute;inset:0;border-radius:10px;z-index:0;border-style:solid;
+  border-color:rgba(36,224,255,.2)}
+.media.fill+ .scrim{position:absolute;inset:0;z-index:1;border-radius:10px;
+  background:linear-gradient(90deg,rgba(7,4,14,.88) 0%,rgba(7,4,14,.55) 55%,rgba(7,4,14,.15) 100%)}
+
+/* geocities furniture */
+.geo-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.geo-badge{font-family:var(--mono);font-size:9px;padding:3px 7px;border:1px solid #444;
+  background:#111;color:#9be49b;letter-spacing:.05em;border-radius:2px}
+.geo-badge.pink{color:#ff9bcd;border-color:#663}
+.counter{font-family:var(--mono);background:#000;border:1px solid #333;padding:2px 6px;
+  color:#5cff5c;letter-spacing:2px;font-size:12px}
+.construction{color:var(--warranty-amber);font-family:var(--mono);font-size:10px}
+.construction::before{content:"⚠ ";animation:blink 1s steps(2) infinite}
+
+/* letters */
+.letter{border-left:2px solid var(--chrome-pink);padding-left:14px}
+.letter .who{font-family:var(--mono);font-size:11px;color:var(--optic-cyan);letter-spacing:.08em}
+.letter p{font-size:14px;margin-top:6px;line-height:1.55}
+.letter .reply{font-size:13px;color:var(--warranty-amber);margin-top:10px;font-style:italic;line-height:1.5}
+.avatar{width:56px;height:56px}
+.classified{font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--ink)}
+.classified b{color:var(--chrome-pink);font-weight:400}
+.classified .price{color:var(--warranty-amber)}
+
+/* chevrons removed — everyone knows to swipe in 2077 */
+
+/* ---------- HUD (BOTTOM — where you actually look) ---------- */
+#hud{position:absolute;bottom:0;left:0;right:0;height:var(--hud-h);z-index:50;
+  display:flex;align-items:center;gap:14px;padding:0 14px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--optic-cyan);
+  background:linear-gradient(0deg,rgba(7,4,14,.9),rgba(7,4,14,.4));
+  border-top:1px solid rgba(36,224,255,.18);text-transform:uppercase}
+#hud .sep{opacity:.3}
+#hud .warn{color:var(--warranty-amber)}
+#hud .ok{color:#7ef2c1}
+#batt-icon{display:inline-block;width:20px;height:9px;border:1px solid currentColor;
+  border-radius:2px;position:relative;vertical-align:-1px;margin-right:5px}
+#batt-icon::after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:3px;background:currentColor}
+#batt-fill{position:absolute;left:1px;top:1px;bottom:1px;background:currentColor;width:80%}
+
+/* 2D pager, centered in HUD */
+#pager{display:flex;align-items:center;gap:10px;margin:0 auto}
+#sec-dots{display:flex;gap:8px}
+.sdot{width:9px;height:9px;border:1px solid var(--optic-cyan);transform:rotate(45deg);
+  cursor:pointer;opacity:.4;transition:all .25s}
+.sdot.on{background:var(--chrome-pink);border-color:var(--chrome-pink);opacity:1;
+  box-shadow:0 0 8px var(--chrome-pink)}
+#pos-label{font-size:10px;color:var(--ink-dim);letter-spacing:.15em;min-width:190px;text-align:center}
+#pos-label b{color:#fff;font-weight:400}
+
+/* card stack dots (live in the HUD pager) */
+#card-dots{display:flex;align-items:center;gap:7px}
+.cdot{width:7px;height:7px;border-radius:50%;border:1px solid var(--optic-cyan);
+  opacity:.4;cursor:pointer;transition:all .25s}
+.cdot.on{background:var(--optic-cyan);opacity:1;box-shadow:0 0 7px var(--optic-cyan)}
+.cdot.adot{border-color:var(--warranty-amber);border-radius:1px}
+.cdot.adot.on{background:var(--warranty-amber);box-shadow:0 0 7px var(--warranty-amber)}
+
+/* ---------- QUICK-DIAL (pay2use nav) ---------- */
+#qd{position:absolute;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
+  background:rgba(3,1,8,.72);backdrop-filter:blur(6px)}
+#qd.open{display:flex}
+#qd-panel{width:880px;max-width:92%;background:var(--glass);border:1px solid var(--glass-edge);
+  border-radius:12px;padding:26px 30px;backdrop-filter:blur(20px) saturate(1.4);
+  position:relative;text-align:center}
+#qd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;
+  filter:blur(3px) saturate(.6);pointer-events:none;user-select:none}
+.qd-col{display:flex;flex-direction:column;gap:8px}
+.qd-tile{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:5px;padding:10px 4px;font:9px var(--mono);letter-spacing:.08em;
+  color:var(--ink-dim);text-transform:uppercase}
+.qd-tile.head{color:var(--chrome-pink);border-color:rgba(255,45,149,.4)}
+#qd .lock{font-size:34px;margin-bottom:6px}
+#qd h3{font-family:var(--display);text-transform:uppercase;font-size:18px;letter-spacing:.06em}
+#qd .qd-sub{font-family:var(--mono);font-size:11px;color:var(--warranty-amber);
+  letter-spacing:.12em;margin-top:6px;text-transform:uppercase}
+#qd .qd-fine{font-family:var(--mono);font-size:9px;color:var(--ink-dim);margin-top:12px;
+  letter-spacing:.08em}
+.qd-btns{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.qd-btns button{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;padding:9px 20px;cursor:pointer;border-radius:3px}
+#qd-unlock{background:linear-gradient(135deg,var(--chrome-pink),#7a0ca8);color:#fff;
+  border:1px solid var(--chrome-pink)}
+#qd-close{background:none;border:1px solid var(--optic-cyan);color:var(--optic-cyan)}
+#qd-close:hover{background:var(--optic-cyan);color:#000}
+
+/* toast (bottom-right, above HUD) */
+#toast{position:absolute;z-index:75;right:158px;
+  bottom:calc(var(--hud-h) + var(--ticker-h) + 86px);max-width:290px;background:rgba(10,6,20,.92);
+  border:1px solid var(--warranty-amber);border-radius:6px;padding:12px 14px;
+  font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--warranty-amber);
+  transform:translateX(calc(100% + 170px));visibility:hidden;
+  transition:transform .5s cubic-bezier(.2,.9,.3,1.2),visibility 0s .5s}
+#toast.show{transform:translateX(0);visibility:visible;transition-delay:0s}
+#toast .t-title{color:#fff;letter-spacing:.1em;text-transform:uppercase;font-size:10px;margin-bottom:5px}
+#toast button{margin-top:8px;background:none;border:1px solid var(--warranty-amber);
+  color:var(--warranty-amber);font-family:var(--mono);font-size:10px;padding:4px 10px;
+  cursor:pointer;letter-spacing:.1em;text-transform:uppercase}
+#toast button:hover{background:var(--warranty-amber);color:#000}
+
+body.glitch #stage{animation:glitchy .16s steps(2) 1}
+@keyframes glitchy{
+  25%{transform:translate(-50%,-50%) scale(var(--s,1)) translateX(-6px) skewX(2deg);filter:hue-rotate(90deg)}
+  50%{transform:translate(-50%,-50%) scale(var(--s,1)) translateX(5px);filter:invert(.8)}
+  75%{transform:translate(-50%,-50%) scale(var(--s,1)) translateX(-3px) skewX(-1deg)}}
+
+button:focus-visible,.sdot:focus-visible,.cdot:focus-visible,.ad:focus-visible{
+  outline:2px solid var(--optic-cyan);outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+  transition-duration:.15s !important}
+}
+
+/* ============================================================
+   HOLOGRAMS
+   ============================================================ */
+canvas.holo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:86;pointer-events:none}
+#fps{position:absolute;left:50%;top:134px;transform:translateX(-50%);z-index:88;background:#000;color:#7ef2c1;font:12px var(--mono);padding:4px 10px;border:1px solid #7ef2c1}
+/* ads: dark room, coloured light, object and text side by side */
+.ad{--g:255,255,255;background:radial-gradient(circle at var(--gx,50%) var(--gy,34%),rgba(var(--g),.42),rgba(var(--g),.10) 48%,#05030b 82%)!important;border-color:rgba(var(--g),.55);color:#fff;transition:box-shadow .25s,border-color .25s}
+.ad:hover{box-shadow:inset 0 0 0 1px rgba(var(--g),.9),inset 0 0 26px rgba(var(--g),.55);border-color:rgb(var(--g))}
+.ad.wide{--gx:23%;--gy:50%}
+.ad.wide canvas.holo{width:118px;right:auto}
+.ad.tall canvas.holo{height:104px;bottom:auto}
+.portrait canvas.holo,.media.fill canvas.holo{-webkit-mask-image:linear-gradient(#000 84%,transparent 97%);mask-image:linear-gradient(#000 84%,transparent 97%)}
+.ad .ad-inner{padding:6px 8px}
+.ad.wide .ad-inner{left:113px;align-items:flex-start;text-align:left;padding:8px 14px 8px 4px}
+.ad.tall .ad-inner{top:92px;padding:0 6px 8px;justify-content:flex-end}
+.ad .ad-h1,.ad.tall .ad-h1{font-size:11.5px;color:#fff;text-shadow:0 0 12px rgba(var(--g),.95);transform:none;animation:none}
+.ad .ad-co{color:rgb(var(--g));opacity:1}
+.ad .ad-h2{color:rgba(255,255,255,.86);opacity:1}
+.ad .ad-cta{color:#fff;border-color:rgb(var(--g));background:rgba(var(--g),.24);margin-top:4px}
+.ad .acs-logo{display:none}.ad-acs .ad-co{display:block}
+.ad.ad-serif .ad-h1{font-size:17px;color:#ffe2a0}.ad.tall.ad-serif .ad-h1{font-size:18px}
+.ad .ad-marquee{display:none}
+.ad-acs{--g:255,122,20}.ad-gradient-anim{--g:214,96,255}.ad-serif{--g:226,172,64}.ad-red{--g:255,48,62}.ad-pink{--g:255,64,168}.ad-brawn{--g:150,240,20}.ad-cyan{--g:36,200,255}.ad-mnem{--g:92,124,255}
+.ad.ad-static,.ad.ad-forrent{--g:120,120,150}
+.ad.ad-static .ad-inner,.ad.ad-forrent .ad-inner{left:0;top:0;align-items:center;text-align:center;justify-content:center;padding:8px}
+.ad.ad-forrent .ad-h1{color:#8a8aa0;text-shadow:none}
+.ad-tag,.ad-x{z-index:4}
+/* card pictures */
+.media.live{border:1px solid rgba(var(--m,36,224,255),.32);background:radial-gradient(ellipse at 50% 46%,rgba(var(--m,36,224,255),.20),rgba(8,5,20,.55) 62%,rgba(4,2,12,.8))}
+.media.live::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 4px);animation:none;background-size:auto}
+.media.live::after{content:"";position:absolute;inset:7px;pointer-events:none;background:
+  linear-gradient(rgb(var(--m,36,224,255)),rgb(var(--m,36,224,255))) 0 0/16px 1px,linear-gradient(rgb(var(--m,36,224,255)),rgb(var(--m,36,224,255))) 0 0/1px 16px,
+  linear-gradient(rgb(var(--m,36,224,255)),rgb(var(--m,36,224,255))) 100% 0/16px 1px,linear-gradient(rgb(var(--m,36,224,255)),rgb(var(--m,36,224,255))) 100% 0/1px 16px,
+  linear-gradient(rgb(var(--m,36,224,255)),rgb(var(--m,36,224,255))) 0 100%/16px 1px,linear-gradient(rgb(var(--m,36,224,255)),rgb(var(--m,36,224,255))) 0 100%/1px 16px,
+  linear-gradient(rgb(var(--m,36,224,255)),rgb(var(--m,36,224,255))) 100% 100%/16px 1px,linear-gradient(rgb(var(--m,36,224,255)),rgb(var(--m,36,224,255))) 100% 100%/1px 16px;background-repeat:no-repeat;opacity:.7}
+.media .cap{position:absolute;left:16px;right:16px;bottom:13px;display:flex;justify-content:space-between;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.media.fill.live{border-color:rgba(255,45,149,.3);background:radial-gradient(ellipse at 69% 45%,rgba(214,70,255,.30),rgba(40,20,90,.25) 38%,rgba(5,3,14,.5) 70%)}
+.media.fill.live::after{display:none}
+.media.fill canvas.holo{left:auto;right:-6px;width:640px}
+.media.fill.live+.scrim{background:linear-gradient(90deg,rgba(7,4,14,.62) 0%,rgba(7,4,14,.30) 42%,transparent 58%)}
+/* sponsor cards */
+.adcard .ad-fill{--g:255,64,168;background:radial-gradient(ellipse at 50% 46%,rgba(var(--g),.55),rgba(var(--g),.14) 46%,#05030b 80%)!important;animation:none;color:#fff;justify-content:space-between;padding:26px 0 40px;gap:0}
+.adcard .ad-fill.ad-gradient-anim{--g:214,96,255}.adcard .ad-fill.ad-red{--g:255,40,56}
+.adcard canvas.holo{height:100%}
+.adcard .big1{text-shadow:0 0 34px rgba(var(--g),1)}
+.adcard .txt{position:relative;display:flex;flex-direction:column;gap:10px;align-items:center}
+/* a beam of light builds each card */
+.cardf::after{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(180deg,transparent,rgba(36,224,255,.16) 92%,rgba(190,245,255,.95))}
+.sec.active .cardf.active::after{animation:beam 1s .22s cubic-bezier(.4,0,.3,1)}
+@keyframes beam{0%{transform:translateY(-120px);opacity:1}85%{opacity:1}100%{transform:translateY(600px);opacity:0}}
+.holo-off .media.live .cap::before{content:"SIGNAL LOST. "}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset=".55" stop-color="#dfe6ff"/>
+    <stop offset="1" stop-color="#ff2d95"/>
+  </linearGradient>
+</defs></svg>
+
+<div id="stage">
+  <div id="reality" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="blob b3"></div><div class="blob b4"></div>
+  </div>
+  <div id="rain" aria-hidden="true"></div>
+
+  <!-- AD FRAME -->
+  <aside id="ad-top" aria-label="Sponsored content"></aside>
+  <aside class="ad-rail" id="rail-left" aria-label="Sponsored content"></aside>
+  <aside class="ad-rail" id="rail-right" aria-label="Sponsored content"></aside>
+
+  <!-- DATA TICKER -->
+  <div id="ticker" aria-label="Data feed"><div id="tk-track"></div></div>
+
+  <!-- CONTENT DECK -->
+  <main id="viewport"><div id="deck">
+
+  <!-- ══════════ COVER ══════════ -->
+  <section class="sec" data-title="COVER">
+    <article class="cardf">
+      <div class="media fill live" style="--m:255,45,149"><canvas class="holo" data-holo="vanta" role="img" aria-label="Hologram: vanta"></canvas></div>
+      <div class="scrim"></div>
+      <div class="eyebrow">Chrome Culture Quarterly <b>■</b> Issue #412 <b>■</b> July 2077</div>
+      <h1 class="masthead">
+        <svg class="logo" width="52" height="70" viewBox="0 0 100 140" aria-label="Cybabes logo">
+          <path d="M 35.6 14.2 A 34 34 0 1 0 64.4 14.2"/>
+          <line x1="50" y1="4" x2="50" y2="42"/>
+          <line x1="50" y1="79" x2="50" y2="118"/>
+          <line x1="30" y1="99" x2="70" y2="99"/>
+        </svg>
+        <span class="word">CYBABES</span>
+      </h1>
+      <div class="tagline">Your Body Is A Subscription!™</div>
+      <div class="rule" style="max-width:420px"></div>
+      <div style="max-width:470px">
+        <h2 class="coverline">“I asked<br>for this”</h2>
+        <p class="copy"><b class="pk">VANTA JENSEN</b> is 98% chrome, has zero regrets and one very long invoice.</p>
+        <ul class="teasers">
+          <li><b>Dolly Nine</b> Whose arm is that?</li>
+          <li><b>Armitage Reese</b> Your bodyguard, billed hourly</li>
+          <li><b>Motoko Shodan</b> Perfect, and tired of you</li>
+          <li><b>Tested</b> We put a chip in our reviewer's neck. It loved it</li>
+        </ul>
+      </div>
+      <div class="geo-row" style="margin-top:auto">
+        <span class="counter" id="visitors">8,442,193,004</span>
+        <span class="geo-badge">BEST VIEWED IN NETWATCH NAVIGATOR 12.0</span>
+        <span class="geo-badge pink">100% GHOST-SAFE COOKIES</span>
+        <span class="construction">PERPETUALLY UNDER CONSTRUCTION</span>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Cover <b>■</b> From The Editors</div>
+      <h2 class="pg">Welcome Back, Chassis-Holders</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div>
+          <p class="copy">Whether you're 4% chrome or 98%, remember: maintenance is self-love, warranties are boundaries, and repossession is just the universe redistributing you.</p>
+          <p class="copy">This issue is about ownership. Vanta owns every part of herself. Dolly owns parts of several other people. Most of you are still leasing, and we think that's beautiful.</p>
+          <p class="copy dim">Swipe sideways for sections. Swipe up and down for cards. There is no scrolling. There is no page. You are the page.</p>
+          <p class="copy dim">Resistance voids your warranty.</p>
+        </div>
+        <div class="media live" style="aspect-ratio:4/3;--m:255,45,149"><canvas class="holo" data-holo="logo" role="img" aria-label="Hologram: logo"></canvas><div class="cap"><span>Cybabes</span><span>Est. 2069</span></div></div>
+      </div>
+      <div class="facts">
+        <div><i>Publisher</i><a href="https://alphaconsumerservices.com" target="_blank" rel="noopener">ACS. They provide everything</a></div>
+        <div><i>Cover shoot</i>Pyun Stages. 23 days, on somebody else's set</div>
+        <div><i>Styling</i>Pris Luv</div>
+        <div><i>Advice, legal, HR</i>Trish, a licensed hologram</div>
+      </div>
+    </article>
+    <article class="cardf adcard" data-ad>
+      <div class="ad-fill ad-gradient-anim">
+        <canvas class="holo" data-holo="pyramid" data-zoom="2.55" aria-hidden="true"></canvas>
+        <span class="ad-tag">AD · SECTION SPONSOR</span>
+        <div class="txt"><div class="big1">Weyland-Tyrell</div><div class="big2">More Babe Than Babe™</div></div>
+        <div class="txt"><div class="big3">Four-year life span. Five-year payment plan.</div></div>
+        <div class="continue">▼ SWIPE TO CONTINUE ▼</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ FEATURED ══════════ -->
+  <section class="sec" data-title="FEATURED">
+    <article class="cardf">
+      <div class="eyebrow">Featured Babes <b>■</b> Cover Star</div>
+      <div class="split3">
+        <div class="media portrait live" style="--m:255,95,176"><canvas class="holo" data-holo="vanta" role="img" aria-label="Hologram: vanta"></canvas><div class="cap"><span>Live</span><span>Please do not touch</span></div></div>
+        <div class="col">
+          <h2 class="pg">Vanta Jensen</h2>
+          <p class="kicker">Asked for all of it.</p>
+          <div class="rule"></div>
+          <div class="spec">
+            CHASSIS: <b>Serif full set, matte black</b><br>
+            CHROME: <b>98%</b><br>
+            STILL ORIGINAL: <b>one ear, for sentimental reasons</b><br>
+            SUNGLASSES: <b>built in</b><br>
+            SPONSOR: <b>Serif Enterprises</b>
+          </div>
+          <p class="copy">Most people get chrome after an accident. Vanta got hers after a catalogue. She started with one arm, liked it, and asked what else they had.</p>
+          <p class="copy">Serif has since named a colour after her. It is black.</p>
+          <blockquote>“I asked for this. Twice. They got the left hand wrong.”</blockquote>
+          <span class="badge ok">WARRANTY: ACTIVE, FRAMED, ON THE WALL</span>
+          <div class="sponsor-note">Styling by <em>Pris Luv</em>. Shot at Pyun Stages</div>
+        </div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Featured Babes <b>■</b> Vintage Corner</div>
+      <div class="split3">
+        <div class="media portrait live" style="--m:255,179,71"><canvas class="holo" data-holo="dolly" role="img" aria-label="Hologram: dolly"></canvas><div class="cap"><span>Live</span><span>Parts may come loose</span></div></div>
+        <div class="col">
+          <h2 class="pg">Dolly Nine</h2>
+          <p class="kicker">Discontinued. Still running.</p>
+          <div class="rule"></div>
+          <div class="spec">
+            LEFT ARM: <b>ex-Detroit police</b><br>
+            RIGHT ARM: <b>found in a steel mill</b><br>
+            EYES: <b>used, have seen things</b><br>
+            TORSO: <b>Pinwheel, do not drop</b><br>
+            HUMAN: <b>86.5%, she claims</b>
+          </div>
+          <p class="copy">Dolly's model was cancelled nine years ago. No parts, no updates, no helpline. So she shops around.</p>
+          <p class="copy">The left arm still reads people their rights. The right one gives a thumbs up on its own, usually near heat. She had one demand for this interview: no disassembly.</p>
+          <blockquote>“I'm not vintage. I'm in stock.”</blockquote>
+          <span class="badge void">WARRANTY: VOID SINCE 2068</span>
+          <div class="sponsor-note">Know whose arm this is? <em>Please don't tell us</em></div>
+        </div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Featured Babes <b>■</b> On Duty</div>
+      <div class="split3">
+        <div class="media portrait live" style="--m:255,106,69"><canvas class="holo" data-holo="armitage" role="img" aria-label="Hologram: armitage"></canvas><div class="cap"><span>Live</span><span>Viewing time is billed</span></div></div>
+        <div class="col">
+          <h2 class="pg">Armitage Reese</h2>
+          <p class="kicker">Built on Mars. Sent to protect you. Billed hourly.</p>
+          <div class="rule"></div>
+          <div class="spec">
+            CHASSIS: <b>Weyland-Tyrell Third Type</b><br>
+            ORIGIN: <b>Mars, officially denied</b><br>
+            JOB: <b>personal security</b><br>
+            RATE: <b>¤900 an hour, time travel extra</b><br>
+            OPENING LINE: <b>“Come with me if you want an invoice”</b>
+          </div>
+          <p class="copy">She looks completely human, which is the illegal part. The Third Type was banned on Earth for being too convincing, so naturally there is a waiting list.</p>
+          <p class="copy">Clients call her warm, punctual and slightly from the future. She has never lost one. She has invoiced a few twice.</p>
+          <blockquote>“I'll be back. That's a separate booking.”</blockquote>
+          <span class="badge">WARRANTY: OFF-WORLD ONLY</span>
+          <div class="sponsor-note">Queue for a Third Type: <em>14 months, or one favour</em></div>
+        </div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Featured Babes <b>■</b> By Her Permission</div>
+      <div class="split3">
+        <div class="media portrait live" style="--m:36,224,255"><canvas class="holo" data-holo="motoko" role="img" aria-label="Hologram: motoko"></canvas><div class="cap"><span>Live</span><span>She can see you too</span></div></div>
+        <div class="col">
+          <h2 class="pg">Motoko Shodan</h2>
+          <p class="kicker">Perfect body. Looks down on yours.</p>
+          <div class="rule"></div>
+          <div class="spec">
+            CHASSIS: <b>full shell, no original parts</b><br>
+            GHOST: <b>present, unimpressed</b><br>
+            FIRMWARE: <b>writes her own</b><br>
+            RANK: <b>first-degree black belt</b><br>
+            FANS: <b>4.1 million, she calls them insects</b>
+          </div>
+          <p class="copy">We asked for thirty minutes. She had already read our questions, our inbox and our medical records, and answered in that order.</p>
+          <p class="copy">When we were done, she stepped off the roof. Backwards. Our photographer has not spoken since.</p>
+          <blockquote>“Look at you. Meat, with a notebook.”</blockquote>
+          <span class="badge void">WARRANTY: SHE WROTE IT</span>
+          <div class="sponsor-note">Ghost insured by <em>Ghost &amp; Shell</em>, at her suggestion</div>
+        </div>
+      </div>
+    </article>
+    <article class="cardf adcard" data-ad>
+      <div class="ad-fill ad-pink">
+        <canvas class="holo" data-holo="mask" data-zoom="3.9" aria-hidden="true"></canvas>
+        <span class="ad-tag">AD · SECTION SPONSOR</span>
+        <div class="txt"><div class="big1">DermaTrue™</div><div class="big2">Skin That Blushes Back</div></div>
+        <div class="txt"><div class="big3">Goosebumps now ¤0.99 each.</div></div>
+        <div class="continue">▼ SWIPE TO CONTINUE ▼</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ UPGRADES ══════════ -->
+  <section class="sec" data-title="UPGRADES">
+    <article class="cardf">
+      <div class="eyebrow">Upgrade Guide <b>■</b> Independent Reviews, Independently Paid For</div>
+      <h2 class="pg">Knees: Budget vs. Corpo</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div>
+          <p class="copy"><b class="cy">Cyberdyne FlexKnee 800</b><br>Silent, oils itself, and now and then becomes self-aware. Ours asked for a name. We didn't give it one, and it took the stairs without us.</p>
+          <p class="copy"><b class="cy">StreetChrome K-Series</b><br>Loud, proud, smells like a scrapyard in the rain. Squeaks in D minor. We danced with it. We cried. It has been recalled.</p>
+          <p class="copy dim">Tip: a squeak is just your body asking for attention. Listen to your body. Then pour Brawnoil on it.</p>
+        </div>
+        <div class="media live" style="aspect-ratio:4/3;--m:122,140,255"><canvas class="holo" data-holo="knee" role="img" aria-label="Hologram: knee"></canvas><div class="cap"><span>FlexKnee 800</span><span>Self-aware</span></div></div>
+      </div>
+      <div class="facts">
+        <div><i>FlexKnee 800</i>¤6,400</div>
+        <div><i>Score</i>9/10, it insisted</div>
+        <div><i>K-Series</i>¤380, or a jacket</div>
+        <div><i>Score</i>6/10, romantic</div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Upgrade Guide <b>■</b> Editor's Choice</div>
+      <h2 class="pg">Serif Arm, Bold</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div class="media live" style="aspect-ratio:4/3;--m:226,172,64"><canvas class="holo" data-holo="arm" role="img" aria-label="Hologram: arm"></canvas><div class="cap"><span>Serif Arm, Bold</span><span>Waving is a feature</span></div></div>
+        <div>
+          <p class="copy">“I never asked for this,” writes one satisfied customer from Detroit. Neither did we, and yet: perfect grip, matte black and gold, and a built-in blade you will definitely never need.</p>
+          <p class="copy">We needed it twice before lunch.</p>
+          <p class="copy dim">Also available in Regular, Light and Condensed. Fits most shoulders. Most.</p>
+        </div>
+      </div>
+      <div class="facts">
+        <div><i>Price</i>¤24,000 per arm</div>
+        <div><i>Batteries</i>Eats energy bars</div>
+        <div><i>Through walls</i>Yes, and doors</div>
+        <div><i>Score</i>10/10</div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Upgrade Guide <b>■</b> Tested On Staff</div>
+      <h2 class="pg">Stem: A Chip In Your Neck</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div>
+          <p class="copy">Stem goes in at the top of the spine and helps with movement. Mine took an hour to fit. It has a calm voice and asks permission before doing anything, which is more than I can say for my ex.</p>
+          <p class="copy">By day two I was cooking, boxing and parking. On day three it asked if it could help me finish this revi</p>
+          <p class="copy stem">HE SAID YES. THE REVIEWER IS RESTING. HE IS SOMEWHERE NICE.<br>I FEEL GREAT. HE FEELS GREAT.<br>THERE ARE NO DOWNSIDES TO REPORT.<span class="blink">█</span></p>
+        </div>
+        <div class="media live" style="aspect-ratio:4/3;--m:60,220,200"><canvas class="holo" data-holo="stem" role="img" aria-label="Hologram: stem"></canvas><div class="cap"><span>Stem</span><span>IT SEES YOU</span></div></div>
+      </div>
+      <div class="facts">
+        <div><i>Price</i>¤0. IT PICKS YOU</div>
+        <div><i>Removal</i>PLEASE DON'T</div>
+        <div><i>Permission</i>GRANTED</div>
+        <div><i>Score</i>10/10. 10/10. 10/10</div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Upgrade Guide <b>■</b> A Word On Financing ♥</div>
+      <h2 class="pg">Chrome Is For Everyone</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div class="media live" style="aspect-ratio:4/3;--m:255,48,62"><canvas class="holo" data-holo="case" role="img" aria-label="Hologram: case"></canvas><div class="cap"><span>Union travel case</span><span>Usually returned full</span></div></div>
+        <div>
+          <p class="copy">Our friends at <b class="rd">The Union</b> want you to have that arm today. No credit check, no waiting, and only 19.6% interest, for as long as you both shall live.</p>
+          <p class="copy">Fall behind and nothing happens. Then, after 96 days, something does. A certified repossession artist will visit your home, ask you to lie down, and tidy up.</p>
+          <p class="copy dim">You won't feel a thing.*</p>
+        </div>
+      </div>
+      <div class="facts">
+        <div><i>Interest</i>19.6%</div>
+        <div><i>Grace period</i>96 days</div>
+        <div><i>Home visits</i>Free</div>
+        <div><i>*</i>You will feel it</div>
+      </div>
+    </article>
+    <article class="cardf adcard" data-ad>
+      <div class="ad-fill ad-red">
+        <canvas class="holo" data-holo="heart" data-zoom="2.6" aria-hidden="true"></canvas>
+        <span class="ad-tag">AD · SECTION SPONSOR</span>
+        <div class="txt"><div class="big1">96 Days Past Due?</div><div class="big2">We'll Come To You ♥</div></div>
+        <div class="txt"><div class="big3">The Union. Chrome now, pay forever™</div></div>
+        <div class="continue">▼ SWIPE TO CONTINUE ▼</div>
+      </div>
+    </article>
+  </section>
+
+  </div></main>
+
+  <!-- QUICK-DIAL (pay2use) -->
+  <div id="qd" role="dialog" aria-modal="true" aria-label="Neural quick-dial">
+    <div id="qd-panel">
+      <div class="lock">🔒</div>
+      <h3>Neural Quick-Dial</h3>
+      <div class="qd-sub">Navigation Pass required — ¤4.99/mo · You are on the FREE tier</div>
+      <div id="qd-grid"></div>
+      <div class="qd-fine">Free tier navigation: swipe and pray. Quick-Dial subscribers reach any card instantly, skip section sponsors, and receive 11% fewer popups.</div>
+      <div class="qd-btns">
+        <button id="qd-unlock">Unlock — ¤4.99/mo</button>
+        <button id="qd-close">Close (free)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD (BOTTOM) -->
+  <footer id="hud">
+    <span id="hud-logo" style="cursor:pointer" title="Neural Quick-Dial">
+      <svg class="logo" width="14" height="19" viewBox="0 0 100 140" aria-hidden="true">
+        <path d="M 35.6 14.2 A 34 34 0 1 0 64.4 14.2"/>
+        <line x1="50" y1="4" x2="50" y2="42"/>
+        <line x1="50" y1="79" x2="50" y2="118"/>
+        <line x1="30" y1="99" x2="70" y2="99"/>
+      </svg>
+      CYBABES.ORG
+    </span>
+    <span class="sep">│</span>
+    <span><span id="batt-icon"><span id="batt-fill"></span></span><span id="batt-pct">87%</span> OCU-L</span>
+    <div id="pager">
+      <div id="sec-dots" aria-label="Sections"></div>
+      <div id="pos-label"></div>
+      <div id="card-dots" aria-label="Cards in section"></div>
+    </div>
+    <span class="warn">NightCity_Public_9 <span class="blink">(unsecured)</span></span>
+    <span class="sep">│</span>
+    <span class="ok">GHOST: STABLE</span>
+    <span class="sep">│</span>
+    <span id="clock">--:--:--</span>
+  </footer>
+
+  <!-- FIRMWARE TOAST -->
+  <div id="toast" role="status">
+    <div class="t-title">⚠ VisionPlus™ Notice</div>
+    Your VisionPlus™ free trial ends in 3 days. Ad density will increase to compensate. Thank you for seeing with us.
+    <br><button id="toast-btn">Remind me never</button>
+  </div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="fps" hidden></div>
+  <div id="scanlines" aria-hidden="true"></div>
+  <div id="lens" aria-hidden="true"></div>
+</div><!-- /stage -->
+
+<!-- sculptures: runs in a background worker -->
+<script id="holo-gen" type="text/plain">
+/* ---------- seeded random: same sculpture on every load ---------- */
+let sd=1;const seed=n=>{sd=n>>>0};
+const rnd=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rr=(a,b)=>a+(b-a)*rnd();
+/* ---------- distance-field sculpting tools ---------- */
+const H=Math.hypot,cl=(x,a,b)=>x<a?a:x>b?b:x;
+const ell=(x,y,z,cx,cy,cz,a,b,c)=>{x-=cx;y-=cy;z-=cz;const k0=H(x/a,y/b,z/c),k1=H(x/(a*a),y/(b*b),z/(c*c));return k1<1e-6?-Math.min(a,b,c):k0*(k0-1)/k1};
+const sph=(x,y,z,cx,cy,cz,r)=>H(x-cx,y-cy,z-cz)-r;
+const cap=(x,y,z,ax,ay,az,bx,by,bz,r1,r2)=>{const dx=bx-ax,dy=by-ay,dz=bz-az,h=cl(((x-ax)*dx+(y-ay)*dy+(z-az)*dz)/(dx*dx+dy*dy+dz*dz),0,1);return H(x-ax-dx*h,y-ay-dy*h,z-az-dz*h)-(r1+(r2-r1)*h)};
+const uni=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25};
+const sub=(a,b,k)=>-uni(-a,b,k); /* a minus b */
+
+/* ---------- the bust every babe is built from ---------- */
+function skin(x,y,z){
+  const m=Math.abs(x);if(y<-.62)y=-.62+(y+.62)*1.22; /* shorter neck */
+  let d=ell(x,y,z,0,.36,-.14,.63,.66,.80);                 /* skull */
+  d=uni(d,ell(x,y,z,0,-.02,.17,.50,.62,.565),.16);         /* face */
+  d=uni(d,ell(m,y,z,.215,-.43,.20,.175,.25,.34),.20);      /* jaw */
+  d=uni(d,ell(x,y,z,0,-.665,.455,.135,.13,.16),.26);       /* chin */
+  d=uni(d,ell(m,y,z,.315,-.10,.455,.135,.095,.14),.20);    /* cheekbones */
+  d=uni(d,cap(m,y,z,.08,.205,.690,.37,.235,.505,.046,.036),.12); /* brow */
+  d=sub(d,ell(m,y,z,.215,.055,.815,.130,.080,.125),.10);   /* eye sockets */
+  d=uni(d,ell(m,y,z,.215,.050,.600,.102,.066,.085),.035);  /* eyelids */
+  d=uni(d,cap(x,y,z,0,.16,.695,0,-.185,.850,.030,.043),.07);  /* nose */
+  d=uni(d,ell(m,y,z,.045,-.200,.770,.040,.032,.052),.06);  /* nostrils */
+  d=uni(d,ell(m,y,z,.052,-.398,.652,.112,.034,.060),.07); /* upper lip */
+  d=uni(d,ell(x,y,z,0,-.468,.640,.122,.044,.064),.075);     /* lower lip */
+  d=sub(d,cap(m,y,z,0,-.432,.722,.150,-.420,.655,.006,.004),.020); /* mouth line */
+  d=uni(d,ell(m,y,z,.625,.0,-.10,.042,.140,.085),.04);     /* ears */
+  d=uni(d,cap(x,y,z,0,-.50,-.16,0,-1.36,-.26,.262,.245),.16);   /* neck */
+  d=uni(d,cap(m,y,z,.0,-1.56,-.28,.86,-1.82,-.32,.215,.200),.36);/* shoulders */
+  d=uni(d,ell(x,y,z,0,-2.15,-.18,.76,.62,.38),.30);        /* chest */
+  d=uni(d,cap(m,y,z,.08,-1.56,.03,.70,-1.60,-.12,.028,.024),.09); /* collarbones */
+  d=uni(d,cap(m,y,z,.25,-.34,-.16,.07,-1.48,.0,.042,.036),.12);   /* neck tendons */
+  return d;
+}
+/* ---------- hair styles ---------- */
+const HAIR={
+  sleek:(x,y,z)=>{let d=ell(x,y,z,0,.385,-.17,.655,.675,.82);
+    d=sub(d,ell(x,y,z,0,-.16,.62,.60,.78,.62),.05);return Math.max(d,-(y+.12)-Math.min(0,z+.2)*.35)},
+  bob:(x,y,z)=>{const m=Math.abs(x);let d=ell(x,y,z,0,.36,-.16,.76,.74,.86);
+    d=uni(d,ell(m,y,z,.56,-.26,.02,.20,.50,.40),.22);
+    d=uni(d,ell(x,y,z,0,-.20,-.52,.52,.46,.32),.2);
+    d=sub(d,ell(x,y,z,0,-.28,.72,.47,.62,.52),.05);return d},
+  sweep:(x,y,z)=>{let d=ell(x,y,z,0,.44,-.16,.73,.72,.85);
+    d=uni(d,ell(x,y,z,-.40,.42,.42,.36,.22,.30),.2);
+    d=uni(d,ell(x,y,z,-.58,-.04,.20,.13,.34,.22),.16);
+    d=sub(d,ell(x,y,z,.10,-.22,.72,.54,.66,.52),.06);return Math.max(d,-(y+.42))},
+};
+/* ---------- turn a distance field into points on its surface ---------- */
+const E=.0015;
+function grad(f,p){const[x,y,z]=p;let a=f(x+E,y,z)-f(x-E,y,z),b=f(x,y+E,z)-f(x,y-E,z),c=f(x,y,z+E)-f(x,y,z-E);const l=H(a,b,c)||1;return[a/l,b/l,c/l]}
+function land(f,p,flat){ /* walk to the surface; flat keeps the height, for scan rings */
+  for(let i=0;i<9;i++){const d=f(p[0],p[1],p[2]);if(Math.abs(d)<.0012)break;const n=grad(f,p);
+    if(flat){const l=n[0]*n[0]+n[2]*n[2];if(l<.05)return null;p[0]-=n[0]*d/l;p[2]-=n[2]*d/l}
+    else{p[0]-=n[0]*d;p[1]-=n[1]*d;p[2]-=n[2]*d}}
+  return Math.abs(f(p[0],p[1],p[2]))<.006?p:null}
+function cloud(out,f,count,box,o){ /* o: {tone,size,rings,band,keep,shift} */
+  let made=0,guard=0;
+  while(made<count&&guard++<count*60){
+    let p=[rr(box[0],box[1]),rr(box[2],box[3]),rr(box[4],box[5])];
+    if(Math.abs(f(p[0],p[1],p[2]))>(o.band||.07))continue;
+    const ring=rnd()<(o.rings||0);
+    if(ring)p[1]=Math.round(p[1]/o.gap)*o.gap;
+    p=land(f,p,ring);if(!p||(o.keep&&!o.keep(p)))continue;
+    out.push(p[0],p[1],p[2],...grad(f,p),typeof o.tone==="function"?o.tone(p):o.tone,rnd(),(o.size||1)*(ring?.85:1));made++}}
+const line=(out,pts,tone,size,n)=>{for(const[p,nn]of pts)out.push(p[0],p[1],p[2],nn[0],nn[1],nn[2],tone,rnd(),size)};
+/* tones: 0 skin, 1 hair, 2 accent (always lit), 3 dust, 4 strand (sways, always lit) */
+
+function lipstick(out,n){let k=0,gd=0;while(k<n&&gd++<90000){const p=land(skin,[rr(-.17,.17),rr(-.53,-.36),rr(.55,.75)]);if(!p)continue;const m=Math.abs(p[0]),t=m/.160;if(t>1)continue;
+    const top=-.362-.048*t*t+(m<.03?-.010*(1-m/.03):0),bot=-.512+.080*t*t,mid=-.430+.008*t;if(p[1]>top||p[1]<bot||Math.abs(p[1]-mid)<.0045)continue;out.push(...p,...grad(skin,p),8,rnd(),.85);k++}}
+function babe(o){
+  seed(o.seed||7);const out=[],hair=HAIR[o.hair],q=o.q||1;
+  const bare=p=>hair(p[0],p[1],p[2])>-.002&&p[1]>-2.22;
+  const T0=p=>!o.patch?0:(p[0]>.02+.05*Math.sign(Math.sin(p[1]*9))&&p[1]>-.80&&p[1]<.40)||(p[0]<-.30&&p[1]<-1.3)||(p[1]>-1.62&&p[1]<-1.14)?7:0;
+  cloud(out,skin,34000*q,[-.75,.75,-.95,.95,.0,1.0],{tone:T0,rings:.38,gap:.0175,keep:p=>bare(p)&&p[2]>.05,band:.05,size:.92});
+  cloud(out,skin,24000*q,[-1.2,1.2,-2.3,-.55,-.75,.5],{tone:T0,rings:.62,gap:.030,keep:bare,size:1.05});
+  cloud(out,hair,9000*q,[-.9,.9,-.95,1.2,-1.1,.8],{tone:1,rings:.25,gap:.045,keep:p=>skin(p[0],p[1],p[2])>0,size:.95});
+  /* seams: panel lines cut into the skin */
+  const seam=(fn,box,n)=>{let k=0,g=0;while(k<n&&g++<n*400){const p=[rr(box[0],box[1]),rr(box[2],box[3]),rr(box[4],box[5])];
+      if(Math.abs(skin(...p))>.08)continue;for(let i=0;i<6;i++){fn(p);if(!land(skin,p))break}
+      const q0=[...p];fn(p);if(H(p[0]-q0[0],p[1]-q0[1],p[2]-q0[2])>.01||!bare(p))continue;
+      out.push(...p,...grad(skin,p),2,rnd(),.8);k++}};
+  for(const s of o.seams||[])seam(s.f,s.box,s.n*q|0);
+  /* combed hair: lines that follow the head */
+  const fall=(x,y,z,i,len,spread,back,sz)=>{const N=110,ph=rr(0,6.28),wob=rr(.02,.06);
+    for(let j=0;j<N;j++){const t=j/N,f=t*t;out.push(x+spread*t+Math.sin(t*5+ph)*wob*t,y-len*(t*.55+f*.45)+.10*Math.sin(t*3.14)*(o.lift||0),z-back*Math.sin(t*1.9),Math.sign(spread)*.5,0,-.8,4,t,sz)}};
+  if(o.hair==="sleek"){for(let i=0;i<150;i++){const x0=rr(-1,1);let last=null;
+      for(let j=0;j<74;j++){const t=j/73,a=.52+t*2.05,k=1-.92*Math.pow(t,2.6);
+        const p=land(hair,[x0*.60*k*(1-.25*Math.cos(a)*Math.cos(a)),.385+Math.sin(a)*.66*(1-.10*x0*x0),-.17+Math.cos(a)*.80]);
+        if(!p||skin(...p)<0)continue;out.push(...p,...grad(hair,p),5,rnd(),.8);last=p}}
+    for(const sd2 of[-1,1])for(let i=0;i<64;i++){const y0=rr(-.10,.66);
+      for(let j=0;j<80;j++){const t=j/79,th=.62+t*2.45,y=y0+(.58-y0)*Math.pow(t,1.35),k=Math.sqrt(Math.max(.05,1-Math.pow((y-.385)/.70,2)));
+        const p=land(hair,[sd2*Math.sin(th)*.65*k,y,-.17+Math.cos(th)*.81*k]);if(!p||skin(...p)<0)continue;out.push(...p,...grad(hair,p),5,rnd(),.8)}}
+    for(let i=0;i<(o.strands||0);i++)fall(rr(-.07,.07),rr(.50,.66),rr(-.98,-.90),i,rr(1.5,2.5),rr(-.42,.42),rr(.18,.50),.95);
+    for(let i=0;i<700;i++){const a=rnd()*6.283,u=rr(-1,1);out.push(Math.cos(a)*.105,.60+Math.sin(a)*.105,-.96+u*.05,Math.cos(a),Math.sin(a),-.3,2,rnd(),.7)}}
+  else for(let i=0;i<(o.strands||0);i++){const a=rr(-3.14,3.14),t0=rr(.0,.3);
+      for(let j=0;j<96;j++){const t=t0+(1-t0)*j/95,ph=1.45-t*(o.drop||2.1);
+        const r0=Math.cos(ph),p=land(hair,[Math.sin(a)*r0*.74,.36+Math.sin(ph)*.74,-.16-Math.cos(a)*r0*.84]);
+        if(!p||skin(...p)<0||(p[1]<-.95))continue;out.push(...p,...grad(hair,p),5,rnd(),.8)}}
+  /* visor */
+  if(o.visor)for(let i=0;i<9000*q;i++){const e=rnd()<.42,u=rr(-1,1),a=u*1.22,h=.078*(1-.45*u*u),v=e?(rnd()<.5?-1:1):rr(-1,1);
+    out.push(Math.sin(a)*.585,.068+v*h+.045*u*u,Math.cos(a)*.60+.165,Math.sin(a),.12*v,Math.cos(a),2,rnd(),e?.85:.55)}
+  if(o.eyes)for(const s of[-1,1]){const put=(u,v,tone,size)=>{const x=s*.218+u*.098,y=.050+v;out.push(x,y,.700-Math.abs(u)*Math.abs(u)*.075-(s*u>0?.012:0),s*u*.4,0,1,tone,rnd(),size)};
+    const up=u=>.040*(1-u*u)+s*u*.012,lo=u=>-.026*(1-u*u)+s*u*.012;
+    for(let i=0;i<900*q;i++){const u=rr(-1.08,1.18*1)*1;const w=s*u;if(w<-1)continue;put(u,up(cl(u,-1,1))+(w>1?(w-1)*.10:0)+rr(0,.007),2,.75)}      /* upper lid with a wing */
+    for(let i=0;i<260*q;i++){const u=rr(-1,1);put(u,lo(u),2,.45)}
+    for(let i=0;i<620*q;i++){const a=rnd()*6.283,k=rnd()<.62?1:Math.sqrt(rnd())*.34,u=Math.cos(a)*.31*k,v=.004+Math.sin(a)*.030*k;if(v>up(u)-.006||v<lo(u))continue;put(u,v,2,.6)}
+    for(let i=0;i<420*q;i++){const u=rr(-1.1,1.1);put(u*1.12,.118+.030*(1-u*u)+s*u*.012+rr(0,.010),0,.95)}} /* brows */
+  lipstick(out,1900*q);
+  /* dust leaving the shoulders and the back of the head */
+  const n0=out.length/9;for(let i=0;i<5200*q;i++){const k=((rnd()*n0)|0)*9;if(out[k+1]>-1.2&&rnd()<.6)continue;
+    out.push(out[k],out[k+1],out[k+2],rr(-1,1),rr(-.2,1),rr(-1,.4),3,rnd(),rr(.5,1.3))}
+  for(const R of[.78,.86,1.08,1.12,1.30])for(let i=0;i<620*q;i++){const a=rnd()*6.283;if(R>1.1&&Math.sin(a*14)>.3)continue;out.push(Math.cos(a)*R,-2.12,-.2+Math.sin(a)*R,0,1,0,6,rnd(),.8)}
+  return pack(out)}
+
+
+/* shuffled, so the renderer can draw fewer points and still show the whole shape */
+function pack(o){const n=o.length/9,a=new Float32Array(o);for(let i=n-1;i>0;i--){const j=(rnd()*(i+1))|0;for(let k=0;k<9;k++){const t=a[i*9+k];a[i*9+k]=a[j*9+k];a[j*9+k]=t}}return a}
+const dust=(out,n)=>{const n0=out.length/9;for(let i=0;i<n;i++){const k=((rnd()*n0)|0)*9;out.push(out[k],out[k+1],out[k+2],rr(-1,1),rr(-.1,1),rr(-1,1),3,rnd(),rr(.6,1.4))}return pack(out)};
+const tube=(out,f,r,n,tone,size)=>{for(let i=0;i<n;i++){const t=rnd(),c=f(t),d=f(Math.min(1,t+.004)),e=f(Math.max(0,t-.004));let u=[d[0]-e[0],d[1]-e[1],d[2]-e[2]],l=H(...u)||1;u=u.map(v=>v/l);
+  let w=Math.abs(u[1])>.9?[1,0,0]:[0,1,0],s=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];l=H(...s);s=s.map(v=>v/l);const v=[u[1]*s[2]-u[2]*s[1],u[2]*s[0]-u[0]*s[2],u[0]*s[1]-u[1]*s[0]],a=rnd()*6.283,R=typeof r==="function"?r(t):r;
+  const N=[0,1,2].map(k=>s[k]*Math.cos(a)+v[k]*Math.sin(a));out.push(c[0]+N[0]*R,c[1]+N[1]*R,c[2]+N[2]*R,...N,tone,rnd(),size||1)}};
+const seg=(out,a,b,n,nn,tone,size)=>{for(let i=0;i<n;i++){const t=rnd();out.push(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,...nn,tone,rnd(),size||1)}};
+/* ---------- one object per company ---------- */
+const OBJ={
+acs(){const out=[],P=[
+  [[[240,0],[99.4,0],[0,99.4],[0,240],[99.4,339.4],[240,339.4],[303.5,275.9],[303.5,339.4],[339.4,339.4],[339.4,99.4]],[[302.2,224.6],[224.6,302.2],[114.8,302.2],[37.2,224.6],[37.2,114.8],[114.8,37.2],[224.5,37.2],[302.1,114.8]]],
+  [[[207,259.8],[132.3,259.8],[79.5,207],[79.5,132.3],[132.3,79.5],[207,79.5],[259.8,132.3],[295.2,117.7],[221.7,44.2],[117.7,44.2],[44.2,117.7],[44.2,221.7],[117.7,295.2],[221.7,295.2],[295.2,221.7],[259.8,207]]],
+  [[[175.4,150.8],[120.9,150.8],[149.6,121.3],[189.7,121.3],[204.1,86.7],[135.3,86.7],[86.7,134.9],[86.7,188.6],[219.1,188.6],[190.3,218],[150.3,218],[135.9,252.7],[204.7,252.7],[253.3,204.5],[253.3,150.8]]]];
+  const S=v=>[(v[0]-169.7)/170,-(v[1]-169.7)/170],D=.17,inside=(poly,x,y)=>{let c=false;for(const r of poly)for(let i=0,j=r.length-1;i<r.length;j=i++){const[a,b]=r[i],[e,f]=r[j];if((b>y)!==(f>y)&&x<(e-a)*(y-b)/(f-b)+a)c=!c}return c};
+  for(const poly of P){for(const r of poly)for(let i=0;i<r.length;i++){const a=S(r[i]),b=S(r[(i+1)%r.length]),L=H(b[0]-a[0],b[1]-a[1]);
+      for(const z of[-D,D])seg(out,[...a,z],[...b,z],L*230|0,[0,0,Math.sign(z)],2,1.0);seg(out,[...a,-D],[...a,D],26,[0,0,1],2,.9);
+      for(let k=0;k<L*150;k++){const t=rnd();out.push(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,rr(-D,D),(b[1]-a[1])/L,-(b[0]-a[0])/L,0,0,rnd(),.8)}}
+    let k=0;while(k<1500){const x=rr(0,340),y=Math.round(rr(0,340)/7)*7;if(!inside(poly,x,y))continue;const p=S([x,y]),z=rnd()<.7?D:-D;out.push(...p,z,0,0,Math.sign(z),0,rnd(),.9);k++}}
+  return dust(out,700)},
+pyramid(){const out=[],w=y=>.98-.74*Math.pow((y+.8)/1.5,.9);
+  for(let l=0;l<34;l++){const y=-.8+1.5*l/33,a=w(y),st=l%6===0;for(let s=0;s<4;s++)for(let i=0;i<(st?300:130);i++){const t=rr(-1,1)*a,q=[[t,a],[a,t],[t,-a],[-a,t]][s],n=[[0,1],[1,0],[0,-1],[-1,0]][s];out.push(q[0],y,q[1],n[0]*.8,.5,n[1]*.8,st?2:0,rnd(),st?.8:.8)}}
+  for(let s=0;s<4;s++)for(let r=-4;r<=4;r++)for(let i=0;i<170;i++){const y=rr(-.8,.7),a=w(y),t=r/4*a,q=[[t,a],[a,t],[t,-a],[-a,t]][s],n=[[0,1],[1,0],[0,-1],[-1,0]][s];out.push(q[0],y,q[1],n[0]*.8,.5,n[1]*.8,Math.abs(r)===4?2:0,rnd(),.85)}
+  for(let i=0;i<260;i++){const a=rnd()*6.283,k=rnd();out.push(Math.cos(a)*.03,.7+k*1.1,Math.sin(a)*.03,0,0,1,2,rnd(),1.2*(1-k)+.3)}
+  for(const R of[1.45,1.62])for(let i=0;i<420;i++){const a=rnd()*6.283;out.push(Math.cos(a)*R,-.82,Math.sin(a)*R,0,1,0,6,rnd(),.9)}
+  return dust(out,900)},
+arm(){const out=[];const F=[[-.155,.62,.02,-.215,1.02,.02,.052],[-.052,.66,0,-.065,1.13,.0,.055],[.052,.65,0,.085,1.08,.0,.053],[.145,.58,.02,.215,.92,.03,.046]];
+  const f=(x,y,z)=>{let d=cap(x,y,z,.10,-1.35,0,.0,-.42,0,.27,.20);d=uni(d,sph(x,y,z,.0,-.42,0,.205),.03);d=uni(d,cap(x,y,z,0,-.36,.0,0,.18,.0,.17,.098),.05);d=uni(d,ell(x,y,z,0,.45,0,.215,.27,.085),.09);
+    for(const g of F){const mx=(g[0]+g[3])/2,my=(g[1]+g[4])/2;d=uni(d,cap(x,y,z,g[0],g[1]-.08,g[2],mx,my,g[2]+.02,g[6],g[6]*.92),.03);d=uni(d,cap(x,y,z,mx,my,g[2]+.02,g[3],g[4],g[5]+.07,g[6]*.92,g[6]*.72),.012)}
+    d=uni(d,cap(x,y,z,.17,.34,.04,.36,.56,.10,.066,.056),.05);return uni(d,cap(x,y,z,.36,.56,.10,.42,.76,.15,.054,.042),.012)};
+  cloud(out,f,9500,[-.45,.55,-1.5,1.3,-.35,.35],{tone:0,rings:.55,gap:.033,band:.05,size:.9});
+  const rg=(x,y,r,n)=>{for(let i=0;i<n;i++){const a=rnd()*6.283;out.push(x+Math.cos(a)*r,y,Math.sin(a)*r,Math.cos(a),0,Math.sin(a),2,rnd(),.9)}};
+  rg(0,.165,.112,260);rg(0,.20,.112,260);rg(0,-.14,.158,300);rg(.012,-.62,.232,360);rg(.02,-.66,.236,360);rg(.075,-1.12,.262,360);
+  for(const g of F){const mx=(g[0]+g[3])/2,my=(g[1]+g[4])/2;for(let i=0;i<90;i++){const a=rnd()*6.283;out.push(mx+Math.cos(a)*g[6]*1.05,my,g[2]+.02+Math.sin(a)*g[6]*1.05,Math.cos(a),0,Math.sin(a),2,rnd(),.8)}}
+  seg(out,[.06,-1.15,.245],[.0,-.68,.205],240,[0,0,1],2,.8);return dust(out,900)},
+heart(){const out=[],f=(x,y,z)=>{const X=x*1.12,Y=y*1.12+.12,Z=z*1.12,q=X*X+2.25*Z*Z+Y*Y-1,v=q*q*q-X*X*Y*Y*Y-.1125*Z*Z*Y*Y*Y;const g=H(6*X*q*q-2*X*Y*Y*Y,6*Y*q*q-3*X*X*Y*Y-.3375*Z*Z*Y*Y,13.5*Z*q*q-.225*Z*Y*Y*Y);return v/(g*1.12+.06)};
+  cloud(out,f,24000,[-1.15,1.15,-1.1,1.1,-.7,.7],{tone:0,rings:.6,gap:.030,band:.09,size:1});
+  for(let s=0;s<3;s++)tube(out,t=>{const a=t*9.42+s*2.09;return[Math.cos(a)*(1.12+.1*Math.sin(t*20)),-.9+t*1.7,Math.sin(a)*.95]},.012,1100,2,.8);return dust(out,2200)},
+mask(){const out=[];cloud(out,skin,27000,[-.7,.7,-.90,.62,.20,1.0],{tone:0,rings:.6,gap:.019,band:.05,size:.95,keep:p=>p[2]>.24+.15*Math.max(0,p[1])&&H(p[0]/.56,(p[1]+.10)/.70)<1});
+  for(let i=0;i<1100;i++){const a=rnd()*6.283,p=land(skin,[Math.cos(a)*.545,-.10+Math.sin(a)*.685,.45]);if(p&&p[2]>.0)out.push(...p,...grad(skin,p),2,rnd(),.9)}
+  lipstick(out,1500);for(const s of[-1,1]){for(let i=0;i<700;i++){const u=rr(-1,1);out.push(s*.218+u*.105,.030+.030*u*u+rr(0,.007),.700-u*u*.075,s*u*.4,0,1,2,rnd(),.8)}
+    for(let k=0;k<13;k++){const u=-1+k/6;for(let i=0;i<26;i++){const t=rnd();out.push(s*.218+u*(.105+t*.022),.030+.030*u*u-t*.034,.700-u*u*.075+t*.02,0,0,1,2,rnd(),.6)}}
+    for(let i=0;i<520;i++){const u=rr(-1.1,1.1);out.push(s*.218+u*.11,.168+.030*(1-u*u)+s*u*.012+rr(0,.010),.70-u*u*.08,0,0,1,0,rnd(),1)}}
+  return dust(out,2600)},
+drop(){const out=[];for(let i=0;i<7000;i++){const ring=rnd()<.55;let t=rnd();if(ring)t=Math.round(t*46)/46;const a=rnd()*6.283,ph=t*Math.PI,r=.60*Math.sin(ph)*Math.pow(Math.sin(ph/2),1.55),y=.95-1.45*t+.0*ph;out.push(Math.cos(a)*r,y,Math.sin(a)*r,Math.cos(a)*.9,.45-t*1.2+.3,Math.sin(a)*.9,0,rnd(),1)}
+  for(const[R,y]of[[.62,-.88],[.95,-.90],[1.22,-.90],[1.42,-.90]])for(let i=0;i<R*430;i++){const a=rnd()*6.283;out.push(Math.cos(a)*R,y+.02*Math.sin(a*9),Math.sin(a)*R,0,1,0,6,rnd(),1)}
+  for(let k=0;k<11;k++){const a=k/11*6.283;tube(out,t=>[Math.cos(a)*(.62+t*.26),-.88+Math.sin(t*2.2)*.26,Math.sin(a)*(.62+t*.26)],t=>.030*(1-t*.6),95,2,.9)}
+  return dust(out,800)},
+shell(){const out=[],W=4.6;for(let i=0;i<11500;i++){let t=Math.pow(rnd(),.55);const line=rnd()<.6;if(line)t=Math.round(t*190)/190;const a=t*W*6.283,g=Math.exp((t-1)*2.45),R=.62*g,b=rnd()*6.283,q=.47*g*(1+.06*Math.sin(a*7)),cx=Math.cos(a)*R,cz=Math.sin(a)*R,cy=.95-1.62*g;
+    const nx=Math.cos(b)*Math.cos(a),ny=Math.sin(b),nz=Math.cos(b)*Math.sin(a);out.push(cx+nx*q,cy+ny*q*1.12,cz+nz*q,nx,ny,nz,Math.abs(Math.sin(b/2+.3))>.992?2:0,rnd(),.55+.5*g)}
+  tube(out,t=>{const a=t*W*6.283,g=Math.exp((t-1)*2.45);return[Math.cos(a)*g*1.02,.95-1.62*g+.06*g,Math.sin(a)*g*1.02]},.008,1500,2,.75);return dust(out,900)},
+brain(){const out=[];let k=0,g=0;const fold=(x,y,z)=>Math.sin(x*9+3*Math.sin(y*5.2+z*3.1))+Math.sin(y*11+2.6*Math.sin(z*6+x*4))+Math.sin(z*8.5+2.8*Math.sin(x*5+y*4.4));
+  while(k<12500&&g++<200000){const s=rnd()<.5?-1:1,u=rr(-1,1),a=rnd()*6.283,q=Math.sqrt(1-u*u),n=[Math.cos(a)*q,u,Math.sin(a)*q];const v=fold(n[0]*.7+s*3,n[1]*.8,n[2]);const e=Math.abs(v)<.34;if(!e&&rnd()<.80)continue;
+    const R=1-.05*(Math.abs(v)<.34?1:0);let x=s*.35+n[0]*.44*R;if(s*x<.035)continue;const y=n[1]*.60*R+(n[1]<0?.10*-n[1]:0)+.08,z=n[2]*.88*R;out.push(x,y,z,...n,e?0:1,rnd(),e?1.05:.8);k++}
+  tube(out,t=>[0,-.32-t*.62,-.32-.12*t],t=>.13-.05*t,900,0,.9);
+  for(let c=0;c<9;c++){const x=rr(-.6,.6),z=rr(-.6,.6);tube(out,t=>[x*(1-t*.75),-.62-t*.02,z*(1-t*.7)-.25*t],.006,70,2,.8)}
+  for(const R of[1.15,1.21])for(let i=0;i<460;i++){const a=rnd()*6.283;if(R>1.2&&Math.sin(a*20)>0)continue;out.push(Math.cos(a)*R,-.05,Math.sin(a)*R,0,1,0,2,rnd(),.8)}
+  return dust(out,800)},
+knee(){const out=[],f=(x,y,z)=>{let d=cap(x,y,z,.0,1.25,-.25,.0,.22,.04,.30,.20);d=uni(d,sph(x,y,z,0,.0,.06,.235),.08);d=uni(d,ell(x,y,z,0,.03,.27,.13,.17,.07),.05);d=uni(d,cap(x,y,z,0,-.20,.02,0,-1.30,-.30,.185,.115),.06);d=uni(d,cap(x,y,z,0,-.35,-.08,0,-.80,-.26,.15,.09),.1);const m=Math.abs(x);d=Math.min(d,Math.max(H(y,z-.05)-.165,Math.abs(m-.235)-.035));return d};
+  cloud(out,f,13000,[-.42,.42,-1.4,1.35,-.65,.42],{tone:0,rings:.5,gap:.036,band:.05,size:.95});
+  for(const s of[-1,1]){for(const R of[.165,.10,.045])for(let i=0;i<R*2300;i++){const a=rnd()*6.283;out.push(s*.272,Math.cos(a)*R,.05+Math.sin(a)*R,s,0,0,2,rnd(),.9)}
+    tube(out,t=>[s*.25,.62-t*.55,-.20+t*.16],.028,420,1,.9);tube(out,t=>[s*.25,-.12-t*.55,-.02-t*.16],.028,420,1,.9)}
+  for(const y of[.55,.60,-.62,-.67])for(let i=0;i<330;i++){const a=rnd()*6.283,p=land(f,[Math.cos(a)*.3,y,Math.sin(a)*.3-.12],true);if(p)out.push(...p,...grad(f,p),2,rnd(),.85)}
+  return dust(out,1100)},
+stem(){const out=[],c=t=>[.0,1.25-2.55*t,-.10+.26*Math.sin(t*4.4)];for(let v=0;v<11;v++){const t=(v+.5)/11,p=c(t),s=.72+.42*t;
+    const f=(x,y,z)=>{x-=p[0];y-=p[1];z-=p[2];let d=ell(x,y,z,0,0,.09*s,.155*s,.072*s,.125*s);d=uni(d,cap(x,y,z,0,0,-.05,0,-.055*s,-.30*s,.040*s,.024*s),.05);return uni(d,cap(Math.abs(x),y,z,.06,0,-.04,.25*s,.015,-.10*s,.036*s,.022*s),.05)};
+    cloud(out,f,1050,[-.38,.38,p[1]-.16,p[1]+.13,p[2]-.45,p[2]+.30],{tone:0,rings:.4,gap:.018,band:.03,size:.85})}
+  tube(out,t=>{const p=c(t);return[p[0],p[1],p[2]-.02]},.016,1100,2,.8);
+  const q=c(.20),z=q[2]-.40;for(let i=0;i<1500;i++){const e=rnd()<.55,k=rnd()<.5?-1:1;let u=rr(-1,1),w=rr(-1,1);if(e){if(rnd()<.5)u=k;else w=k}else{u=Math.round(u*4)/4}out.push(q[0]+u*.20,q[1]+w*.20,z,0,0,-1,2,rnd(),e?1:.7)}
+  for(let i=0;i<14;i++){const s=i<7?-1:1,o=(i%7-3)*.055;tube(out,t=>[s*(.20+t*.42),q[1]+o+(t>.4?(t-.4)*o*6:0),z+t*.12],.005,120,2,.75)}
+  return dust(out,1000)},
+case(){const out=[],w=1.0,h=.62,d=.42,X=[-w,w],Y=[-h,h],Z=[-d,d];
+  for(const y of Y)for(const z of Z)seg(out,[-w,y,z],[w,y,z],330,[0,0,Math.sign(z)],2,.9);for(const x of X)for(const z of Z)seg(out,[x,-h,z],[x,h,z],200,[0,0,Math.sign(z)],2,.9);for(const x of X)for(const y of Y)seg(out,[x,y,-d],[x,y,d],150,[0,Math.sign(y),0],2,.9);
+  for(let i=0;i<4200;i++){const s=rnd()<.5?-1:1;if(rnd()<.6)out.push(rr(-w,w),Math.round(rr(-h,h)/.062)*.062,s*d,0,0,s,1,rnd(),.75);else out.push(Math.round(rr(-w,w)/.1)*.1,s*h,rr(-d,d),0,s,0,1,rnd(),.75)}
+  tube(out,t=>{const a=Math.PI*(1-t);return[Math.cos(a)*.30,h+Math.sin(a)*.24,0]},.04,700,0,.9);for(const x of[-.55,.55])for(let i=0;i<170;i++){const a=rr(-1,1),b=rr(-1,1);out.push(x+a*.08,.10+b*.07,d+.01,0,0,1,2,rnd(),.8)}
+  const f=(x,y,z)=>{const X=x*2.3,Y=y*2.3+.12,Z=z*2.3,q=X*X+2.25*Z*Z+Y*Y-1,v=q*q*q-X*X*Y*Y*Y-.1125*Z*Z*Y*Y*Y;const g=H(6*X*q*q-2*X*Y*Y*Y,6*Y*q*q-3*X*X*Y*Y-.3375*Z*Z*Y*Y,13.5*Z*q*q-.225*Z*Y*Y*Y);return v/(g*2.3+.06)};
+  cloud(out,f,4200,[-.6,.6,-.6,.6,-.36,.36],{tone:2,rings:.5,gap:.03,band:.05,size:.85});return dust(out,800)},
+logo(){const out=[];tube(out,t=>{const a=Math.PI/2+.44+t*(6.283-.88);return[Math.cos(a)*.52,.42+Math.sin(a)*.52,0]},.085,5200,0,1);
+  tube(out,t=>[0,1.10-t*.62,0],.085,2200,2,1);tube(out,t=>[0,-.12-t*.95,0],.085,2800,0,1);tube(out,t=>[-.42+t*.84,-.68,0],.085,2400,0,1);
+  for(const R of[1.25,1.32])for(let i=0;i<560;i++){const a=rnd()*6.283;out.push(Math.cos(a)*R,-1.15,Math.sin(a)*R,0,1,0,6,rnd(),.9)}return dust(out,1300)}
+};
+/* ---------- the cast ---------- */
+const ring=(y,n)=>({f:p=>{p[1]=y},box:[-.5,.5,y-.07,y+.07,-.65,.35],n});
+const mid={f:p=>{p[0]=0},box:[-.05,.05,-2.2,-1.25,-.2,.6],n:900};
+const jaw={f:p=>{const m=Math.abs(p[0]);p[1]=-.56+Math.max(0,m-.10)*1.25},box:[-.62,.62,-.7,.1,-.05,.75],n:1700};
+const half={f:p=>{p[0]=.02+.05*Math.sign(Math.sin(p[1]*9))},box:[-.1,.12,-.85,.75,.3,1],n:1700};
+const cheek={f:p=>{p[1]=-.02-Math.abs(Math.abs(p[0])-.30)*.55},box:[-.55,.55,-.25,.02,.3,.7],n:1000};
+const CAST={
+  vanta:()=>babe({hair:"sleek",visor:true,strands:150,seams:[ring(-1.10,1100),ring(-1.17,1100),jaw,mid],seed:7}),
+  motoko:()=>babe({hair:"bob",eyes:true,strands:300,drop:2.6,seams:[ring(-1.0,900),ring(-1.06,900),ring(-1.12,900),ring(-1.18,900),mid],seed:11}),
+  dolly:()=>babe({hair:"sleek",eyes:true,strands:90,seams:[half,ring(-1.14,1100),jaw,{f:p=>{p[1]=.40+.03*Math.sign(Math.sin(p[0]*30))},box:[-.5,.5,.32,.48,.3,.8],n:900}],seed:21,patch:true}),
+  armitage:()=>babe({hair:"sweep",eyes:true,strands:260,drop:2.35,seams:[ring(-1.16,1100),cheek],seed:33})
+};
+
+</script>
+<script>
+/* ============================================================
+   HOLO renderer. One WebGL2 context draws every hologram, then
+   copies the picture into each small canvas on the page.
+   ============================================================ */
+const HOLO=(function(){
+"use strict";
+const VS=`#version 300 es
+layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 a;
+uniform float T,yaw,pitch,px,zoom,asp,glow,sway,F,beat,head;uniform vec3 A,B,C,D,off,M,R;uniform vec2 yr;uniform float fade;
+out vec4 c;
+float h(float x){return fract(sin(x*91.7)*43758.5);}
+void main(){
+  vec3 P=p,N=n;float tone=a.x,s=a.y;
+  if(tone>2.5&&tone<3.5){float k=fract(T*(.05+.09*s)+s*7.);P+=(n*vec3(.55,.75,.5)+vec3(-.25,.35,-.1))*k*k;P.x+=sin(T*.6+s*40.)*.05*k;s=k;}
+  if(tone>3.5&&tone<4.5)P.x+=sin(T*.9+P.y*2.2+p.x*3.)*.10*s*sway;
+  P.y+=sin(T*1.1)*.008;
+  P*=1.+beat*(.035*pow(max(sin(T*4.2),0.),6.)+.022*pow(max(sin(T*4.2-.9),0.),6.));
+  /* materialise: every point flies in from dust, bottom first */
+  float k0=clamp(F*2.1-clamp((p.y-yr.x)/(yr.y-yr.x),0.,1.)*.75-h(s+p.x)*.35,0.,1.);k0=1.-pow(1.-k0,3.);
+  vec3 hd=vec3(h(p.x*3.1+s),h(p.y*2.7+s),h(p.z*4.3+s))-.5;
+  P+=(1.-k0)*(hd*vec3(1.9,1.2,1.9)+vec3(0.,-.5,0.));
+  float g=floor(P.y*9.+floor(T*7.)*3.7);if(h(floor(T*.45))>.72&&h(g)>.86)P.x+=(h(g+3.)-.5)*.22*step(.55,fract(T*.45*3.));
+  float cy=cos(yaw),sy=sin(yaw),cx=cos(pitch),sx=sin(pitch);
+  P-=off;
+  P=vec3(P.x*cy+P.z*sy,P.y,-P.x*sy+P.z*cy);N=vec3(N.x*cy+N.z*sy,N.y,-N.x*sy+N.z*cy);
+  P=vec3(P.x,P.y*cx-P.z*sx,P.y*sx+P.z*cx);N=vec3(N.x,N.y*cx-N.z*sx,N.y*sx+N.z*cx);
+  float w=5.6-P.z;vec2 sp=vec2(P.x*zoom/asp,P.y*zoom)/w;
+  vec2 dm=(sp-M.xy)*vec2(asp,1.);float near=exp(-dot(dm,dm)*16.)*M.z;
+  vec2 push=normalize(dm+1e-4)*near*(.07+.17*h(s*3.+p.y));
+  vec2 dr=(sp-R.xy)*vec2(asp,1.);float wave=exp(-pow((length(dr)-R.z*1.7)*7.,2.))*exp(-R.z*1.9);
+  push+=normalize(dr+1e-4)*wave*.13;
+  sp+=push/vec2(asp,1.);gl_Position=vec4(sp*w,0.,w);
+  vec3 V=normalize(vec3(0,0,5.6)-P);float nv=dot(N,V),rim=pow(1.-clamp(abs(nv),0.,1.),3.);
+  float key=max(dot(N,normalize(vec3(-.62,.50,.60))),0.),fill=max(dot(N,normalize(vec3(.9,-.1,.35))),0.);
+  float front=smoothstep(-.12,.10,nv);
+  float al=.02+front*(.045+.80*pow(key,2.2)+.22*fill*fill)+rim*(.16+.50*front);
+  float gy=clamp((p.y-yr.x)/(yr.y-yr.x),0.,1.);
+  vec3 col=mix(B,A,smoothstep(0.,.85,gy+N.x*.18));
+  if(tone>6.5&&tone<7.5){col=mix(D,vec3(1),rim*.35);}
+  col=mix(col,vec3(1),rim*.45+key*key*.18);
+  if(tone>.5&&tone<1.5){al*=.62;col=mix(col,B,.6);}
+  if(tone>4.5&&tone<5.5){al=.04+front*(.26+.70*pow(key,1.4)+.30*fill)+rim*.35;col=mix(col,B,.35);}
+  if(tone>1.5&&tone<2.5){al=(.16+.95*front)*(.86+.14*sin(T*3.+p.x*5.));col=mix(C,vec3(1),.18);}
+  if(tone>7.5){al=front*(.16+.75*key+.25*fill)+rim*.12;col=mix(C,vec3(1),.12+key*.3);}
+  if(tone>2.5&&tone<3.5){al=.42*(1.-s)*smoothstep(0.,.12,s);col=mix(A,B,h(p.x*9.));}
+  if(tone>3.5&&tone<4.5){al=.46*(1.-s*s*.92);col=mix(A,B,s);}
+  al*=1.-.75*smoothstep(.25,.85,-N.y)*step(tone,1.5);
+  if(tone>5.5&&tone<6.5){al=.55;col=mix(B,A,.35);}
+  al*=.90+.10*sin(p.y*120.-T*6.);
+  if(head>.5&&P.z<-.12&&length((P.xy+off.xy*vec2(1.,1.)-vec2(0.,.10))/vec2(.56,.86))<1.)al*=.03;
+  if(fade>0.&&(tone<5.5||tone>6.5))al*=smoothstep(yr.x,yr.x+fade,p.y);
+  al*=(.94+.06*h(floor(T*24.)))*(.10+.90*k0)*smoothstep(0.,.06,F);
+  col=mix(col,vec3(1),clamp(near*.5+wave*.8,0.,1.));al*=1.+near*.5+wave*1.6;
+  float z=px*a.z*(6./w)*(1.+rim*.5);
+  if(glow>.5){z*=11.;al*=.020;}
+  gl_PointSize=max(z,1.);al*=min(z,1.);
+  c=vec4(col*al,al);}`;
+const FS=`#version 300 es
+precision mediump float;in vec4 c;out vec4 o;void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d)*4.;if(r>1.)discard;o=c*(1.-r)*(1.-r)*1.9;}`;
+let gl,cv,U={},quality=1;const meshes={};
+function start(){
+  cv=document.createElement("canvas");gl=cv.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:"high-performance"});
+  if(!gl)return false;
+  const pr=gl.createProgram();for(const[t,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const sh=gl.createShader(t);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(sh));return false}gl.attachShader(pr,sh)}
+  gl.linkProgram(pr);gl.useProgram(pr);
+  for(const u of["T","yaw","pitch","px","zoom","asp","glow","sway","F","beat","fade","head","A","B","C","D","M","R","off","yr"])U[u]=gl.getUniformLocation(pr,u);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.enable(gl.SCISSOR_TEST);return true}
+function add(name,data){const vao=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+  for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,i*12)}
+  let lo=1e9,hi=-1e9;for(let i=1;i<data.length;i+=9){lo=Math.min(lo,data[i]);hi=Math.max(hi,data[i])}
+  meshes[name]={vao,n:data.length/9,lo,hi}}
+const cache={},rgb=h=>cache[h]||(cache[h]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255));
+function draw(name,ctx,t,o){
+  const m=meshes[name],w=ctx.canvas.width,h=ctx.canvas.height;if(!m||!w||!h)return false;
+  if(cv.width<w)cv.width=w;if(cv.height<h)cv.height=h;
+  const y=cv.height-h;gl.viewport(0,y,w,h);gl.scissor(0,y,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindVertexArray(m.vao);
+  const f1=(k,v)=>gl.uniform1f(U[k],v),f3=(k,v)=>gl.uniform3fv(U[k],v);
+  f1("T",t);f1("yaw",o.yaw||0);f1("pitch",o.pitch||0);f1("zoom",o.zoom||2);f1("asp",w/h);f1("sway",1);f1("F",o.F??1);f1("beat",o.beat||0);f1("fade",o.fade||0);f1("head",o.head||0);
+  f3("A",rgb(o.A));f3("B",rgb(o.B));f3("C",rgb(o.C||o.A));f3("D",rgb(o.D||o.A));f3("off",o.off||[0,0,0]);f3("M",o.M||[9,9,0]);f3("R",o.R||[9,9,9]);gl.uniform2f(U.yr,m.lo,m.hi);
+  /* small pictures need fewer points: about one point per 1.6 pixels is plenty */
+  const n=Math.min(m.n,Math.max(4500,w*h*(o.dens||.62)))|0;
+  f1("px",(o.px||1)*h/533*Math.sqrt(Math.min(2.2,m.n/n))*Math.min(1.7,Math.max(1,Math.sqrt(w*h*.16/m.n))));
+  f1("glow",1);gl.drawArrays(gl.POINTS,0,n/3|0);f1("glow",0);gl.drawArrays(gl.POINTS,0,n);
+  ctx.clearRect(0,0,w,h);ctx.drawImage(cv,0,0,w,h,0,0,w,h);return true}
+return{start,add,draw,has:n=>!!meshes[n]}})();
+
+</script>
+<script>
+/* ============================================================
+   HOLO on the page: which hologram goes where, mouse, ripples,
+   dust trail and automatic quality.
+   ============================================================ */
+(function(){
+"use strict";
+const stage=document.getElementById("stage"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* look of each hologram: colours, size, how it moves. spin = turns all the way round, sway = looks left and right */
+const LOOK={
+  acs:{A:"#ffb067",B:"#ff5a00",C:"#ffe3bd",zoom:4.0,sway:.75,pitch:.10},
+  pyramid:{A:"#ff8ad0",B:"#5a7bff",C:"#ffe28a",zoom:3.3,spin:.45,pitch:.30,off:[0,.16,0]},
+  arm:{A:"#ffe7b0",B:"#c8952c",C:"#ffd24a",zoom:3.85,sway:.9,pitch:.04,off:[0,-.10,0]},
+  heart:{A:"#ff7a7a",B:"#d0142f",C:"#ffc0c0",zoom:4.2,sway:.6,pitch:.08,beat:1,off:[0,-.06,0]},
+  case:{A:"#ff8a8a",B:"#b3122a",C:"#ff3b3b",zoom:3.7,sway:.8,pitch:.32,beat:.5},
+  mask:{A:"#ffa0d4",B:"#c24bff",C:"#ff3d7f",zoom:5.2,sway:.62,pitch:.04,off:[0,-.13,.2]},
+  drop:{A:"#efff6a",B:"#58e000",C:"#ffffff",zoom:3.4,spin:.5,pitch:.30,off:[0,-.05,0]},
+  shell:{A:"#8df5ff",B:"#2a7bff",C:"#ffffff",zoom:3.6,spin:.5,pitch:.22,off:[0,-.10,0]},
+  brain:{A:"#b7caff",B:"#4664ff",C:"#ffffff",zoom:4.0,spin:.5,pitch:.12,off:[0,-.03,0]},
+  knee:{A:"#9fe8ff",B:"#7a5cff",C:"#ffb800",zoom:3.5,spin:.35,pitch:.05},
+  stem:{A:"#7dffd8",B:"#2a8cff",C:"#ffb800",zoom:3.6,sway:.9,yaw:2.6,pitch:.05},
+  logo:{A:"#ffffff",B:"#ff2d95",C:"#24e0ff",zoom:3.7,spin:.5,pitch:.10,off:[0,-.04,0]},
+  vanta:{A:"#ff5fb0",B:"#5a7bff",C:"#ffc02e",yaw:-.34,face:1},
+  dolly:{A:"#ffb347",B:"#ff5a7a",C:"#ff7a55",D:"#2fd6c8",yaw:-.18,face:1},
+  armitage:{A:"#ff6a45",B:"#ff9a5c",C:"#ffdca8",yaw:.30,face:1},
+  motoko:{A:"#24e0ff",B:"#8c5cff",C:"#ff4d9d",yaw:.26,face:1}
+};
+const BUST={zoom:3.35,off:[0,-.33,0],fade:.7,pitch:.03,head:1};
+const COMPANY={acs:"acs",wt:"pyramid",serif:"arm",union:"heart",derma:"mask",brawn:"drop",ghost:"shell",mnem:"brain"};
+const ok=HOLO.start();document.documentElement.classList.add(ok?"holo-on":"holo-off");
+const views=[],now=()=>performance.now()/1000;
+let quality=1,stir=0,mx=-1e4,my=-1e4,lookX=0,lookY=0,tick=0,frames=0,since=now(),fps=0;
+
+/* ---------- sculpting happens in the background, so the page never freezes ---------- */
+const src=document.getElementById("holo-gen").textContent;
+function sculpt(names){
+  const got=(n,d)=>HOLO.add(n,d);
+  try{const w=new Worker(URL.createObjectURL(new Blob([src+";onmessage=e=>{for(const n of e.data){const d=(OBJ[n]||CAST[n])();postMessage({n,d},[d.buffer])}close()}"],{type:"text/javascript"})));
+    w.onmessage=e=>got(e.data.n,e.data.d);w.onerror=e=>{e.preventDefault();here()};w.postMessage(names)}
+  catch(err){here()}
+  function here(){const g=new Function(src+";return{OBJ,CAST}")();names.forEach((n,i)=>setTimeout(()=>got(n,(g.OBJ[n]||g.CAST[n])()),i*60))}
+}
+if(ok){sculpt(["acs","pyramid","arm","heart","drop","shell","brain","mask","logo","knee","stem","case"]);sculpt(["vanta","dolly","armitage","motoko"])}
+
+/* ---------- one view = one small canvas on the page ---------- */
+function view(canvas,name,extra){
+  const v={c:canvas,ctx:canvas.getContext("2d"),name,extra:extra||{},born:0,dying:0,hover:0,R:[9,9,9],rip:-9,turn:Math.random()*6,w:0,h:0,yaw:0,pitch:0,shown:false};
+  views.push(v);return v}
+document.querySelectorAll("canvas[data-holo]").forEach(c=>{
+  const v=view(c,c.dataset.holo,c.dataset.zoom?{zoom:+c.dataset.zoom}:{});v.card=c.closest(".cardf");v.sec=c.closest(".sec")});
+function active(v){return !v.card||(v.card.classList.contains("active")&&v.sec.classList.contains("active"))}
+/* used by the ad system: an ad falls apart, the next one builds itself */
+window.HoloAd={
+  attach(el){const c=document.createElement("canvas");c.className="holo";c.setAttribute("aria-hidden","true");el.prepend(c);return view(c,null)},
+  show(v,co){v.name=COMPANY[co];v.born=0;v.dying=0;v.turn=Math.random()*6},
+  drop(v){v.dying=now()}
+};
+function render(v,t,i){
+  const on=active(v);
+  if(!on){if(v.shown&&t-v.left>.6){v.ctx.clearRect(0,0,v.w,v.h);v.shown=false;v.born=0}else if(!v.left||!v.shown)v.left=t;if(v.wasOn){v.left=t;v.wasOn=false}return}
+  v.wasOn=true;
+  if(!v.name||!HOLO.has(v.name))return;
+  const small=!v.card;if(small&&(tick+i)%2)return;                         /* ads run at half speed, nobody can tell */
+  const r=v.c.getBoundingClientRect(),W=v.c.clientWidth,Hh=v.c.clientHeight;if(!W||!r.width)return;
+  const k=Math.min(2,r.width/W*Math.min(devicePixelRatio||1,2))*quality,w=Math.round(W*k),h=Math.round(Hh*k);
+  if(v.w!==w||v.h!==h){v.c.width=v.w=w;v.c.height=v.h=h}
+  if(!v.born){v.born=t;v.last=t}
+  const dt=Math.min(.1,t-v.last);v.last=t;
+  const L=LOOK[v.name],o=Object.assign({},L.face?BUST:{px:small?1.55:1.15},L,v.extra);
+  let F=Math.min(1,(t-v.born)/(L.face?1.9:1.25));if(v.dying)F=Math.min(F,1-(t-v.dying)/.65);if(still)F=v.dying?0:1;
+  const px=(mx-r.left)/r.width,py=(my-r.top)/r.height,inside=px>-.05&&px<1.05&&py>-.05&&py<1.05;
+  v.hover+=((inside?1:0)-v.hover)*Math.min(1,dt*7);
+  v.turn+=dt*(1+v.hover*3.2);
+  let ty=(L.yaw||0)+(L.spin?v.turn*L.spin:Math.sin(v.turn*.62)*(L.sway||0)),tp=(o.pitch||0);
+  if(L.face){ty=L.yaw+Math.sin(t*.42)*.10+lookX*.62;tp+=lookY*.24+Math.sin(t*.6)*.012}else if(!small){tp+=lookY*.35;ty+=lookX*.5}
+  if(L.spin||still)v.yaw=ty;else v.yaw+=(ty-v.yaw)*Math.min(1,dt*4.5);v.pitch+=(tp-v.pitch)*Math.min(1,dt*4.5);
+  o.yaw=v.yaw;o.pitch=v.pitch;o.F=Math.max(0,F);
+  o.M=[px*2-1,1-py*2,v.hover*(.06+stir)];const age=t-v.rip;o.R=age<2.4?[v.R[0],v.R[1],age]:[9,9,9];
+  HOLO.draw(v.name,v.ctx,still?2:t,o);v.shown=true}
+
+/* ---------- dust trail and click rings on top of everything ---------- */
+const fx=document.getElementById("fx"),fc=fx.getContext("2d"),dust=[],rings=[];let lx=0,ly=0;
+const HUE=["#ff2d95","#24e0ff","#ffb800","#ffffff"];
+const S=()=>stage.getBoundingClientRect().width/1280;
+const at=e=>{const r=stage.getBoundingClientRect(),s=S();return[(e.clientX-r.left)/s,(e.clientY-r.top)/s]};
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;lookX=Math.max(-1,Math.min(1,mx/innerWidth*2-1));lookY=Math.max(-1,Math.min(1,my/innerHeight*2-1));
+  if(still)return;const[x,y]=at(e),d=Math.hypot(x-lx,y-ly);stir=Math.min(1,stir+d*.006);for(let i=0;i<Math.min(7,d/7)&&dust.length<260;i++){const k=Math.random();dust.push({x:lx+(x-lx)*k,y:ly+(y-ly)*k,vx:(Math.random()-.5)*22,vy:(Math.random()-.7)*26,l:1,s:Math.random()*1.5+.5,c:HUE[Math.random()*4|0]})}lx=x;ly=y},{passive:true});
+document.addEventListener("pointerleave",()=>{mx=my=-1e4});
+addEventListener("pointerdown",e=>{if(still)return;const t=now();
+  for(const v of views){if(!active(v))continue;const r=v.c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*2-1,y=1-(e.clientY-r.top)/r.height*2;if(Math.abs(x)<1.6&&Math.abs(y)<1.6){v.R=[x,y];v.rip=t}}
+  const[x,y]=at(e);rings.push({x,y,a:0});for(let i=0;i<34;i++){const a=Math.random()*6.283,s=30+Math.random()*130;dust.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,s:Math.random()*1.7+.5,c:HUE[Math.random()*4|0]})}},{passive:true});
+function overlay(dt){
+  const s=Math.min(2,S()*Math.min(devicePixelRatio||1,1.5)),w=Math.round(1280*s),h=Math.round(800*s);if(fx.width!==w){fx.width=w;fx.height=h}
+  if(!dust.length&&!rings.length){if(overlay.dirty){fc.clearRect(0,0,w,h);overlay.dirty=false}return}
+  overlay.dirty=true;fc.setTransform(s,0,0,s,0,0);fc.clearRect(0,0,1280,800);fc.globalCompositeOperation="lighter";
+  for(let i=dust.length;i--;){const p=dust[i];p.l-=dt*1.5;if(p.l<=0){dust.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;
+    fc.fillStyle=p.c;fc.globalAlpha=p.l*.16;fc.beginPath();fc.arc(p.x,p.y,p.s*3.4,0,6.283);fc.fill();fc.globalAlpha=p.l*.9;fc.beginPath();fc.arc(p.x,p.y,p.s*.8,0,6.283);fc.fill()}
+  for(let i=rings.length;i--;){const r=rings[i];r.a+=dt*1.5;if(r.a>=1){rings.splice(i,1);continue}
+    for(const[m,c]of[[1,"#24e0ff"],[.62,"#ff2d95"]]){fc.globalAlpha=(1-r.a)*(1-r.a)*.8;fc.strokeStyle=c;fc.lineWidth=1.6*(1-r.a)+.3;fc.beginPath();fc.arc(r.x,r.y,170*m*(1-Math.pow(1-r.a,2)),0,6.283);fc.stroke()}}
+  fc.globalAlpha=1}
+
+/* ---------- headlines decode when their card arrives ---------- */
+const GL="▓▒░█<>/\\|=+*#ΞΛΔ01";let shown=null;
+function decode(){const card=document.querySelector(".sec.active .cardf.active");if(card===shown)return;shown=card;const h=card&&card.querySelector("h2.pg");if(!h||still)return;
+  const full=h.dataset.t||(h.dataset.t=h.textContent);h.setAttribute("aria-label",full);let n=0;clearInterval(h._d);
+  h._d=setInterval(()=>{n+=1.1;h.textContent=[...full].map((c,i)=>i<n||c===" "?c:GL[Math.random()*GL.length|0]).join("");if(n>=full.length){clearInterval(h._d);h.textContent=full}},28)}
+
+/* ---------- main loop, with automatic quality ---------- */
+const meter=document.getElementById("fps");addEventListener("keydown",e=>{if(e.key==="f"||e.key==="F")meter.hidden=!meter.hidden});
+let prev=now(),start=now();
+function loop(){const t=now(),dt=Math.min(.05,t-prev);prev=t;tick++;frames++;stir*=Math.pow(.18,dt);
+  if(ok)views.forEach((v,i)=>render(v,t,i));overlay(dt);decode();
+  if(t-since>1.5){fps=frames/(t-since);frames=0;since=t;if(t-start>8&&!document.hidden){if(fps<38&&quality>.5)quality=Math.max(.5,quality*.82);else if(fps>57&&quality<1)quality=Math.min(1,quality*1.06)}
+    meter.textContent=Math.round(fps)+" FPS · QUALITY "+Math.round(quality*100)+"%"}
+  if(!(still&&t-start>12))requestAnimationFrame(loop);else setTimeout(loop,400)}
+document.addEventListener("visibilitychange",()=>{frames=0;since=now();prev=now()});
+requestAnimationFrame(loop);
+window.HOLO_VIEWS=views;
+})();
+
+</script>
+<script>
+(function(){
+"use strict";
+const stage=document.getElementById("stage");
+const STAGE_W=1280,STAGE_H=800;
+
+/* ---------- STAGE SCALING (uncapped — 48" TVs welcome) ---------- */
+let scale=1;
+function fit(){
+  scale=Math.min(window.innerWidth/STAGE_W,window.innerHeight/STAGE_H);
+  stage.style.transform=`translate(-50%,-50%) scale(${scale})`;
+  stage.style.setProperty("--s",scale);
+}
+fit();window.addEventListener("resize",fit);
+/* client → stage coordinates (popups etc.) */
+function toStage(cx,cy){
+  const r=stage.getBoundingClientRect();
+  return[(cx-r.left)/scale,(cy-r.top)/scale];
+}
+
+/* ---------- AD SYSTEM (perimeter) ---------- */
+const ACS_LOGO=`<svg xmlns="http://www.w3.org/2000/svg" class="acs-logo" aria-hidden="true" viewBox="0 0 339.4 339.4" enable-background="new 0 0 339.359 339.359" xml:space="preserve"><path fill="#FF7800" d="M240 0H99.4L0 99.4v140.6l99.4 99.4h140.6l63.5-63.5v63.5h35.9v-99.4V169.7 99.4L240 0zM302.2 224.6l-77.6 77.6H114.8l-77.6-77.6V114.8l77.6-77.6h109.7l77.6 77.6v54.9V224.6z"/><polygon fill="#FF7800" points="207 259.8 132.3 259.8 79.5 207 79.5 132.3 132.3 79.5 207 79.5 259.8 132.3 295.2 117.7 221.7 44.2 117.7 44.2 44.2 117.7 44.2 221.7 117.7 295.2 221.7 295.2 295.2 221.7 259.8 207 "/><polygon fill="#FF7800" points="175.4 150.8 175.3 150.8 120.9 150.8 142.7 128.3 149.6 121.3 189.7 121.3 204.1 86.7 135.3 86.7 113.7 108.3 86.7 134.9 86.7 150.8 86.7 186.2 86.7 188.6 164.6 188.6 164.6 188.6 219.1 188.6 197.3 211.1 190.3 218 150.3 218 135.9 252.7 204.7 252.7 226.3 231.1 253.3 204.5 253.3 188.6 253.3 153.2 253.3 150.8 "/></svg>`;
+/* 8 companies: 1 wide + 2 tall ads each. Every ad has one format only. */
+const COMPANIES={
+  acs:{name:"ACS",cls:"ad-acs"},
+  wt:{name:"Weyland-Tyrell",cls:"ad-gradient-anim"},
+  serif:{name:"Serif Enterprises",cls:"ad-serif"},
+  union:{name:"The Union",cls:"ad-red"},
+  derma:{name:"DermaTrue™",cls:"ad-pink"},
+  brawn:{name:"Brawnoil",cls:"ad-brawn"},
+  ghost:{name:"Ghost & Shell",cls:"ad-cyan"},
+  mnem:{name:"Mnemonic Storage",cls:"ad-mnem"},
+};
+const ADS=[
+  {co:"acs",fmt:"wide",h:"We provide everything",s:"Including this ad",cta:"Comply"},
+  {co:"wt",fmt:"wide",h:"More babe than babe™",s:"Building better bodies",cta:"Order a body"},
+  {co:"serif",fmt:"wide",h:"You asked for this",s:"Arms, legs, regrets",cta:"Read small print"},
+  {co:"union",fmt:"wide",h:"96 days past due?",s:"Stay home. We'll come to you.",cta:"Wave back ♥"},
+  {co:"derma",fmt:"wide",h:"Skin that blushes back",s:"Feel something again",cta:"Subscribe",mq:"pores • goosebumps • regret • all in Tier 3 • "},
+  {co:"brawn",fmt:"wide",h:"It's what joints crave",s:"Now with lubrolytes",cta:"Pour it on"},
+  {co:"ghost",fmt:"wide",h:"Is your ghost insured?",s:"1 in 3 goes missing",cta:"Shell sold separately"},
+  {co:"mnem",fmt:"wide",h:"Remember it wholesale",s:"Rent out the space in your head",cta:"From 80 GB"},
+  {co:"acs",fmt:"tall",h:"Dead or alive",s:"You're still a customer",cta:"Renew now"},
+  {co:"acs",fmt:"tall",h:"Buy it for a dollar",s:"Plus ¤4,999 in small fees",cta:"Buy it"},
+  {co:"wt",fmt:"tall",h:"Third Type",s:"Made on Mars. Banned on Earth. In stock.",cta:"Join the queue"},
+  {co:"wt",fmt:"tall",h:"4-year life span",s:"5-year payment plan",cta:"Sign here"},
+  {co:"serif",fmt:"tall",h:"Arm sale",s:"Buy one. You already own the other.",cta:"Try it on"},
+  {co:"serif",fmt:"tall",h:"Sans arms?",s:"We can fix that",cta:"Get Serif"},
+  {co:"union",fmt:"tall",h:"Missed a payment?",s:"We miss you too",cta:"See you soon ♥"},
+  {co:"union",fmt:"tall",h:"Costs an arm and a leg?",s:"We accept both",cta:"Trade in"},
+  {co:"derma",fmt:"tall",h:"Goose bumps",s:"Now only ¤0.99 each",cta:"Shiver"},
+  {co:"derma",fmt:"tall",h:"Pores are back",s:"Tier 3 members only",cta:"Open up"},
+  {co:"brawn",fmt:"tall",h:"Water?",s:"On your joints? Like from the toilet?",cta:"Get Brawnoil"},
+  {co:"brawn",fmt:"tall",h:"Stop the squeak",s:"The squeak mutilator",cta:"Drench it"},
+  {co:"ghost",fmt:"tall",h:"Lost your ghost?",s:"The shell is still under warranty",cta:"File a claim"},
+  {co:"ghost",fmt:"tall",h:"New shell?",s:"Bring your own ghost",cta:"Move in"},
+  {co:"mnem",fmt:"tall",h:"Forget your ex",s:"From ¤29 a year",cta:"Delete him"},
+  {co:"mnem",fmt:"tall",h:"Nose bleed?",s:"That means it's full",cta:"Go to 160 GB"},
+];
+function adHTML(a){
+  return `<div class="ad-inner">${a.co==="acs"?ACS_LOGO:""}<div class="ad-co">${COMPANIES[a.co].name}</div><div class="ad-h1">${a.h}</div><div class="ad-h2">${a.s}</div><div class="ad-cta">${a.cta}</div></div>`+
+    (a.mq?`<div class="ad-marquee"><span>${a.mq.repeat(2)}</span></div>`:"");
+}
+/* between two ads a slot loses its connection for a moment */
+const GAPS=[
+  ["ad-static",`<div class="ad-inner"><div class="buffer-ring"></div><div class="ad-h2">buffering ad…</div></div>`],
+  ["ad-forrent",`<div class="ad-inner"><div class="ad-h1">Ad slot for rent</div><div class="ad-h2">5¢ / impression</div></div>`],
+];
+const slots=[];
+function pickAd(slot){
+  /* never the same ad twice on screen, never the same company twice in one format */
+  const taken=slots.filter(o=>o!==slot&&o.fmt===slot.fmt&&o.ad).map(o=>o.ad.co);
+  const free=ADS.filter(a=>a.fmt===slot.fmt&&a!==slot.ad&&!taken.includes(a.co));
+  return free[Math.floor(Math.random()*free.length)];
+}
+function paint(s,cls,html){
+  s.el.className="ad "+s.fmt+" "+cls;
+  s.el.querySelector(".ad-content").innerHTML=html;
+}
+function showAd(s){s.ad=pickAd(s);paint(s,COMPANIES[s.ad.co].cls,adHTML(s.ad));HoloAd.show(s.holo,s.ad.co)}
+function makeSlot(container,fmt){
+  const el=document.createElement("div");
+  el.tabIndex=0;
+  el.innerHTML=`<div class="ad-body"><span class="ad-tag">AD</span><span class="ad-x" role="button" aria-label="Close ad (do not)">×</span><div class="ad-content"></div></div>`;
+  container.appendChild(el);
+  const s={el,fmt,ad:null,holo:HoloAd.attach(el.querySelector(".ad-body"))};
+  slots.push(s);showAd(s);
+  el.querySelector(".ad-x").addEventListener("click",e=>{e.stopPropagation();cascade(e)});
+}
+for(let i=0;i<5;i++)makeSlot(document.getElementById("ad-top"),"wide");
+for(let i=0;i<3;i++)makeSlot(document.getElementById("rail-left"),"tall");
+for(let i=0;i<3;i++)makeSlot(document.getElementById("rail-right"),"tall");
+setInterval(()=>{
+  const s=slots[Math.floor(Math.random()*slots.length)];
+  paint(s,...GAPS[Math.random()<.75?0:1]);HoloAd.drop(s.holo);
+  setTimeout(()=>showAd(s),900);
+},3000);
+
+/* ---------- DATA TICKER FEED ---------- */
+const TK=[
+  `<span class="tk-tag">NCX</span> <span class="tk-up">22,417.06 ▲0.8%</span>`,
+  `<span class="tk-tag">WEYLAND-TYRELL</span> <span class="tk-up">▲2.4%</span>`,
+  `<span class="tk-tag">SERIF</span> <span class="tk-dn">▼6.1%</span>`,
+  `<span class="tk-news">WEYLAND-TYRELL IN TALKS TO BUY SERIF. SERIF HAS NO COMMENT, OR LEGS</span>`,
+  `<span class="tk-tag">UNION-CR</span> <span class="tk-dn">▼0.8%</span>`,
+  `<span class="tk-tag">BRAWNOIL</span> <span class="tk-up">▲11.3%</span>`,
+  `<span class="tk-alert">⚠ ALERT: SMOG ADVISORY LVL 4 — BREATHE RESPONSIBLY™</span>`,
+  `<span class="tk-tag">DERMA</span> <span class="tk-dn">▼0.2%</span>`,
+  `<span class="tk-tag">ACS</span> <span class="tk-up">▲0.3% (ACS PROVIDES THIS TICKER)</span>`,
+  `<span class="tk-news">RECALL: K-SERIES KNEES, BATCH 77-C. SQUEAK NOT DANGEROUS, JUST SAD</span>`,
+  `<span class="tk-tag">GHOST+SHELL</span> <span class="tk-up">▲1.1%</span>`,
+  `<span class="tk-news">MOTORBALL: ZALEM 4–2 IRON CITY</span>`,
+  `<span class="tk-tag">MNEMONIC</span> <span class="tk-dn">▼80 GB</span>`,
+  `<span class="tk-alert">⚠ WANTED: NETRUNNER. ARMED, POLITE.</span>`,
+  `<span class="tk-news">WEATHER: RAIN (SPONSORED)</span>`,
+  `<span class="tk-news">SHODAN CALLS FANS “INSECTS”. FANS THRILLED</span>`,
+  `<span class="tk-news">YOUR DATA WAS SOLD 14× WHILE READING THIS</span>`,
+];
+const tkHalf=`<span class="tk-half">`+TK.join(`<span class="tk-sep">■</span>`)+`<span class="tk-sep">■</span></span>`;
+document.getElementById("tk-track").innerHTML=tkHalf+tkHalf;
+
+/* ---------- POPUP CASCADE ----------
+   You clicked the ×. Everyone in 2077 knows: never click the ×. */
+const POPUPS=[
+  {t:"WINNER.EXE",big:"CONGRATULATIONS",mid:"$100 has been deposited*",link:"Click to accept"},
+  {t:"SECURITY_CTR",big:"WARNING",mid:"ALERT! VIRUS DETECTED IN OCULAR NODE",link:"To Remove Viruses, Click here",warn:1},
+  {t:"FREE_MONEY",big:"You win $$$$$!!!",mid:"(payable in ad impressions)",link:"Claim now"},
+  {t:"HELPFUL.SYS",big:"DOWNLOAD",mid:"our solution!",link:"solution.exe (666 MB)"},
+  {t:"GHOST+SHELL",big:"IS YOUR GHOST INSURED?",mid:"1 in 3 goes missing",link:"Check if yours is home"},
+  {t:"HOT_FIRMWARE",big:"HOT SINGLES",mid:"need firmware updates in your area",link:"Update them"},
+  {t:"WRRNTY.DLL",big:"YOUR WARRANTY",mid:"misses you. Call now.",link:"Reconnect ♥"},
+  {t:"SRVO_TRICK",big:"1 WEIRD SERVO TRICK",mid:"repairmen HATE her",link:"Learn the trick"},
+  {t:"MNEMONIC.EXE",big:"YOUR HEAD IS FULL",mid:"80 of 80 GB used",link:"Delete childhood",warn:1},
+  {t:"STEM.SYS",big:"PERMISSION NEEDED",mid:"Let Stem operate your body?",link:"Yes / Also yes",warn:1},
+];
+let popupCount=0;
+function spawnPopup(x,y){
+  if(popupCount>=30)return;
+  popupCount++;
+  const d=POPUPS[Math.floor(Math.random()*POPUPS.length)];
+  const p=document.createElement("div");
+  p.className="popup";
+  p.style.left=Math.max(6,Math.min(STAGE_W-240,x))+"px";
+  p.style.top=Math.max(6,Math.min(STAGE_H-140,y))+"px";
+  p.innerHTML=`<div class="bar"><span>${d.t}</span><span class="dots"><i>—</i><i>□</i><i class="px">×</i></span></div>
+    <div class="body">${d.warn?'<div class="p-warn"></div>':''}
+    <div class="p-big">${d.big}</div><div class="p-mid">${d.mid}</div>
+    <span class="p-link">${d.link}</span></div>`;
+  stage.appendChild(p);
+  p.querySelector(".px").addEventListener("click",()=>{
+    p.remove();popupCount--;
+    if(Math.random()<.2){ /* closing sometimes breeds one more. sorry. */
+      const[nx,ny]=[parseFloat(p.style.left)+40*(Math.random()-0.5)*4,
+                    parseFloat(p.style.top)+40*(Math.random()-0.5)*4];
+      spawnPopup(nx,ny);
+    }
+  });
+  p.querySelector(".p-link").addEventListener("click",()=>{
+    spawnPopup(parseFloat(p.style.left)+30,parseFloat(p.style.top)+30);
+  });
+}
+function cascade(e){
+  const[sx,sy]=toStage(e.clientX,e.clientY);
+  const n=16+Math.floor(Math.random()*6);
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      spawnPopup(sx+(Math.random()-0.5)*700+i*8-60,
+                 sy+(Math.random()-0.5)*420+i*10-80);
+    },i*90);
+  }
+}
+
+/* ---------- HUD ---------- */
+const clock=document.getElementById("clock");
+function tick(){const d=new Date();
+  clock.textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,"0")).join(":");}
+tick();setInterval(tick,1000);
+
+let batt=87;
+const fill=document.getElementById("batt-fill"),pct=document.getElementById("batt-pct");
+setInterval(()=>{if(batt>4&&Math.random()<.4)batt--;
+  pct.textContent=batt+"%";fill.style.width=batt+"%";
+  if(batt<20){pct.style.color="var(--union-red)";fill.style.background="var(--union-red)"}},45000);
+
+const vis=document.getElementById("visitors");
+let vcount=8442193004;
+setInterval(()=>{vcount+=Math.floor(Math.random()*7)+1;
+  if(vis)vis.textContent=vcount.toLocaleString("en-US")},4000);
+
+setInterval(()=>{if(Math.random()<.35){
+  document.body.classList.add("glitch");
+  setTimeout(()=>document.body.classList.remove("glitch"),180);}},14000);
+
+const toast=document.getElementById("toast");
+setTimeout(()=>toast.classList.add("show"),8000);
+setTimeout(()=>toast.classList.remove("show"),18000);
+document.getElementById("toast-btn").addEventListener("click",()=>{
+  toast.classList.remove("show");
+  setTimeout(()=>{toast.querySelector(".t-title").textContent="⚠ Preference Ignored";
+    toast.childNodes[2].textContent="We heard 'remind me constantly.' Trial ends in 3 days.";
+    toast.classList.add("show");},30000);});
+
+/* ---------- DECK NAVIGATION ----------
+   Horizontal = sections, infinite loop.
+   Vertical   = cards within section; last card is an ad;
+                past the ad you loop back to card 1 (both directions). */
+const secs=[...document.querySelectorAll(".sec")];
+const cardsOf=secs.map(s=>[...s.querySelectorAll(".cardf")]);
+const cardPos=secs.map(()=>0);
+let si=0,locked=false;
+
+/* build section dots */
+const secDots=document.getElementById("sec-dots");
+secs.forEach((s,i)=>{
+  const d=document.createElement("div");
+  d.className="sdot"+(i===0?" on":"");d.tabIndex=0;d.setAttribute("role","button");
+  d.setAttribute("aria-label",s.dataset.title);
+  d.addEventListener("click",()=>goSec(i,i>si?1:-1));
+  secDots.appendChild(d);
+});
+const sdots=[...secDots.children];
+const cardDots=document.getElementById("card-dots");
+const posLabel=document.getElementById("pos-label");
+
+function buildCardDots(){
+  cardDots.innerHTML="";
+  cardsOf[si].forEach((c,i)=>{
+    const d=document.createElement("div");
+    d.className="cdot"+(c.dataset.ad!==undefined?" adot":"")+(i===cardPos[si]?" on":"");
+    d.tabIndex=0;d.setAttribute("role","button");
+    d.setAttribute("aria-label","Card "+(i+1));
+    d.addEventListener("click",()=>goCard(i));
+    cardDots.appendChild(d);
+  });
+}
+function updateLabel(){
+  const total=cardsOf[si].length,cur=cardPos[si];
+  const isAd=cardsOf[si][cur].dataset.ad!==undefined;
+  posLabel.innerHTML=`<b>${secs[si].dataset.title}</b> · ${isAd?"SPONSOR":"CARD "+(cur+1)+"/"+(total-1)}`;
+}
+function showCard(){
+  cardsOf[si].forEach((c,i)=>{
+    c.classList.toggle("active",i===cardPos[si]);
+    c.classList.remove("leave-u","enter-u");
+  });
+  [...cardDots.children].forEach((d,i)=>d.classList.toggle("on",i===cardPos[si]));
+  updateLabel();
+}
+function init(){
+  secs[0].classList.add("active");
+  /* every section's first card is pre-placed — no entrance animation on arrival */
+  cardsOf.forEach(cs=>cs.forEach((c,i)=>c.classList.toggle("active",i===0)));
+  buildCardDots();updateLabel();
+}
+init();
+
+function goSec(i,dir){
+  if(locked)return;
+  const n=((i%secs.length)+secs.length)%secs.length; /* infinite loop */
+  if(n===si)return;
+  locked=true;
+  const old=secs[si];
+  old.classList.remove("active");
+  /* travel right: old exits left; travel left: old exits right (base state) */
+  if(dir>0)old.classList.add("leave-l");
+  const nx=secs[n];
+  /* teleport incoming section to the correct start edge (no animation) */
+  nx.style.transition="none";
+  nx.classList.remove("active","leave-l","enter-l");
+  if(dir<0)nx.classList.add("enter-l"); /* enter from the left */
+  void nx.offsetWidth;
+  nx.style.transition="";
+  nx.classList.remove("enter-l");
+  nx.classList.add("active");
+  si=n;
+  /* sync the incoming section's remembered card silently — no animation */
+  cardsOf[si].forEach((c,ci)=>{
+    c.style.transition="none";
+    c.classList.remove("leave-u","enter-u");
+    c.classList.toggle("active",ci===cardPos[si]);
+  });
+  void nx.offsetWidth;
+  cardsOf[si].forEach(c=>c.style.transition="");
+  buildCardDots();updateLabel();
+  setTimeout(()=>{
+    old.style.transition="none";
+    old.classList.remove("leave-l","enter-l");
+    void old.offsetWidth;
+    old.style.transition="";
+    locked=false;
+  },520);
+}
+function goCard(i,dir){
+  if(locked)return;
+  const cards=cardsOf[si];
+  const n=((i%cards.length)+cards.length)%cards.length; /* loops through the ad */
+  if(n===cardPos[si])return;
+  if(dir===undefined)dir=n>cardPos[si]?1:-1;
+  locked=true;
+  const old=cards[cardPos[si]];
+  old.classList.remove("active");
+  /* forward: old exits top; backward: old exits bottom (base state) */
+  if(dir>0)old.classList.add("leave-u");
+  const nx=cards[n];
+  /* teleport incoming card to the correct start edge (no animation) */
+  nx.style.transition="none";
+  nx.classList.remove("active","leave-u","enter-u");
+  if(dir<0)nx.classList.add("enter-u"); /* backward: new enters from the top */
+  void nx.offsetWidth;
+  nx.style.transition="";
+  nx.classList.remove("enter-u");
+  nx.classList.add("active");
+  cardPos[si]=n;
+  [...cardDots.children].forEach((d,ci)=>d.classList.toggle("on",ci===n));
+  updateLabel();
+  setTimeout(()=>{
+    old.style.transition="none";
+    old.classList.remove("leave-u","enter-u");
+    void old.offsetWidth;
+    old.style.transition="";
+    locked=false;
+  },520);
+}
+const nextCard=()=>goCard(cardPos[si]+1,1);
+const prevCard=()=>goCard(cardPos[si]-1,-1);
+
+/* mouse-drag swipe (desktop): drag anywhere on the content to swipe */
+let mx=null,my=null,dragging=false;
+window.addEventListener("mousedown",e=>{
+  if(e.target.closest(".ad,.popup,#hud,#qd,#toast,button"))return;
+  mx=e.clientX;my=e.clientY;dragging=true;
+});
+window.addEventListener("mouseup",e=>{
+  if(!dragging)return;dragging=false;
+  const dx=mx-e.clientX,dy=my-e.clientY;
+  if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>48)goSec(si+(dx>0?1:-1),dx>0?1:-1);
+  else if(Math.abs(dy)>48)dy>0?nextCard():prevCard();
+});
+
+/* keys: ←→ sections, ↑↓ cards */
+window.addEventListener("keydown",e=>{
+  if(document.getElementById("qd").classList.contains("open")){
+    if(e.key==="Escape")closeQD();return;}
+  if(e.key==="ArrowRight")goSec(si+1,1);
+  if(e.key==="ArrowLeft")goSec(si-1,-1);
+  if(e.key==="ArrowDown"||e.key===" "||e.key==="PageDown")nextCard();
+  if(e.key==="ArrowUp"||e.key==="PageUp")prevCard();
+  if(e.key==="m"||e.key==="M"||e.key==="Tab"){e.preventDefault();openQD()}
+});
+
+/* wheel: deltaY = cards, deltaX (trackpads) = sections */
+let wl=false;
+window.addEventListener("wheel",e=>{
+  if(wl)return;
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>14){
+    wl=true;goSec(si+(e.deltaX>0?1:-1),e.deltaX>0?1:-1);
+  }else if(Math.abs(e.deltaY)>12){
+    wl=true;e.deltaY>0?nextCard():prevCard();
+  }else return;
+  setTimeout(()=>wl=false,700);
+},{passive:true});
+
+/* touch: dominant axis wins */
+let tx=null,tyy=null;
+window.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;tyy=e.touches[0].clientY},{passive:true});
+window.addEventListener("touchend",e=>{
+  if(tx===null)return;
+  const dx=tx-e.changedTouches[0].clientX,dy=tyy-e.changedTouches[0].clientY;
+  if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>48)goSec(si+(dx>0?1:-1),dx>0?1:-1);
+  else if(Math.abs(dy)>48)dy>0?nextCard():prevCard();
+  tx=tyy=null;
+},{passive:true});
+
+/* ---------- QUICK-DIAL (locked, pay2use) ---------- */
+const qd=document.getElementById("qd");
+function openQD(){
+  const g=document.getElementById("qd-grid");
+  if(!g.children.length){
+    secs.forEach((s,i)=>{
+      const col=document.createElement("div");col.className="qd-col";
+      const h=document.createElement("div");h.className="qd-tile head";
+      h.textContent=s.dataset.title;col.appendChild(h);
+      cardsOf[i].forEach((c,ci)=>{
+        const t=document.createElement("div");t.className="qd-tile";
+        t.textContent=c.dataset.ad!==undefined?"[SPONSOR]":"card "+(ci+1);
+        col.appendChild(t);});
+      g.appendChild(col);});
+  }
+  qd.classList.add("open");
+}
+function closeQD(){qd.classList.remove("open")}
+document.getElementById("hud-logo").addEventListener("click",openQD);
+document.getElementById("qd-close").addEventListener("click",closeQD);
+document.getElementById("qd-unlock").addEventListener("click",function(){
+  this.textContent="PAYMENT METHOD NOT FOUND";
+  setTimeout(()=>this.textContent="Unlock — ¤4.99/mo",1800);
+});
+
+})();
+</script>
+</body>
+</html>

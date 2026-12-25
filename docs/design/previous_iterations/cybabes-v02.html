@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBABES.org — Chrome Culture Quarterly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CYBABES.org — prototype v0.2
+   Fixed 1280×800 stage, scaled to any monitor (incl. 4K/48"),
+   deep black letterbox. Horizontal = sections (infinite loop).
+   Vertical = card stack per section, looping THROUGH an ad card.
+   HUD at bottom. Quick-dial nav: pay2use (we haven't).
+   ============================================================ */
+
+:root{
+  --chrome-pink:#ff2d95;
+  --optic-cyan:#24e0ff;
+  --warranty-amber:#ffb800;
+  --union-red:#ff3b3b;
+  --glass:rgba(16,10,28,.58);
+  --glass-edge:rgba(255,255,255,.14);
+  --ink:#e8e4f2;
+  --ink-dim:#9a92b0;
+  --mono:'Share Tech Mono',monospace;
+  --body:'Space Grotesk',sans-serif;
+  --display:'Syncopate',sans-serif;
+  --hud-h:38px;
+  --ticker-h:28px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+/* ---------- THE STAGE: everything lives in 1280×800 ---------- */
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:800px;
+  transform:translate(-50%,-50%) scale(1);transform-origin:center;
+  overflow:hidden;border-radius:14px;background:#07040e}
+
+/* ---------- REALITY (inside the stage only; beyond = black) ----------
+   Swap for real footage:
+   <video autoplay muted loop playsinline src="street.mp4" style="position:absolute;
+   inset:0;width:100%;height:100%;object-fit:cover;
+   filter:blur(26px) saturate(1.5) brightness(.6)"></video>            */
+#reality{position:absolute;inset:0;overflow:hidden;background:
+  linear-gradient(180deg,#0a0616 0%,#120a24 45%,#1a0b20 70%,#070410 100%)}
+.blob{position:absolute;border-radius:50%;will-change:transform;opacity:.8}
+.b1{width:760px;height:760px;left:-190px;top:-90px;
+  background:radial-gradient(circle,rgba(255,45,149,.32) 0%,rgba(255,45,149,0) 60%);
+  animation:drift1 38s ease-in-out infinite alternate}
+.b2{width:700px;height:700px;right:-250px;top:160px;
+  background:radial-gradient(circle,rgba(36,224,255,.26) 0%,rgba(36,224,255,0) 60%);
+  animation:drift2 47s ease-in-out infinite alternate}
+.b3{width:520px;height:520px;left:330px;bottom:-190px;
+  background:radial-gradient(circle,rgba(255,184,0,.18) 0%,rgba(255,184,0,0) 60%);
+  animation:drift3 53s ease-in-out infinite alternate}
+.b4{width:380px;height:380px;left:700px;top:90px;
+  background:radial-gradient(circle,rgba(140,60,255,.22) 0%,rgba(140,60,255,0) 60%);
+  animation:drift1 29s ease-in-out infinite alternate-reverse}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,35px) scale(1.12)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.05)}to{transform:translate(-60px,50px) scale(.95)}}
+@keyframes drift3{from{transform:translate(0,0)}to{transform:translate(50px,-40px)}}
+#reality::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(3,1,8,.75) 100%)}
+#rain{position:absolute;inset:0;pointer-events:none;opacity:.13;
+  background-image:repeating-linear-gradient(100deg,transparent 0 6px,rgba(200,220,255,.35) 6px 7px,transparent 7px 90px);
+  background-size:200% 200%;animation:rainfall 1.1s linear infinite}
+@keyframes rainfall{from{background-position:0 0}to{background-position:-8% 14%}}
+#scanlines{position:absolute;inset:0;z-index:90;pointer-events:none;mix-blend-mode:overlay;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+#lens{position:absolute;inset:0;z-index:91;pointer-events:none;
+  box-shadow:inset 0 0 140px 30px rgba(0,0,0,.75);border-radius:14px}
+
+/* ---------- LOGO ---------- */
+.logo{display:inline-block;vertical-align:middle}
+.logo path,.logo line{fill:none;stroke:url(#lg);stroke-width:11;stroke-linecap:round}
+
+/* ---------- AD PERIMETER (top strip + side rails) ---------- */
+/* ---------- AD FRAME: unified & clean, zero free real estate ----------
+   Top row of 5 (landscape) + 3 native-portrait ads per side.
+   Slots stretch to fill their zones completely, tight gaps, flush to content. */
+#ad-top{position:absolute;top:0;left:0;right:0;height:114px;z-index:40;
+  display:flex;gap:4px;padding:4px}
+#ad-top .ad{flex:1 1 0;height:100%}
+.ad-rail{position:absolute;top:114px;bottom:calc(var(--hud-h) + var(--ticker-h));
+  width:142px;z-index:40;display:flex;flex-direction:column;gap:4px;padding:4px}
+#rail-left{left:0}#rail-right{right:0}
+.ad-rail .ad{width:100%;flex:1 1 0}
+.ad{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+  background:#000;cursor:pointer;border-radius:3px}
+.ad-body{position:absolute;inset:0}
+.ad-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:8px;gap:3px}
+.ad-tag{position:absolute;top:2px;left:4px;font:9px var(--mono);color:rgba(255,255,255,.45);
+  letter-spacing:.1em;z-index:2}
+.ad-x{position:absolute;top:1px;right:3px;font:13px var(--mono);color:rgba(255,255,255,.6);
+  z-index:3;padding:2px 6px;line-height:1;cursor:pointer}
+.ad-x:hover{color:#fff}
+.ad-h1{font-family:var(--display);font-weight:700;font-size:13px;line-height:1.15;text-transform:uppercase}
+.ad-h2{font-family:var(--mono);font-size:10px;opacity:.9}
+.ad-cta{font-family:var(--mono);font-size:9px;letter-spacing:.15em;border:1px solid currentColor;
+  padding:3px 8px;margin-top:3px;text-transform:uppercase}
+.ad-pink{background:linear-gradient(135deg,#ff2d95,#7a0ca8);color:#fff}
+.ad-pink .ad-h1{animation:throb 1.4s ease-in-out infinite}
+@keyframes throb{50%{transform:scale(1.07)}}
+.ad-cyan{background:repeating-linear-gradient(45deg,#052a33 0 12px,#063d4a 12px 24px);color:var(--optic-cyan)}
+.ad-amber{background:#241800;color:var(--warranty-amber)}
+.ad-amber .ad-h1{animation:blink .9s steps(2) infinite}
+.ad-red{background:radial-gradient(circle at 50% 120%,#5a0000,#1a0000);color:#ff8f8f}
+.ad-red .ad-h1{color:var(--union-red)}
+.ad-chrome{background:linear-gradient(160deg,#3c3f4c,#0d0e14 55%,#2a2d38);color:#dfe6ff}
+.ad-static{background:repeating-conic-gradient(#111 0% 25%,#1c1c1c 0% 50%);background-size:5px 5px;color:#888}
+.ad-forrent{background:#0c0c10;color:#5b5b6b;border-style:dashed}
+.ad-gradient-anim{background:linear-gradient(270deg,#ff2d95,#8c3cff,#24e0ff,#ff2d95);
+  background-size:600% 600%;animation:gradmove 6s ease infinite;color:#fff}
+@keyframes gradmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.ad-marquee{position:absolute;bottom:4px;white-space:nowrap;font:9px var(--mono);width:100%;overflow:hidden}
+.ad-marquee span{display:inline-block;padding-left:100%;animation:mq 8s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.buffer-ring{width:22px;height:22px;border:2px solid rgba(255,255,255,.15);
+  border-top-color:#888;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blink{animation:blink 1.1s steps(2) infinite}
+@keyframes blink{to{visibility:hidden}}
+
+/* ---------- POPUP CASCADE (retro OS windows) ---------- */
+.popup{position:absolute;z-index:70;width:230px;background:#e8e6e0;color:#222;
+  border:1px solid #1a1e5a;border-radius:3px;box-shadow:4px 4px 0 rgba(0,0,0,.45);
+  font-family:var(--body);animation:popin .15s ease-out}
+@keyframes popin{from{transform:scale(.6);opacity:0}}
+.popup .bar{background:#1a1e5a;color:#fff;display:flex;align-items:center;
+  padding:3px 6px;gap:5px;font:10px var(--mono)}
+.popup .bar .dots{margin-left:auto;display:flex;gap:3px}
+.popup .bar .dots i{width:10px;height:10px;border:1px solid #fff;border-radius:2px;
+  font-style:normal;font-size:8px;line-height:9px;text-align:center}
+.popup .bar .px{cursor:pointer;background:#fff;color:#1a1e5a}
+.popup .body{padding:12px 10px;text-align:center}
+.popup .p-big{font-weight:700;font-size:15px;color:#c22}
+.popup .p-mid{font-size:11px;margin-top:4px}
+.popup .p-link{color:#2255cc;font-size:11px;text-decoration:underline;cursor:pointer}
+.popup .p-warn{width:34px;height:30px;margin:4px auto;
+  background:#ffd400;clip-path:polygon(50% 0,100% 100%,0 100%);position:relative}
+.popup .p-warn::after{content:"!";position:absolute;left:0;right:0;bottom:1px;
+  text-align:center;font-weight:900;font-size:18px;color:#000}
+
+/* ---------- CONTENT VIEWPORT ---------- */
+#viewport{position:absolute;z-index:30;top:114px;bottom:calc(var(--hud-h) + var(--ticker-h));
+  left:142px;right:142px;display:flex;align-items:center;justify-content:center;
+  padding:8px;overflow:hidden}
+
+/* ---------- DATA TICKER (above the status bar — the news chyron) ---------- */
+#ticker{position:absolute;left:0;right:0;bottom:var(--hud-h);height:var(--ticker-h);
+  z-index:41;overflow:hidden;display:flex;align-items:center;
+  background:rgba(4,2,10,.92);border-top:1px solid rgba(36,224,255,.15);
+  border-bottom:1px solid rgba(36,224,255,.1);
+  font-family:var(--mono);font-size:11px;letter-spacing:.05em}
+#tk-track{display:flex;white-space:nowrap;will-change:transform;
+  animation:tkscroll 60s linear infinite}
+.tk-half{display:inline-block;padding-right:60px}
+@keyframes tkscroll{to{transform:translateX(-50%)}}
+.tk-up{color:#7ef2c1}
+.tk-dn{color:var(--union-red)}
+.tk-alert{color:var(--warranty-amber)}
+.tk-news{color:var(--ink)}
+.tk-sep{color:#4a4460;padding:0 14px}
+.tk-tag{color:var(--optic-cyan)}
+#deck{position:relative;width:100%;height:100%}
+
+/* sections slide fully horizontally, cards fully vertically — carousel, no fade */
+.sec{position:absolute;inset:0;pointer-events:none;
+  transform:translateX(105%);transition:transform .5s cubic-bezier(.22,.8,.25,1)}
+.sec.active{pointer-events:auto;transform:translateX(0)}
+.sec.leave-l{transform:translateX(-105%)}
+.sec.enter-l{transform:translateX(-105%)}
+
+.cardf{position:absolute;inset:0;display:flex;flex-direction:column;
+  background:var(--glass);border:1px solid var(--glass-edge);border-radius:10px;
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  padding:18px 26px;overflow:hidden;
+  transform:translateY(105%);pointer-events:none;
+  transition:transform .5s cubic-bezier(.22,.8,.25,1)}
+.cardf.active{transform:translateY(0);pointer-events:auto}
+.cardf.leave-u{transform:translateY(-105%)}
+.cardf.enter-u{transform:translateY(-105%)}
+.cardf::before{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.09) 0%,transparent 30%);z-index:1}
+.cardf>*{position:relative;z-index:2}
+
+/* interstitial full-card ad (the toll booth of the vertical loop) */
+.cardf.adcard{padding:0;border-color:var(--warranty-amber);cursor:default}
+.adcard .ad-fill{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;text-align:center;border-radius:10px}
+.adcard .big1{font-family:var(--display);font-weight:700;font-size:44px;text-transform:uppercase;line-height:1}
+.adcard .big2{font-family:var(--mono);font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+.adcard .continue{position:absolute;bottom:12px;left:0;right:0;text-align:center;
+  font:10px var(--mono);letter-spacing:.25em;color:rgba(255,255,255,.65);
+  animation:blink 1.4s steps(2) infinite}
+.adcard .ad-tag{font-size:10px}
+
+/* magazine typography */
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--optic-cyan);margin-bottom:8px;flex-shrink:0}
+.eyebrow b{color:var(--chrome-pink);font-weight:400}
+h1.masthead{font-family:var(--display);font-weight:700;font-size:64px;letter-spacing:.02em;
+  line-height:.95;display:flex;align-items:center;gap:16px;
+  filter:drop-shadow(0 0 18px rgba(255,45,149,.45))}
+h1.masthead .word{background:linear-gradient(180deg,#fff 30%,var(--chrome-pink) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h2.pg{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;
+  letter-spacing:.05em;margin-bottom:4px;color:#fff}
+h3.cardt{font-family:var(--display);font-size:15px;font-weight:700;text-transform:uppercase;
+  color:var(--chrome-pink);margin-bottom:6px}
+.tagline{font-family:var(--mono);color:var(--warranty-amber);font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+.kicker{color:var(--ink-dim);font-size:13px;margin-top:4px}
+.rule{height:1px;background:linear-gradient(90deg,var(--chrome-pink),transparent);
+  margin:12px 0 12px;flex-shrink:0}
+.spec{font-family:var(--mono);font-size:11px;color:var(--ink-dim);line-height:1.7}
+.spec b{color:var(--optic-cyan);font-weight:400}
+.badge{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;
+  text-transform:uppercase;border:1px solid var(--warranty-amber);color:var(--warranty-amber);
+  padding:2px 6px;border-radius:2px;margin-top:8px}
+.badge.void{border-color:var(--union-red);color:var(--union-red)}
+.badge.ok{border-color:#7ef2c1;color:#7ef2c1}
+.sponsor-note{font-family:var(--mono);font-size:9px;color:var(--ink-dim);
+  letter-spacing:.1em;text-transform:uppercase;margin-top:auto;padding-top:10px;flex-shrink:0}
+.sponsor-note em{color:var(--chrome-pink);font-style:normal}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0}
+.split3{display:grid;grid-template-columns:auto 1fr;gap:22px;flex:1;min-height:0}
+p.copy{font-size:13.5px;line-height:1.55;margin-bottom:8px}
+p.copy.dim{color:var(--ink-dim);font-size:12.5px}
+
+/* ---------- MEDIA PLACEHOLDERS (to be replaced by short video loops) ---------- */
+.media{position:relative;overflow:hidden;border:1px dashed rgba(36,224,255,.45);
+  border-radius:6px;background:
+    linear-gradient(110deg,rgba(255,45,149,.08) 0%,rgba(36,224,255,.10) 50%,rgba(255,45,149,.08) 100%),
+    #0c0818;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.media::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.10) 50%,transparent 70%);
+  background-size:250% 100%;animation:shimmer 3.2s linear infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+.media .m-label{position:relative;text-align:center;font:10px var(--mono);
+  color:var(--optic-cyan);letter-spacing:.12em;line-height:1.8;padding:8px;text-transform:uppercase}
+.media .m-label::before{content:"▶";display:block;font-size:20px;margin-bottom:4px;opacity:.7}
+.media.fill{position:absolute;inset:0;border-radius:10px;z-index:0;border-style:solid;
+  border-color:rgba(36,224,255,.2)}
+.media.fill+ .scrim{position:absolute;inset:0;z-index:1;border-radius:10px;
+  background:linear-gradient(90deg,rgba(7,4,14,.88) 0%,rgba(7,4,14,.55) 55%,rgba(7,4,14,.15) 100%)}
+
+/* geocities furniture */
+.geo-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.geo-badge{font-family:var(--mono);font-size:9px;padding:3px 7px;border:1px solid #444;
+  background:#111;color:#9be49b;letter-spacing:.05em;border-radius:2px}
+.geo-badge.pink{color:#ff9bcd;border-color:#663}
+.counter{font-family:var(--mono);background:#000;border:1px solid #333;padding:2px 6px;
+  color:#5cff5c;letter-spacing:2px;font-size:12px}
+.construction{color:var(--warranty-amber);font-family:var(--mono);font-size:10px}
+.construction::before{content:"⚠ ";animation:blink 1s steps(2) infinite}
+
+/* letters */
+.letter{border-left:2px solid var(--chrome-pink);padding-left:14px}
+.letter .who{font-family:var(--mono);font-size:11px;color:var(--optic-cyan);letter-spacing:.08em}
+.letter p{font-size:14px;margin-top:6px;line-height:1.55}
+.letter .reply{font-size:13px;color:var(--warranty-amber);margin-top:10px;font-style:italic;line-height:1.5}
+.avatar{width:56px;height:56px}
+.classified{font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--ink)}
+.classified b{color:var(--chrome-pink);font-weight:400}
+.classified .price{color:var(--warranty-amber)}
+
+/* chevrons removed — everyone knows to swipe in 2077 */
+
+/* ---------- HUD (BOTTOM — where you actually look) ---------- */
+#hud{position:absolute;bottom:0;left:0;right:0;height:var(--hud-h);z-index:50;
+  display:flex;align-items:center;gap:14px;padding:0 14px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--optic-cyan);
+  background:linear-gradient(0deg,rgba(7,4,14,.9),rgba(7,4,14,.4));
+  border-top:1px solid rgba(36,224,255,.18);text-transform:uppercase}
+#hud .sep{opacity:.3}
+#hud .warn{color:var(--warranty-amber)}
+#hud .ok{color:#7ef2c1}
+#batt-icon{display:inline-block;width:20px;height:9px;border:1px solid currentColor;
+  border-radius:2px;position:relative;vertical-align:-1px;margin-right:5px}
+#batt-icon::after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:3px;background:currentColor}
+#batt-fill{position:absolute;left:1px;top:1px;bottom:1px;background:currentColor;width:80%}
+
+/* 2D pager, centered in HUD */
+#pager{display:flex;align-items:center;gap:10px;margin:0 auto}
+#sec-dots{display:flex;gap:8px}
+.sdot{width:9px;height:9px;border:1px solid var(--optic-cyan);transform:rotate(45deg);
+  cursor:pointer;opacity:.4;transition:all .25s}
+.sdot.on{background:var(--chrome-pink);border-color:var(--chrome-pink);opacity:1;
+  box-shadow:0 0 8px var(--chrome-pink)}
+#pos-label{font-size:10px;color:var(--ink-dim);letter-spacing:.15em;min-width:190px;text-align:center}
+#pos-label b{color:#fff;font-weight:400}
+
+/* card stack dots (live in the HUD pager) */
+#card-dots{display:flex;align-items:center;gap:7px}
+.cdot{width:7px;height:7px;border-radius:50%;border:1px solid var(--optic-cyan);
+  opacity:.4;cursor:pointer;transition:all .25s}
+.cdot.on{background:var(--optic-cyan);opacity:1;box-shadow:0 0 7px var(--optic-cyan)}
+.cdot.adot{border-color:var(--warranty-amber);border-radius:1px}
+.cdot.adot.on{background:var(--warranty-amber);box-shadow:0 0 7px var(--warranty-amber)}
+
+/* ---------- QUICK-DIAL (pay2use nav) ---------- */
+#qd{position:absolute;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
+  background:rgba(3,1,8,.72);backdrop-filter:blur(6px)}
+#qd.open{display:flex}
+#qd-panel{width:880px;max-width:92%;background:var(--glass);border:1px solid var(--glass-edge);
+  border-radius:12px;padding:26px 30px;backdrop-filter:blur(20px) saturate(1.4);
+  position:relative;text-align:center}
+#qd-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0;
+  filter:blur(3px) saturate(.6);pointer-events:none;user-select:none}
+.qd-col{display:flex;flex-direction:column;gap:8px}
+.qd-tile{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:5px;padding:10px 4px;font:9px var(--mono);letter-spacing:.08em;
+  color:var(--ink-dim);text-transform:uppercase}
+.qd-tile.head{color:var(--chrome-pink);border-color:rgba(255,45,149,.4)}
+#qd .lock{font-size:34px;margin-bottom:6px}
+#qd h3{font-family:var(--display);text-transform:uppercase;font-size:18px;letter-spacing:.06em}
+#qd .qd-sub{font-family:var(--mono);font-size:11px;color:var(--warranty-amber);
+  letter-spacing:.12em;margin-top:6px;text-transform:uppercase}
+#qd .qd-fine{font-family:var(--mono);font-size:9px;color:var(--ink-dim);margin-top:12px;
+  letter-spacing:.08em}
+.qd-btns{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.qd-btns button{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;padding:9px 20px;cursor:pointer;border-radius:3px}
+#qd-unlock{background:linear-gradient(135deg,var(--chrome-pink),#7a0ca8);color:#fff;
+  border:1px solid var(--chrome-pink)}
+#qd-close{background:none;border:1px solid var(--optic-cyan);color:var(--optic-cyan)}
+#qd-close:hover{background:var(--optic-cyan);color:#000}
+
+/* toast (bottom-right, above HUD) */
+#toast{position:absolute;z-index:75;right:150px;
+  bottom:calc(var(--hud-h) + var(--ticker-h) + 14px);max-width:290px;background:rgba(10,6,20,.92);
+  border:1px solid var(--warranty-amber);border-radius:6px;padding:12px 14px;
+  font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--warranty-amber);
+  transform:translateX(130%);transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+#toast.show{transform:translateX(0)}
+#toast .t-title{color:#fff;letter-spacing:.1em;text-transform:uppercase;font-size:10px;margin-bottom:5px}
+#toast button{margin-top:8px;background:none;border:1px solid var(--warranty-amber);
+  color:var(--warranty-amber);font-family:var(--mono);font-size:10px;padding:4px 10px;
+  cursor:pointer;letter-spacing:.1em;text-transform:uppercase}
+#toast button:hover{background:var(--warranty-amber);color:#000}
+
+body.glitch #stage{animation:glitchy .16s steps(2) 1}
+@keyframes glitchy{
+  25%{transform:translate(-50%,-50%) scale(var(--s,1)) translateX(-6px) skewX(2deg);filter:hue-rotate(90deg)}
+  50%{transform:translate(-50%,-50%) scale(var(--s,1)) translateX(5px);filter:invert(.8)}
+  75%{transform:translate(-50%,-50%) scale(var(--s,1)) translateX(-3px) skewX(-1deg)}}
+
+button:focus-visible,.sdot:focus-visible,.cdot:focus-visible,.ad:focus-visible{
+  outline:2px solid var(--optic-cyan);outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+  transition-duration:.15s !important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset=".55" stop-color="#dfe6ff"/>
+    <stop offset="1" stop-color="#ff2d95"/>
+  </linearGradient>
+</defs></svg>
+
+<div id="stage">
+  <div id="reality" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="blob b3"></div><div class="blob b4"></div>
+  </div>
+  <div id="rain" aria-hidden="true"></div>
+
+  <!-- AD FRAME -->
+  <aside id="ad-top" aria-label="Sponsored content"></aside>
+  <aside class="ad-rail" id="rail-left" aria-label="Sponsored content"></aside>
+  <aside class="ad-rail" id="rail-right" aria-label="Sponsored content"></aside>
+
+  <!-- DATA TICKER -->
+  <div id="ticker" aria-label="Data feed"><div id="tk-track"></div></div>
+
+  <!-- CONTENT DECK -->
+  <main id="viewport"><div id="deck">
+
+  <!-- ══════════ SECTION 1 · COVER ══════════ -->
+  <section class="sec" data-title="COVER">
+    <article class="cardf">
+      <div class="media fill"><div class="m-label">VIDEO LOOP · 16:10 FULL-BLEED<br>vogue cover babe · slight motion<br>eyes track slowly toward viewer</div></div>
+      <div class="scrim"></div>
+      <div class="eyebrow">Chrome Culture Quarterly <b>■</b> Issue #412 <b>■</b> July 2077</div>
+      <h1 class="masthead">
+        <svg class="logo" width="52" height="70" viewBox="0 0 100 140" aria-label="Cybabes logo">
+          <path d="M 35.6 14.2 A 34 34 0 1 0 64.4 14.2"/>
+          <line x1="50" y1="4" x2="50" y2="42"/>
+          <line x1="50" y1="79" x2="50" y2="118"/>
+          <line x1="30" y1="99" x2="70" y2="99"/>
+        </svg>
+        <span class="word">CYBABES</span>
+      </h1>
+      <div class="tagline">Your Body Is A Subscription!™</div>
+      <div class="rule" style="max-width:420px"></div>
+      <div style="max-width:440px">
+        <h2 class="pg">Chrome Never Sleeps</h2>
+        <p class="copy">This cycle: full-body icon <b style="color:var(--chrome-pink)">MOTOKO&nbsp;A.</b> on fame, firmware, and why she never discusses her ghost. Plus: Third-Type chassis are BACK.</p>
+        <p class="copy dim">And a very reassuring word from The Union Credit Group about missed payments. (Nothing happens! Almost nothing.)</p>
+      </div>
+      <div class="geo-row" style="margin-top:auto">
+        <span class="counter" id="visitors">8,442,193,004</span>
+        <span class="geo-badge">BEST VIEWED IN NETWATCH NAVIGATOR 12.0</span>
+        <span class="geo-badge pink">100% GHOST-SAFE COOKIES</span>
+        <span class="construction">PERPETUALLY UNDER CONSTRUCTION</span>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Cover <b>■</b> From The Editors</div>
+      <h2 class="pg">Welcome Back, Chassis-Holders</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div>
+          <p class="copy">Whether you're 4% chrome or 98% chrome, remember: maintenance is self-love, warranties are boundaries, and repossession is just the universe redistributing you.</p>
+          <p class="copy dim">Swipe sideways for sections — the feed never ends, just like you (terms apply). Swipe up/down for cards within a section. There is no scrolling. There is no page. You are the page.</p>
+        </div>
+        <div class="media" style="aspect-ratio:4/3"><div class="m-label">VIDEO LOOP · 4:3<br>editorial team of wellness holograms<br>waving in unison, slightly out of sync</div></div>
+      </div>
+      <div class="sponsor-note">Cover cycle presented by <em>Tyrell-Sarif Aesthetics</em> — "More Babe Than Babe™"</div>
+    </article>
+    <article class="cardf adcard" data-ad>
+      <div class="ad-fill ad-gradient-anim">
+        <span class="ad-tag">AD · SECTION SPONSOR</span>
+        <div class="big1">Tyrell-Sarif</div>
+        <div class="big2">More Babe Than Babe™</div>
+        <div class="media" style="width:340px;aspect-ratio:16/9;border-color:rgba(255,255,255,.5)"><div class="m-label">AD VIDEO · 16:9<br>slow pan over chrome shoulder</div></div>
+        <div class="continue">▼ SWIPE TO CONTINUE ▼</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ SECTION 2 · FEATURED ══════════ -->
+  <section class="sec" data-title="FEATURED">
+    <article class="cardf">
+      <div class="eyebrow">Featured Babes <b>■</b> Sponsored Spotlight 1/4</div>
+      <div class="split3">
+        <div class="media" style="width:280px;aspect-ratio:3/4"><div class="m-label">VIDEO LOOP · 3:4 PORTRAIT<br>motoko · hair drifts, no wind<br>never blinks</div></div>
+        <div style="display:flex;flex-direction:column">
+          <h2 class="pg">Motoko A.</h2>
+          <div class="rule"></div>
+          <div class="spec">
+            CHASSIS: <b>Kusanagi Type-2902 (full)</b><br>
+            SPONSOR: <b>Section 9 Security</b><br>
+            TORQUE: <b>classified</b><br>
+            FIRMWARE: <b>self-maintained (!!)</b>
+          </div>
+          <p class="copy" style="margin-top:10px">Fully prosthetic since forever, booked forever. Asked about her ghost, she stared through our interviewer for eleven seconds and left. Iconic.</p>
+          <span class="badge void">WARRANTY: CLASSIFIED</span>
+          <div class="sponsor-note">Verified spec sheet · <em>Section 9</em> did not respond, which is very them</div>
+        </div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Featured Babes <b>■</b> Sponsored Spotlight 2/4</div>
+      <div class="split3">
+        <div class="media" style="width:280px;aspect-ratio:3/4"><div class="m-label">VIDEO LOOP · 3:4 PORTRAIT<br>naomi · red dust drifting past<br>mars skyline behind glass</div></div>
+        <div style="display:flex;flex-direction:column">
+          <h2 class="pg">Naomi A.</h2>
+          <div class="rule"></div>
+          <div class="spec">
+            CHASSIS: <b>Third Type (Mars mfg.)</b><br>
+            SPONSOR: <b>Armitage Robotics</b><br>
+            TORQUE: <b>maternal-grade</b><br>
+            FIRMWARE: <b>banned in 3 systems</b>
+          </div>
+          <p class="copy" style="margin-top:10px">The Third Types are back and Earth is NOT ready. Import queues from Mars now at 14 months. Worth it.</p>
+          <span class="badge">WARRANTY: OFF-WORLD ONLY</span>
+        </div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Featured Babes <b>■</b> Sponsored Spotlight 3/4</div>
+      <div class="split3">
+        <div class="media" style="width:280px;aspect-ratio:3/4"><div class="m-label">VIDEO LOOP · 3:4 PORTRAIT<br>y2-b · blindfold, petals falling<br>katana glint every 6 sec</div></div>
+        <div style="display:flex;flex-direction:column">
+          <h2 class="pg">Unit Y2-B</h2>
+          <div class="rule"></div>
+          <div class="spec">
+            CHASSIS: <b>YoRHa combat cosmetic</b><br>
+            SPONSOR: <b>YoRHa Cosmetics</b><br>
+            TORQUE: <b>yes</b><br>
+            FIRMWARE: <b>emotionally suppressed</b>
+          </div>
+          <p class="copy" style="margin-top:10px">Combat-cosmetics ambassador. Blindfold sold separately. Existential dread pre-installed at no extra charge.</p>
+          <span class="badge ok">WARRANTY: ACTIVE (POD-BACKED)</span>
+        </div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Featured Babes <b>■</b> Sponsored Spotlight 4/4</div>
+      <div class="split3">
+        <div class="media" style="width:280px;aspect-ratio:3/4"><div class="m-label">VIDEO LOOP · 3:4 PORTRAIT<br>alita · motorball arena lights<br>wheels still spinning</div></div>
+        <div style="display:flex;flex-direction:column">
+          <h2 class="pg">Alita</h2>
+          <div class="rule"></div>
+          <div class="spec">
+            CHASSIS: <b>Berserker (pre-Fall salvage)</b><br>
+            SPONSOR: <b>Doc Ido's Clinic, Iron City</b><br>
+            TORQUE: <b>tournament-illegal</b><br>
+            FIRMWARE: <b>older than Zalem</b>
+          </div>
+          <p class="copy" style="margin-top:10px">Reigning Motorball MVP. Found in a scrapyard, now worth more than the scrapyard. The ultimate glow-up story.</p>
+          <span class="badge">WARRANTY: LOL</span>
+        </div>
+      </div>
+    </article>
+    <article class="cardf adcard" data-ad>
+      <div class="ad-fill ad-pink">
+        <span class="ad-tag">AD · SECTION SPONSOR</span>
+        <div class="big1">DermaTrue™</div>
+        <div class="big2">Skin That Blushes Back</div>
+        <div class="media" style="width:340px;aspect-ratio:16/9;border-color:rgba(255,255,255,.5)"><div class="m-label">AD VIDEO · 16:9<br>goosebumps forming in macro,<br>billed per event</div></div>
+        <div class="continue">▼ SWIPE TO CONTINUE ▼</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ SECTION 3 · UPGRADES ══════════ -->
+  <section class="sec" data-title="UPGRADES">
+    <article class="cardf">
+      <div class="eyebrow">Upgrade Guide <b>■</b> Independent Reviews, Independently Paid For</div>
+      <h2 class="pg">Knee Actuators: Budget vs. Corpo</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div>
+          <p class="copy"><b style="color:var(--optic-cyan)">Cyberdyne FlexKnee 800</b> — whisper-quiet, self-lubricating, occasionally becomes self-aware. 9/10.</p>
+          <p class="copy"><b style="color:var(--optic-cyan)">StreetChrome K-Series</b> — loud, proud, smells like a scrapyard in the rain. Squeaks in D-minor. 6/10, romantic.</p>
+        </div>
+        <div class="media" style="aspect-ratio:4/3"><div class="m-label">VIDEO LOOP · 4:3 PRODUCT<br>knee actuator on rotating pedestal<br>studio lighting, one spark</div></div>
+      </div>
+      <div class="sponsor-note">Comparison methodology: <em>vibes</em></div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Upgrade Guide <b>■</b> Editor's Choice</div>
+      <h2 class="pg">Sarif Cosmo-Arm v6</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div class="media" style="aspect-ratio:4/3"><div class="m-label">VIDEO LOOP · 4:3 PRODUCT<br>black-and-gold arm, fingers<br>drumming slowly on chrome table</div></div>
+        <div>
+          <p class="copy">"I never asked for this," writes one satisfied customer from Detroit. Neither did we, and yet: flawless articulation, matte black-and-gold finish, built-in blade you'll definitely never need. 10/10.</p>
+          <p class="copy dim">Compatible with most shoulders. Most.</p>
+        </div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Upgrade Guide <b>■</b> A Word On Financing ♥</div>
+      <h2 class="pg">Chrome Is For Everyone</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div>
+          <p class="copy">Our partners at <b style="color:var(--union-red)">The Union Credit Group</b> remind you: just 19.6% APR, zero credit checks, and a mostly painless recovery process handled by certified, courteous repossession artisans.</p>
+          <p class="copy dim">96 days past due? A friendly representative will visit your home! You won't even feel it.*</p>
+        </div>
+        <div class="media" style="aspect-ratio:4/3"><div class="m-label">VIDEO LOOP · 4:3<br>smiling rep with briefcase, waving<br>from across the street, all day</div></div>
+      </div>
+      <div class="sponsor-note">*You will feel it. <em>Chrome Now, Pay Forever™</em></div>
+    </article>
+    <article class="cardf adcard" data-ad>
+      <div class="ad-fill ad-red">
+        <span class="ad-tag">AD · SECTION SPONSOR</span>
+        <div class="big1">96 Days<br>Past Due?</div>
+        <div class="big2">We'll Come To You ♥</div>
+        <div class="continue">▼ SWIPE TO CONTINUE ▼</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ SECTION 4 · WELLNESS ══════════ -->
+  <section class="sec" data-title="WELLNESS">
+    <article class="cardf">
+      <div class="eyebrow">Maintenance &amp; Wellness <b>■</b> Self-Care Is Lubrication</div>
+      <h2 class="pg">Your Weekly Oiling Ritual</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div>
+          <p class="copy" style="font-family:var(--mono);font-size:12px;line-height:2">
+          MON — elbows, wrists (light grade)<br>
+          WED — knees, ankles (marine grade)<br>
+          FRI — neck servos (whisper grade)<br>
+          SUN — full-chassis gratitude journaling</p>
+          <p class="copy dim">A squeak is just your body asking for attention. Listen to your body. Then oil it.</p>
+        </div>
+        <div class="media" style="aspect-ratio:16/9;align-self:center"><div class="m-label">VIDEO LOOP · 16:9 BANNER<br>oil droplet falling onto wrist joint<br>in candlelight, spa music implied</div></div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Maintenance &amp; Wellness <b>■</b> The Big Question</div>
+      <h2 class="pg">Is Your Skin Subscription Worth Renewing?</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div class="media" style="aspect-ratio:16/9;align-self:center"><div class="m-label">VIDEO LOOP · 16:9 BANNER<br>tier comparison: matte vs blushing<br>side by side, same face</div></div>
+        <div>
+          <p class="copy">DermaTrue™ Tier 3 now includes pores, blushing, and goosebumps (goosebumps billed per event). Downgrade to Tier 1 and keep that classic matte finish — retro is IN, and so is saving ¤340/month.</p>
+          <p class="copy dim">Feeling like your ghost is fragmenting? Don't panic — 9 times out of 10, that's a billing issue.</p>
+        </div>
+      </div>
+      <div class="sponsor-note">Wellness section presented by <em>OCP ConsumerCare</em> — we'd buy that for a dollar</div>
+    </article>
+    <article class="cardf adcard" data-ad>
+      <div class="ad-fill ad-amber" style="background:#241800">
+        <span class="ad-tag">AD · SECTION SPONSOR</span>
+        <div class="big1" style="color:var(--warranty-amber)">Oil Sale</div>
+        <div class="big2" style="color:var(--warranty-amber)">Whisper-Grade ¤9.99 — Today Only (Always)</div>
+        <div class="media" style="width:340px;aspect-ratio:16/9;border-color:rgba(255,184,0,.5)"><div class="m-label">AD VIDEO · 16:9<br>golden oil pour, excessive slow-mo</div></div>
+        <div class="continue">▼ SWIPE TO CONTINUE ▼</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ SECTION 5 · LETTERS ══════════ -->
+  <section class="sec" data-title="LETTERS">
+    <article class="cardf">
+      <div class="eyebrow">Reader Letters <b>■</b> Ask Trish · 1/3</div>
+      <div class="split3">
+        <div class="media avatar" style="aspect-ratio:1/1;width:80px"><div class="m-label" style="font-size:7px">1:1<br>avatar</div></div>
+        <div class="letter">
+          <div class="who">SQUEAKY_IN_CHIBA_CITY writes:</div>
+          <p>My elbow servo squeaks during dates. Loudly. In D-minor. He says it's charming but I saw him wince. Help?</p>
+          <div class="reply">Trish says: A squeak is a conversation starter, babe! But try whisper-grade oil, and if he winces again — upgrade the man, not the elbow. ♥</div>
+        </div>
+      </div>
+      <div class="sponsor-note"><em>Trish is a licensed wellness hologram.</em> Letters edited for length, tone, and legal liability.</div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Reader Letters <b>■</b> Ask Trish · 2/3</div>
+      <div class="split3">
+        <div class="media avatar" style="aspect-ratio:1/1;width:80px"><div class="m-label" style="font-size:7px">1:1<br>avatar</div></div>
+        <div class="letter">
+          <div class="who">ANONYMOUS_96_DAYS writes:</div>
+          <p>There's a man from The Union outside my apartment. He's been there for two days. He has a case with him. He waves.</p>
+          <div class="reply">Trish says: How courteous of him to wave! Consider consolidating your chrome debt with our sponsors — or learn Motorball. Iron City always needs fresh knees. ♥</div>
+        </div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">Reader Letters <b>■</b> Ask Trish · 3/3</div>
+      <div class="split3">
+        <div class="media avatar" style="aspect-ratio:1/1;width:80px"><div class="m-label" style="font-size:7px">1:1<br>avatar</div></div>
+        <div class="letter">
+          <div class="who">FINGERLESS_IN_NEO_TOKYO writes:</div>
+          <p>My hand manufacturer got acquired and they bricked my fingers "pending platform migration." It's been six weeks. I'm typing this with my nose.</p>
+          <div class="reply">Trish says: Migrations are a journey! In the meantime, noses are having a moment. Stay chrome, stay positive. ♥</div>
+        </div>
+      </div>
+    </article>
+    <article class="cardf adcard" data-ad>
+      <div class="ad-fill ad-cyan">
+        <span class="ad-tag">AD · SECTION SPONSOR</span>
+        <div class="big1">Vik's Clinic</div>
+        <div class="big2">Sit Down, Choom. Walk-Ins OK.</div>
+        <div class="media" style="width:340px;aspect-ratio:16/9;border-color:rgba(36,224,255,.5)"><div class="m-label">AD VIDEO · 16:9<br>basement clinic, neon cross,<br>a chair you shouldn't trust</div></div>
+        <div class="continue">▼ SWIPE TO CONTINUE ▼</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ SECTION 6 · CLASSIFIEDS ══════════ -->
+  <section class="sec" data-title="SCRAPYARD">
+    <article class="cardf">
+      <div class="eyebrow">The Scrapyard <b>■</b> Buyer Beware (Legally We Must Say That)</div>
+      <h2 class="pg">Listings</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div class="classified">
+          <b>GENTLY DECOMMISSIONED</b> left forearm, Kusanagi-compatible socket, one careful owner (deceased, unrelated). <span class="price">¤2,400 obo</span><br>
+          <b>WANTED:</b> Cherry 2000 chassis, any condition. Sentimental reasons. Will travel to the Zone. <span class="price">Top scrip.</span><br>
+          <b>MOTORBALL TRYOUTS</b> — Zalem League feeder team seeks aggressive rollergirls. Own knees a plus, not required.
+        </div>
+        <div class="media" style="aspect-ratio:1/1;width:240px;align-self:center"><div class="m-label">VIDEO LOOP · 1:1 THUMB<br>forearm on velvet, rotating,<br>one finger twitches</div></div>
+      </div>
+    </article>
+    <article class="cardf">
+      <div class="eyebrow">The Scrapyard <b>■</b> The Webring ∞</div>
+      <h2 class="pg">Friends Of The Site</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div class="classified" style="line-height:2.1">
+          ◄ <span style="color:var(--optic-cyan)">armitage-fans.mars</span><br>
+          ◄ <span style="color:var(--optic-cyan)">chiba-city-blues.jp</span><br>
+          ◄ <span style="color:var(--optic-cyan)">motorball.zalem</span><br>
+          ► <span style="color:var(--optic-cyan)">detroit-androids.org</span><br>
+          ► <span style="color:var(--optic-cyan)">maria.metropolis.de</span>
+        </div>
+        <div>
+          <div class="geo-row">
+            <span class="geo-badge">SIGN OUR GUESTBOOK</span>
+            <span class="geo-badge pink">NO NETRUNNERS</span>
+            <span class="geo-badge">MIDI: OFF</span>
+          </div>
+          <p class="copy dim" style="margin-top:14px">cybabes.org is a registered wellness publication of Alpha Consumer Services. All sales final. All bodies provisional.</p>
+        </div>
+      </div>
+    </article>
+    <article class="cardf adcard" data-ad>
+      <div class="ad-fill ad-chrome">
+        <span class="ad-tag">AD · SECTION SPONSOR</span>
+        <div class="big1">OCP Care</div>
+        <div class="big2">We'd Buy That For A Dollar</div>
+        <div class="continue">▼ SWIPE TO CONTINUE ▼</div>
+      </div>
+    </article>
+  </section>
+
+  </div></main>
+
+  <!-- QUICK-DIAL (pay2use) -->
+  <div id="qd" role="dialog" aria-modal="true" aria-label="Neural quick-dial">
+    <div id="qd-panel">
+      <div class="lock">🔒</div>
+      <h3>Neural Quick-Dial</h3>
+      <div class="qd-sub">Navigation Pass required — ¤4.99/mo · You are on the FREE tier</div>
+      <div id="qd-grid"></div>
+      <div class="qd-fine">Free tier navigation: swipe and pray. Quick-Dial subscribers reach any card instantly, skip section sponsors, and receive 11% fewer popups.</div>
+      <div class="qd-btns">
+        <button id="qd-unlock">Unlock — ¤4.99/mo</button>
+        <button id="qd-close">Close (free)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD (BOTTOM) -->
+  <footer id="hud">
+    <span id="hud-logo" style="cursor:pointer" title="Neural Quick-Dial">
+      <svg class="logo" width="14" height="19" viewBox="0 0 100 140" aria-hidden="true">
+        <path d="M 35.6 14.2 A 34 34 0 1 0 64.4 14.2"/>
+        <line x1="50" y1="4" x2="50" y2="42"/>
+        <line x1="50" y1="79" x2="50" y2="118"/>
+        <line x1="30" y1="99" x2="70" y2="99"/>
+      </svg>
+      CYBABES.ORG
+    </span>
+    <span class="sep">│</span>
+    <span><span id="batt-icon"><span id="batt-fill"></span></span><span id="batt-pct">87%</span> OCU-L</span>
+    <div id="pager">
+      <div id="sec-dots" aria-label="Sections"></div>
+      <div id="pos-label"></div>
+      <div id="card-dots" aria-label="Cards in section"></div>
+    </div>
+    <span class="warn">NightCity_Public_9 <span class="blink">(unsecured)</span></span>
+    <span class="sep">│</span>
+    <span class="ok">GHOST: STABLE</span>
+    <span class="sep">│</span>
+    <span id="clock">--:--:--</span>
+  </footer>
+
+  <!-- FIRMWARE TOAST -->
+  <div id="toast" role="status">
+    <div class="t-title">⚠ VisionPlus™ Notice</div>
+    Your VisionPlus™ free trial ends in 3 days. Ad density will increase to compensate. Thank you for seeing with us.
+    <br><button id="toast-btn">Remind me never</button>
+  </div>
+
+  <div id="scanlines" aria-hidden="true"></div>
+  <div id="lens" aria-hidden="true"></div>
+</div><!-- /stage -->
+
+<script>
+(function(){
+"use strict";
+const stage=document.getElementById("stage");
+const STAGE_W=1280,STAGE_H=800;
+
+/* ---------- STAGE SCALING (uncapped — 48" TVs welcome) ---------- */
+let scale=1;
+function fit(){
+  scale=Math.min(window.innerWidth/STAGE_W,window.innerHeight/STAGE_H);
+  stage.style.transform=`translate(-50%,-50%) scale(${scale})`;
+  stage.style.setProperty("--s",scale);
+}
+fit();window.addEventListener("resize",fit);
+/* client → stage coordinates (popups etc.) */
+function toStage(cx,cy){
+  const r=stage.getBoundingClientRect();
+  return[(cx-r.left)/scale,(cy-r.top)/scale];
+}
+
+/* ---------- AD SYSTEM (perimeter) ---------- */
+const ADS=[
+  ["ad-pink",`<div class="ad-inner"><div class="ad-h1">DermaTrue™</div><div class="ad-h2">Skin that blushes back</div><div class="ad-cta">Subscribe</div></div><div class="ad-marquee"><span>pores • goosebumps • regret — all in Tier 3 — DermaTrue™ — feel something again —</span></div>`],
+  ["ad-red",`<div class="ad-inner"><div class="ad-h1">96 DAYS<br>PAST DUE?</div><div class="ad-h2">We'll come to you.</div><div class="ad-cta">The Union ♥</div></div>`],
+  ["ad-cyan",`<div class="ad-inner"><div class="ad-h1">KUSANAGI</div><div class="ad-h2">Full-body prosthetics</div><div class="ad-h2">Ghost not included</div></div>`],
+  ["ad-amber",`<div class="ad-inner"><div class="ad-h1">CHROME NOW</div><div class="ad-h2">PAY FOREVER™</div><div class="ad-cta">0 credit checks</div></div>`],
+  ["ad-chrome",`<div class="ad-inner"><div class="ad-h1">Sarif v6</div><div class="ad-h2">"I never asked for this."</div><div class="ad-h2">— satisfied customer</div></div>`],
+  ["ad-gradient-anim",`<div class="ad-inner"><div class="ad-h1">TYRELL-SARIF</div><div class="ad-h2">More Babe Than Babe™</div></div>`],
+  ["ad-cyan",`<div class="ad-inner"><div class="ad-h1">VIK'S CLINIC</div><div class="ad-h2">Sit down, choom.</div><div class="ad-cta">Walk-ins OK</div></div>`],
+  ["ad-pink",`<div class="ad-inner"><div class="ad-h1">MOTORBALL</div><div class="ad-h2">Zalem League — Sundays</div><div class="ad-cta">Bet legally-ish</div></div>`],
+  ["ad-amber",`<div class="ad-inner"><div class="ad-h1">OIL SALE</div><div class="ad-h2">Whisper-grade ¤9.99</div><div class="ad-h2 blink">TODAY ONLY (ALWAYS)</div></div>`],
+  ["ad-chrome",`<div class="ad-inner"><div class="ad-h1">OCP CARE</div><div class="ad-h2">We'd buy that for a dollar</div></div>`],
+  ["ad-forrent",`<div class="ad-inner"><div class="ad-h1" style="font-size:11px">AD SLOT FOR RENT</div><div class="ad-h2">5¢ / impression</div></div>`],
+  ["ad-static",`<div class="ad-inner"><div class="buffer-ring"></div><div class="ad-h2">buffering ad…</div></div>`],
+];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const slots=[];
+function makeSlot(container,orient){
+  const el=document.createElement("div");
+  el.className="ad "+orient;el.tabIndex=0;
+  el.innerHTML=`<div class="ad-body"><span class="ad-tag">AD</span><span class="ad-x" role="button" aria-label="Close ad (do not)">×</span><div class="ad-content"></div></div>`;
+  container.appendChild(el);
+  const s={el,o:orient,pool:shuffle(ADS.slice()),idx:Math.floor(Math.random()*ADS.length)};
+  render(s);slots.push(s);
+  el.querySelector(".ad-x").addEventListener("click",e=>{e.stopPropagation();cascade(e)});
+}
+function render(s){
+  const[cls,html]=s.pool[s.idx%s.pool.length];
+  s.el.className="ad "+s.o+" "+cls;
+  s.el.querySelector(".ad-content").outerHTML=`<div class="ad-content">${html}</div>`;
+}
+for(let i=0;i<5;i++)makeSlot(document.getElementById("ad-top"),"h");
+for(let i=0;i<3;i++)makeSlot(document.getElementById("rail-left"),"v");
+for(let i=0;i<3;i++)makeSlot(document.getElementById("rail-right"),"v");
+setInterval(()=>{const s=slots[Math.floor(Math.random()*slots.length)];if(s){s.idx++;render(s)}},3000);
+
+/* ---------- DATA TICKER FEED ---------- */
+const TK=[
+  `<span class="tk-tag">NCX</span> <span class="tk-up">22,417.06 ▲0.8%</span>`,
+  `<span class="tk-tag">TYRELL-SARIF</span> <span class="tk-up">▲2.4%</span>`,
+  `<span class="tk-tag">UNION-CR</span> <span class="tk-dn">▼0.8%</span>`,
+  `<span class="tk-tag">KUSANAGI</span> <span class="tk-up">▲1.1%</span>`,
+  `<span class="tk-tag">YORHA</span> <span class="tk-dn">▼4.2%</span>`,
+  `<span class="tk-tag">OCP</span> <span class="tk-up">▲0.3%</span>`,
+  `<span class="tk-tag">DERMA</span> <span class="tk-dn">▼0.2%</span>`,
+  `<span class="tk-alert">⚠ ALERT: SMOG ADVISORY LVL 4 — BREATHE RESPONSIBLY™</span>`,
+  `<span class="tk-news">RECALL: K-SERIES KNEES BATCH 77-C (SQUEAK NON-CRITICAL)</span>`,
+  `<span class="tk-news">MOTORBALL: ZALEM 4–2 IRON CITY</span>`,
+  `<span class="tk-alert">⚠ WANTED: NETRUNNER. ARMED, POLITE.</span>`,
+  `<span class="tk-news">WEATHER: RAIN (SPONSORED)</span>`,
+  `<span class="tk-news">YOUR DATA WAS SOLD 14× WHILE READING THIS</span>`,
+];
+const tkHalf=`<span class="tk-half">`+TK.join(`<span class="tk-sep">■</span>`)+`<span class="tk-sep">■</span></span>`;
+document.getElementById("tk-track").innerHTML=tkHalf+tkHalf;
+
+/* ---------- POPUP CASCADE ----------
+   You clicked the ×. Everyone in 2077 knows: never click the ×. */
+const POPUPS=[
+  {t:"WINNER.EXE",big:"CONGRATULATIONS",mid:"$100 has been deposited*",link:"Click to accept"},
+  {t:"SECURITY_CTR",big:"WARNING",mid:"ALERT! VIRUS DETECTED IN OCULAR NODE",link:"To Remove Viruses, Click here",warn:1},
+  {t:"FREE_MONEY",big:"You win $$$$$!!!",mid:"(payable in ad impressions)",link:"Claim now"},
+  {t:"HELPFUL.SYS",big:"DOWNLOAD",mid:"our solution!",link:"solution.exe (666 MB)"},
+  {t:"GHOST_INS",big:"IS YOUR GHOST INSURED?",mid:"1 in 3 ghosts fragment uninsured",link:"Ask me how"},
+  {t:"HOT_FIRMWARE",big:"HOT SINGLES",mid:"need firmware updates in your area",link:"Update them"},
+  {t:"WRRNTY.DLL",big:"YOUR WARRANTY",mid:"misses you. Call now.",link:"Reconnect ♥"},
+  {t:"SRVO_TRICK",big:"1 WEIRD SERVO TRICK",mid:"ripperdocs HATE her",link:"Learn the trick"},
+];
+let popupCount=0;
+function spawnPopup(x,y){
+  if(popupCount>=30)return;
+  popupCount++;
+  const d=POPUPS[Math.floor(Math.random()*POPUPS.length)];
+  const p=document.createElement("div");
+  p.className="popup";
+  p.style.left=Math.max(6,Math.min(STAGE_W-240,x))+"px";
+  p.style.top=Math.max(6,Math.min(STAGE_H-140,y))+"px";
+  p.innerHTML=`<div class="bar"><span>${d.t}</span><span class="dots"><i>—</i><i>□</i><i class="px">×</i></span></div>
+    <div class="body">${d.warn?'<div class="p-warn"></div>':''}
+    <div class="p-big">${d.big}</div><div class="p-mid">${d.mid}</div>
+    <span class="p-link">${d.link}</span></div>`;
+  stage.appendChild(p);
+  p.querySelector(".px").addEventListener("click",()=>{
+    p.remove();popupCount--;
+    if(Math.random()<.2){ /* closing sometimes breeds one more. sorry. */
+      const[nx,ny]=[parseFloat(p.style.left)+40*(Math.random()-0.5)*4,
+                    parseFloat(p.style.top)+40*(Math.random()-0.5)*4];
+      spawnPopup(nx,ny);
+    }
+  });
+  p.querySelector(".p-link").addEventListener("click",()=>{
+    spawnPopup(parseFloat(p.style.left)+30,parseFloat(p.style.top)+30);
+  });
+}
+function cascade(e){
+  const[sx,sy]=toStage(e.clientX,e.clientY);
+  const n=16+Math.floor(Math.random()*6);
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      spawnPopup(sx+(Math.random()-0.5)*700+i*8-60,
+                 sy+(Math.random()-0.5)*420+i*10-80);
+    },i*90);
+  }
+}
+
+/* ---------- HUD ---------- */
+const clock=document.getElementById("clock");
+function tick(){const d=new Date();
+  clock.textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,"0")).join(":");}
+tick();setInterval(tick,1000);
+
+let batt=87;
+const fill=document.getElementById("batt-fill"),pct=document.getElementById("batt-pct");
+setInterval(()=>{if(batt>4&&Math.random()<.4)batt--;
+  pct.textContent=batt+"%";fill.style.width=batt+"%";
+  if(batt<20){pct.style.color="var(--union-red)";fill.style.background="var(--union-red)"}},45000);
+
+const vis=document.getElementById("visitors");
+let vcount=8442193004;
+setInterval(()=>{vcount+=Math.floor(Math.random()*7)+1;
+  if(vis)vis.textContent=vcount.toLocaleString("en-US")},4000);
+
+setInterval(()=>{if(Math.random()<.35){
+  document.body.classList.add("glitch");
+  setTimeout(()=>document.body.classList.remove("glitch"),180);}},14000);
+
+const toast=document.getElementById("toast");
+setTimeout(()=>toast.classList.add("show"),8000);
+document.getElementById("toast-btn").addEventListener("click",()=>{
+  toast.classList.remove("show");
+  setTimeout(()=>{toast.querySelector(".t-title").textContent="⚠ Preference Ignored";
+    toast.childNodes[2].textContent="We heard 'remind me constantly.' Trial ends in 3 days.";
+    toast.classList.add("show");},30000);});
+
+/* ---------- DECK NAVIGATION ----------
+   Horizontal = sections, infinite loop.
+   Vertical   = cards within section; last card is an ad;
+                past the ad you loop back to card 1 (both directions). */
+const secs=[...document.querySelectorAll(".sec")];
+const cardsOf=secs.map(s=>[...s.querySelectorAll(".cardf")]);
+const cardPos=secs.map(()=>0);
+let si=0,locked=false;
+
+/* build section dots */
+const secDots=document.getElementById("sec-dots");
+secs.forEach((s,i)=>{
+  const d=document.createElement("div");
+  d.className="sdot"+(i===0?" on":"");d.tabIndex=0;d.setAttribute("role","button");
+  d.setAttribute("aria-label",s.dataset.title);
+  d.addEventListener("click",()=>goSec(i,i>si?1:-1));
+  secDots.appendChild(d);
+});
+const sdots=[...secDots.children];
+const cardDots=document.getElementById("card-dots");
+const posLabel=document.getElementById("pos-label");
+
+function buildCardDots(){
+  cardDots.innerHTML="";
+  cardsOf[si].forEach((c,i)=>{
+    const d=document.createElement("div");
+    d.className="cdot"+(c.dataset.ad!==undefined?" adot":"")+(i===cardPos[si]?" on":"");
+    d.tabIndex=0;d.setAttribute("role","button");
+    d.setAttribute("aria-label","Card "+(i+1));
+    d.addEventListener("click",()=>goCard(i));
+    cardDots.appendChild(d);
+  });
+}
+function updateLabel(){
+  const total=cardsOf[si].length,cur=cardPos[si];
+  const isAd=cardsOf[si][cur].dataset.ad!==undefined;
+  posLabel.innerHTML=`<b>${String(si+1).padStart(2,"0")}·${secs[si].dataset.title}</b> · ${isAd?"SPONSOR":"CARD "+(cur+1)+"/"+(total-1)}`;
+}
+function showCard(){
+  cardsOf[si].forEach((c,i)=>{
+    c.classList.toggle("active",i===cardPos[si]);
+    c.classList.remove("leave-u","enter-u");
+  });
+  [...cardDots.children].forEach((d,i)=>d.classList.toggle("on",i===cardPos[si]));
+  updateLabel();
+}
+function init(){
+  secs[0].classList.add("active");
+  /* every section's first card is pre-placed — no entrance animation on arrival */
+  cardsOf.forEach(cs=>cs.forEach((c,i)=>c.classList.toggle("active",i===0)));
+  buildCardDots();updateLabel();
+}
+init();
+
+function goSec(i,dir){
+  if(locked)return;
+  const n=((i%secs.length)+secs.length)%secs.length; /* infinite loop */
+  if(n===si)return;
+  locked=true;
+  const old=secs[si];
+  old.classList.remove("active");
+  /* travel right: old exits left; travel left: old exits right (base state) */
+  if(dir>0)old.classList.add("leave-l");
+  const nx=secs[n];
+  /* teleport incoming section to the correct start edge (no animation) */
+  nx.style.transition="none";
+  nx.classList.remove("active","leave-l","enter-l");
+  if(dir<0)nx.classList.add("enter-l"); /* enter from the left */
+  void nx.offsetWidth;
+  nx.style.transition="";
+  nx.classList.remove("enter-l");
+  nx.classList.add("active");
+  si=n;
+  /* sync the incoming section's remembered card silently — no animation */
+  cardsOf[si].forEach((c,ci)=>{
+    c.style.transition="none";
+    c.classList.remove("leave-u","enter-u");
+    c.classList.toggle("active",ci===cardPos[si]);
+  });
+  void nx.offsetWidth;
+  cardsOf[si].forEach(c=>c.style.transition="");
+  buildCardDots();updateLabel();
+  setTimeout(()=>{
+    old.style.transition="none";
+    old.classList.remove("leave-l","enter-l");
+    void old.offsetWidth;
+    old.style.transition="";
+    locked=false;
+  },520);
+}
+function goCard(i,dir){
+  if(locked)return;
+  const cards=cardsOf[si];
+  const n=((i%cards.length)+cards.length)%cards.length; /* loops through the ad */
+  if(n===cardPos[si])return;
+  if(dir===undefined)dir=n>cardPos[si]?1:-1;
+  locked=true;
+  const old=cards[cardPos[si]];
+  old.classList.remove("active");
+  /* forward: old exits top; backward: old exits bottom (base state) */
+  if(dir>0)old.classList.add("leave-u");
+  const nx=cards[n];
+  /* teleport incoming card to the correct start edge (no animation) */
+  nx.style.transition="none";
+  nx.classList.remove("active","leave-u","enter-u");
+  if(dir<0)nx.classList.add("enter-u"); /* backward: new enters from the top */
+  void nx.offsetWidth;
+  nx.style.transition="";
+  nx.classList.remove("enter-u");
+  nx.classList.add("active");
+  cardPos[si]=n;
+  [...cardDots.children].forEach((d,ci)=>d.classList.toggle("on",ci===n));
+  updateLabel();
+  setTimeout(()=>{
+    old.style.transition="none";
+    old.classList.remove("leave-u","enter-u");
+    void old.offsetWidth;
+    old.style.transition="";
+    locked=false;
+  },520);
+}
+const nextCard=()=>goCard(cardPos[si]+1,1);
+const prevCard=()=>goCard(cardPos[si]-1,-1);
+
+/* mouse-drag swipe (desktop): drag anywhere on the content to swipe */
+let mx=null,my=null,dragging=false;
+window.addEventListener("mousedown",e=>{
+  if(e.target.closest(".ad,.popup,#hud,#qd,#toast,button"))return;
+  mx=e.clientX;my=e.clientY;dragging=true;
+});
+window.addEventListener("mouseup",e=>{
+  if(!dragging)return;dragging=false;
+  const dx=mx-e.clientX,dy=my-e.clientY;
+  if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>48)goSec(si+(dx>0?1:-1),dx>0?1:-1);
+  else if(Math.abs(dy)>48)dy>0?nextCard():prevCard();
+});
+
+/* keys: ←→ sections, ↑↓ cards */
+window.addEventListener("keydown",e=>{
+  if(document.getElementById("qd").classList.contains("open")){
+    if(e.key==="Escape")closeQD();return;}
+  if(e.key==="ArrowRight")goSec(si+1,1);
+  if(e.key==="ArrowLeft")goSec(si-1,-1);
+  if(e.key==="ArrowDown"||e.key===" "||e.key==="PageDown")nextCard();
+  if(e.key==="ArrowUp"||e.key==="PageUp")prevCard();
+  if(e.key==="m"||e.key==="M"||e.key==="Tab"){e.preventDefault();openQD()}
+});
+
+/* wheel: deltaY = cards, deltaX (trackpads) = sections */
+let wl=false;
+window.addEventListener("wheel",e=>{
+  if(wl)return;
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>14){
+    wl=true;goSec(si+(e.deltaX>0?1:-1),e.deltaX>0?1:-1);
+  }else if(Math.abs(e.deltaY)>12){
+    wl=true;e.deltaY>0?nextCard():prevCard();
+  }else return;
+  setTimeout(()=>wl=false,700);
+},{passive:true});
+
+/* touch: dominant axis wins */
+let tx=null,tyy=null;
+window.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;tyy=e.touches[0].clientY},{passive:true});
+window.addEventListener("touchend",e=>{
+  if(tx===null)return;
+  const dx=tx-e.changedTouches[0].clientX,dy=tyy-e.changedTouches[0].clientY;
+  if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>48)goSec(si+(dx>0?1:-1),dx>0?1:-1);
+  else if(Math.abs(dy)>48)dy>0?nextCard():prevCard();
+  tx=tyy=null;
+},{passive:true});
+
+/* ---------- QUICK-DIAL (locked, pay2use) ---------- */
+const qd=document.getElementById("qd");
+function openQD(){
+  const g=document.getElementById("qd-grid");
+  if(!g.children.length){
+    secs.forEach((s,i)=>{
+      const col=document.createElement("div");col.className="qd-col";
+      const h=document.createElement("div");h.className="qd-tile head";
+      h.textContent=String(i+1).padStart(2,"0")+" "+s.dataset.title;col.appendChild(h);
+      cardsOf[i].forEach((c,ci)=>{
+        const t=document.createElement("div");t.className="qd-tile";
+        t.textContent=c.dataset.ad!==undefined?"[SPONSOR]":"card "+(ci+1);
+        col.appendChild(t);});
+      g.appendChild(col);});
+  }
+  qd.classList.add("open");
+}
+function closeQD(){qd.classList.remove("open")}
+document.getElementById("hud-logo").addEventListener("click",openQD);
+document.getElementById("qd-close").addEventListener("click",closeQD);
+document.getElementById("qd-unlock").addEventListener("click",function(){
+  this.textContent="PAYMENT METHOD NOT FOUND";
+  setTimeout(()=>this.textContent="Unlock — ¤4.99/mo",1800);
+});
+
+})();
+</script>
+</body>
+</html>

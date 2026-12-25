@@ -49,7 +49,8 @@ Every word is in `src/_data/cybabes/`. Edit the JSON, save, and `npm run watch` 
 
 | What | Where |
 |---|---|
-| The approved prototype, and an early one with drafts for later sections | `docs/design/` |
+| The approved prototype, v15 | `docs/design/` |
+| How it got there: v02 to v14. Download one and open it in a browser | `docs/design/previous_iterations/` |
 | The brief | `docs/briefs/cybabes.md` |
 | Which film or game each joke comes from (spoilers) | `docs/references.md` |
 | Deploy guide | `docs/deploy.md` |
