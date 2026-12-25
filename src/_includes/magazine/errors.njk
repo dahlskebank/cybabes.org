@@ -6,14 +6,14 @@
 		<div class="room" aria-hidden="true"><i></i><i></i></div>
 		<canvas class="holo" id="err-head" role="img" aria-label="{{ lost.alt }}"></canvas>
 		<div class="txt"><div class="code">{{ lost.code }}</div><h2>{{ lost.title }}</h2>
-			{% for text in lost.body %}<p>{{ text }}</p>
+			{% for text in lost.body %}<p>{{ text | rich | safe }}</p>
 			{% endfor %}<div class="btns"><button type="button" class="go" id="err-home">{{ lost.button }}</button></div></div>
 		<div class="fine">{{ lost.fine }}</div>
 	</article>
 	<article class="cardf" id="e403">
 		<canvas class="holo" id="err-lens" role="img" aria-label="{{ refused.alt }}"></canvas>
 		<div class="txt"><div class="code">{{ refused.code }}</div><h2>{{ refused.title }}</h2>
-			{% for text in refused.body %}<p>{{ text }}</p>
+			{% for text in refused.body %}<p>{{ text | rich | safe }}</p>
 			{% endfor %}<div class="btns"><button type="button" id="err-open">{{ refused.ask }}</button><button type="button" class="go" id="err-safe">{{ refused.button }}</button></div></div>
 		<div class="fine">{{ refused.fine }}</div>
 	</article>

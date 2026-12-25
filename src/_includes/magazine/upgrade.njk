@@ -7,7 +7,7 @@
 {% import "magazine/macros.njk" as m %}
 {% set pic = review.products[0] if review.products else review %}
 {% set text %}<div>
-			{% for product in review.products %}<p class="copy knee-t" data-knee="{{ product.hologram }}"><b class="cy">{{ product.title }}</b><br>{{ product.text }}</p>
+			{% for product in review.products %}<p class="copy knee-t" data-knee="{{ product.hologram }}"><b class="cy">{{ product.title }}</b><br>{{ product.text | rich | safe }}</p>
 			{% endfor %}{{ m.body(review.body) }}
 			{% if review.takeover %}<p class="copy stem">{% for line in review.takeover %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}<span class="blink">█</span></p>{% endif %}
 		</div>{% endset %}

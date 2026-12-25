@@ -261,11 +261,16 @@ module.exports = function (eleventyConfig) {
 	// For text from src/_data/cybabes/: lets <b>, <b class='pk'>, <em> and
 	// <br> through and escapes everything else. Single quotes in the class
 	// (easier to write in JSON) become double quotes.
+	// Last line: a sentence should not start at the very end of a line. The
+	// first word of a sentence, if it is short ("She", "On"), gets a
+	// non-breaking space after it, so it moves down with the next word. The
+	// CSS does the rest: text-wrap: balance makes the lines equally long.
 	eleventyConfig.addFilter("rich", (text) =>
 		String(text ?? "")
 			.replace(/&(?!#?\w+;)/g, "&amp;")
 			.replace(/<(?!(?:b|em|br|\/b|\/em)(?: class='[\w -]+')?>)/g, "&lt;")
 			.replace(/ class='([\w -]+)'>/g, ' class="$1">')
+			.replace(/([.!?…][”"’']? )([\wÀ-ÿ'’]{1,5}) (?=\S)/g, "$1$2\u00a0")
 	);
 
 	// {{ 8442193004 | thousands }}  →  "8,442,193,004"

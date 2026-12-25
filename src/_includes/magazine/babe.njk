@@ -11,7 +11,7 @@
 			<div class="rule"></div>
 			<div class="spec">{% for spec in babe.specs %}<div class="sr" data-a="{{ spec.point | join(',') }}">{{ spec.label }}: <b>{{ spec.text }}</b></div>{% endfor %}</div>
 			{{ m.body(babe.body) }}
-			<blockquote>{{ babe.quote }}</blockquote>
+			<blockquote>{{ babe.quote | rich | safe }}</blockquote>
 			<span class="badge{% if babe.warranty.kind %} {{ babe.warranty.kind }}{% endif %}">{{ babe.warranty.text }}</span>
 			<div class="sponsor-note">{{ babe.note | rich | safe }}</div>
 		</div>
