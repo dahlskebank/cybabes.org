@@ -13,7 +13,7 @@ with film and game references. Every picture and sound is made by code: no image
 - Where each joke comes from: docs/references.md. Daniel polishes all copy himself; don't rewrite it.
 - **Live since 25 Dec 2026** at `https://cybabes.org`. Laragon serves `_site/` at the same address when the hosts line is on. Daniel
   switches that line on and off, so look in the hosts file before you say which of the two you tested.
-- Not version 1.0.0 until the mobile version is done (Daniel, 25 Dec 2026).
+- Not version 1.0.0 until the mobile version is done (Daniel, 25 Dec 2026). What is decided, ready and open for mobile: docs/briefs/mobile.md.
 - `noindexSite` stays `true` until Daniel says otherwise.
 - Public repo. Tracked files must never hold server users, server paths or credentials.
 - Cloned from Daniel's dfault boilerplate (remote `boilerplate`, fetch only). Bootstrap and the boilerplate's whole interface are removed.
