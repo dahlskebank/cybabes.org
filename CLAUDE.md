@@ -11,7 +11,9 @@ with film and game references. Every picture and sound is made by code: no image
 - **Never give a class, id or data attribute a name with `ad`, `ads`, `banner` or `sponsor` in it.** Real ad blockers hide such
   elements by name (it blanked the whole site on 2026-12-24). The fake ads are called `hype`: `.hype`, `.hype-top`, `.hypecard`.
 - Where each joke comes from: docs/references.md. Daniel polishes all copy himself; don't rewrite it.
-- Local: Laragon serves `_site/` at `https://cybabes.org` (hosts file). So on Daniel's machine that address is never the live site.
+- **Live since 25 Dec 2026** at `https://cybabes.org`. Laragon serves `_site/` at the same address when the hosts line is on. Daniel
+  switches that line on and off, so look in the hosts file before you say which of the two you tested.
+- Not version 1.0.0 until the mobile version is done (Daniel, 25 Dec 2026).
 - `noindexSite` stays `true` until Daniel says otherwise.
 - Public repo. Tracked files must never hold server users, server paths or credentials.
 - Cloned from Daniel's dfault boilerplate (remote `boilerplate`, fetch only). Bootstrap and the boilerplate's whole interface are removed.
