@@ -31,6 +31,7 @@
 	"statusBar": {
 		"brand": "CYBABES.ORG",
 		"open": "Cybabes.org, open Neural Quick-Dial",
+		"battery": 84,
 		"unit": "OCU-L",
 		"network": "NightCity_District_9",
 		"note": "(unsecured)",

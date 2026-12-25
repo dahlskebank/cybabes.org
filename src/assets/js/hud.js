@@ -7,7 +7,7 @@ function tick(){if(window.FPS_ON)return;const m=window.METER&&METER();if(m){cloc
   clock.textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,"0")).join(":");}
 window.CLOCK=tick;tick();setInterval(tick,1000);
 
-let batt=87;window.PCT=()=>{pct.textContent=(DATA.babes.find(b=>b.id===window.HOSTED)||{statusBar:{}}).statusBar.battery||batt+"%"};
+let batt=DATA.interface.statusBar.battery;window.PCT=()=>{pct.textContent=(DATA.babes.find(b=>b.id===window.HOSTED)||{statusBar:{}}).statusBar.battery||batt+"%"};
 const fill=document.getElementById("batt-fill"),pct=document.getElementById("batt-pct");
 setInterval(()=>{if(batt>4&&Math.random()<.4)batt--;
   PCT();fill.style.width=batt+"%";
