@@ -60,10 +60,13 @@ const NOISE = 50;
 const RENAMED = { "ad-top": "hype-top" };
 /* What Daniel has changed since v15 was approved. It is done to v15 before the comparison, so the two should still
    agree. New things that v15 doesn't have are left out of the measurement instead (NEW). */
-/* Small things in the look: what v15 says, and what Daniel wants instead (24 Dec 2026). In order: the font and size of
+/* Small things in the look: what v15 says, and what Daniel wants instead (24 and 25 Dec 2026). In order: the
+   version after OCU-L, the font and size of
    Serif Enterprises, a level ticker, Dolly's network name, room for four lines on 403, the font's address, no shrinking
    title on 403, no "I'll squint" on phones, the crossbar of the logo hologram. */
 const CHANGED = [
+	["#batt-unit{display:inline-block;width:46px}", "#batt-unit{display:inline-block;width:92px;white-space:nowrap}"],
+	["<span id=\"batt-unit\">OCU-L</span>", `<span id="batt-unit">OCU-L ${JSON.parse(fs.readFileSync(path.join(ROOT, "src", "_data", "site.json"), "utf8")).version.slice(1)}</span>`],
 	[
 		"font-family:Didot,\"Bodoni MT\",\"Playfair Display\",Georgia,serif;font-size:18px",
 		"font-family:\"Bodoni Moda\",Georgia,serif;font-size:18px"

@@ -674,7 +674,7 @@ h1,h2,.coverline,blockquote,.big1,.big2,.big3,.hype-h1,.hype-h2,.kicker,.t-h{tex
    ============================================================ */
 /* status bar: every field has a fixed width, so nothing shifts when somebody takes it over */
 #hud .warn{width:232px;text-align:right;white-space:nowrap;overflow:hidden}
-#batt-unit{display:inline-block;width:46px}
+#batt-unit{display:inline-block;width:92px;white-space:nowrap}
 #tab{background:none;border:0;padding:2px 0;width:112px;text-align:left;white-space:nowrap;font:inherit;letter-spacing:inherit;color:#7ef2c1;text-transform:uppercase}
 #tab:hover,#tab[aria-expanded=true]{color:#fff;text-shadow:0 0 8px rgba(126,242,193,.8)}
 #hud.swap[data-host=vanta] #batt-unit,#hud.swap[data-host=vanta] #batt-pct,#hud.swap[data-host=dolly] .warn,#hud.swap[data-host=motoko] .warn,#hud.swap[data-host=armitage] #clock{animation:taken .9s steps(6)}

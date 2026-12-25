@@ -20,6 +20,7 @@
 	interface: cybabes.interface,
 	holograms: cybabes.holograms,
 	legal: { status: cybabes.legal.status, disagreed: cybabes.legal.disagreed, filed: cybabes.legal.corners.bottomLeft },
+	version: site.version | replace("v", ""),
 	visitors: cybabes.issue.visitors,
 	babes: cybabes.babes | pick("id", "name", "statusBar"),
 	upgrades: cybabes.upgrades | pick("id", "products", "facts")

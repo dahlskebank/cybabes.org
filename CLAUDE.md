@@ -33,6 +33,7 @@ with film and game references. Every picture and sound is made by code: no image
 - Single checks: `npm run lint:css`, `npm run lint:js`, `npm run validate` (html-validate on `_site/`), `npm run check:refs`.
 - `npm run baseline` (after a build, 40 s): the site against v15 in 46 frozen states. `--only=cards,ads`, `--fresh`, `--self`: see the
   top of scripts/baseline.mjs. Pictures land in `_temp/baseline/`.
+  Daniel has been rewriting copy since 25 Dec 2026, so differences in texts, and in the size of boxes around them, are his. Leave them.
 - `npm run check:live` (35 s): sound, storage, ad blocker, error addresses, workers, no WebGL2, on a real clock.
 - `npm run bump:patch|minor|major`: bumps the footer version in site.json, plus package.json and package-lock.json.
 - Deploy only when Daniel asks. `npm run deploy` = build + `deploy.sh` (lftp `mirror --delete` to production);

@@ -18,7 +18,7 @@ function boot(){
   stage.append(svg);
   /* ---------- the status bar looks for its network ---------- */
   const hud=document.getElementById("hud"),net=document.getElementById("net"),note=document.getElementById("net-note"),real=[net.textContent,note.textContent],free=()=>!hud.dataset.host;
-  WORDS.network.forEach((t,i)=>later(()=>{if(free()){net.textContent=t;note.textContent=""}},i*520));
+  WORDS.network.forEach((t,i)=>later(()=>{if(free()){net.textContent=SAY(t,DATA);note.textContent=""}},i*520));
   later(()=>{if(free()){net.textContent=real[0];note.textContent=real[1]}},WORDS.network.length*520);
   /* the battery counts itself */
   const pct=document.getElementById("batt-pct"),full=parseInt(pct.textContent,10)||87,t0=performance.now(),count=()=>{const p=Math.min(1,(performance.now()-t0)/1100);if(p===1||!free()){PCT();return}pct.textContent=Math.round(full*p)+"%";requestAnimationFrame(count)};count();

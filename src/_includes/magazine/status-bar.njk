@@ -1,5 +1,6 @@
 {# The status bar. Every field has a fixed width, so nothing shifts when a babe takes one over (reader.js).
-	 Text: interface.json, statusBar. #}
+	 Text: interface.json, statusBar.
+	 The number after OCU-L, the firmware of your eyes, is the real version of the site (site.json). #}
 {% import "magazine/macros.njk" as m %}
 {% set bar = cybabes.interface.statusBar %}
 <footer id="hud">
@@ -8,7 +9,7 @@
 		{{ bar.brand }}
 	</span>
 	<span class="sep">│</span>
-	<span><span id="batt-icon"><span id="batt-fill"></span></span><span id="batt-pct">87%</span> <span id="batt-unit">{{ bar.unit }}</span></span>
+	<span><span id="batt-icon"><span id="batt-fill"></span></span><span id="batt-pct">87%</span> <span id="batt-unit">{{ bar.unit }} {{ site.version | replace("v", "") }}</span></span>
 	<div id="pager">
 		<div id="sec-dots" role="group" aria-label="{{ bar.labels.sections }}"></div>
 		<div id="pos-label"></div>
