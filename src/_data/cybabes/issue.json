@@ -8,7 +8,7 @@
 		"colour": "255,45,149",
 		"alt": "Hologram of Vanta Jensen, golden visor and red lips",
 		"headline": ["“I asked", "for this”"],
-		"copy": "<b class='pk'>VANTA JENSEN</b> is 98% chrome, has zero regrets and one very long invoice.",
+		"copy": "<b class='pk'>VANTA JENSEN</b> is 97% chrome, has zero regrets and one very long invoice.",
 		"teasers": [
 			{ "name": "Dolly Nine", "text": "Whose arm is that?" },
 			{ "name": "Armitage Reese", "text": "Your bodyguard, billed hourly" },
@@ -17,6 +17,9 @@
 		]
 	},
 	"visitors": 8442193004,
-	"badges": [{ "text": "BEST VIEWED IN NETWATCH NAVIGATOR 12.0" }, { "text": "100% GHOST-SAFE COOKIES", "pink": true }],
+	"badges": [
+		{ "text": "BEST VIEWED IN NETWATCH NAVIGATOR 12.0" },
+		{ "text": "100% GHOST-SAFE COOKIES", "pink": true }
+	],
 	"construction": "PERPETUALLY UNDER CONSTRUCTION"
 }

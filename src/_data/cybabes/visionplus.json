@@ -15,14 +15,21 @@
 			"text": "Colours are now a premium feature. Grey stays free, for now.",
 			"still": "Your eyes still expire in 2 days."
 		},
-		{ "title": "Eyes expire tomorrow", "text": "Please look at anything you would like to remember.", "still": "Your eyes still expire tomorrow." },
+		{
+			"title": "Eyes expire tomorrow",
+			"text": "Please look at anything you would like to remember.",
+			"still": "Your eyes still expire tomorrow."
+		},
 		{
 			"title": "Your eyes have expired",
 			"text": "You are now seeing on goodwill. Goodwill is billed by the minute.",
 			"still": "Your eyes are still expired."
 		}
 	],
-	"goodwill": { "title": "Still looking?", "text": "You owe ¤{amount} in goodwill. Closing your eyes does not stop the meter." },
+	"goodwill": {
+		"title": "Still looking?",
+		"text": "You owe ¤{amount} in goodwill. Closing your eyes does not stop the meter."
+	},
 	"ignored": { "title": "Preference ignored", "text": "We heard “remind me constantly”. {still}" },
 	"upgraded": { "title": "Blinking now costs ¤0.10", "text": "Thank you for upgrading. Please keep them open." }
 }

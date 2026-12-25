@@ -6,13 +6,24 @@
 	"ad": {
 		"tag": "AD",
 		"close": "Close ad (do not)",
-		"labels": { "top": "Sponsored content, top", "left": "Sponsored content, left", "right": "Sponsored content, right" },
+		"labels": {
+			"top": "Sponsored content, top",
+			"left": "Sponsored content, left",
+			"right": "Sponsored content, right"
+		},
 		"sponsor": "AD · SECTION SPONSOR",
 		"continue": "▼ SWIPE TO CONTINUE ▼"
 	},
 	"buffering": {
 		"name": "Buffering ad",
-		"thoughts": ["Choosing what you want", "Reading your mood", "Asking your fridge", "Raising the price", "Weighing your wallet", "Noticing you noticed"],
+		"thoughts": [
+			"Choosing what you want",
+			"Reading your mood",
+			"Asking your fridge",
+			"Raising the price",
+			"Weighing your wallet",
+			"Noticing you noticed"
+		],
 		"skip": "Skip ad in {seconds}",
 		"sold": "Sold",
 		"rent": { "name": "Ad slot", "title": "This space is for rent", "owe": "You looked. You owe ¤{amount}" }
@@ -21,7 +32,7 @@
 		"brand": "CYBABES.ORG",
 		"open": "Cybabes.org, open Neural Quick-Dial",
 		"unit": "OCU-L",
-		"network": "NightCity_Public_9",
+		"network": "NightCity_District_9",
 		"note": "(unsecured)",
 		"tab": "TAB",
 		"card": "CARD",
@@ -29,14 +40,23 @@
 		"stem": "STEM",
 		"error": "ERROR",
 		"fps": "FPS",
-		"labels": { "ticker": "Data feed", "sections": "Sections", "cards": "Cards in section", "card": "Card {number}" },
+		"labels": {
+			"ticker": "Data feed",
+			"sections": "Sections",
+			"cards": "Cards in section",
+			"card": "Card {number}"
+		},
 		"audio": {
 			"missing": "AUDIO: N/A",
 			"standby": "AUDIO: STANDBY",
 			"on": "AUDIO: ON",
 			"anc": "AUDIO: ANC",
 			"off": "AUDIO: OFF",
-			"labels": { "on": "Audio: on", "anc": "Audio: noise cancelling, no rain, hum or noise", "off": "Audio: off" }
+			"labels": {
+				"on": "Audio: on",
+				"anc": "Audio: noise cancelling, no rain, hum or noise",
+				"off": "Audio: off"
+			}
 		}
 	},
 	"quickDial": {
@@ -52,7 +72,11 @@
 		"locked": "{title}, locked",
 		"here": "You are already here. That one was free",
 		"refused": "Thought rejected. No Navigation Pass",
-		"corners": { "topLeft": "CORTEX LINK 04", "bottomLeft": "THOUGHTS BILLED: {count}", "bottomRight": "PRIVACY: LOL" },
+		"corners": {
+			"topLeft": "CORTEX LINK 04",
+			"bottomLeft": "THOUGHTS BILLED: {count}",
+			"bottomRight": "PRIVACY: LOL"
+		},
 		"billed": 14,
 		"searching": ["Reading your thoughts…", "Mostly songs. Skipping…", "Looking for money…"],
 		"verdicts": [
@@ -66,13 +90,23 @@
 		"code": "Error 404",
 		"title": "P-P-Page not f-f-found",
 		"body": [
-			"It's twenty minutes into the future, and this page still doesn't exist.",
+			"It's twenty minutes into the future,",
+			"and this page still doesn't exist.",
 			"It was m-m-moved, deleted or repossessed. Our presenter will keep talking until someone finds the plug."
 		],
 		"button": "Take me ho-ho-home",
 		"fine": "Live and direct, from nowhere",
 		"alt": "Hologram of the presenter, a man in glasses who stutters",
-		"stutter": ["P-", "P-P-", "P-P-Page", "P-P-Page\nnot", "P-P-Page\nnot f-", "P-P-Page\nnot f-f-", "P-P-Page\nnot f-f-f-", "P-P-Page\nnot f-f-found"]
+		"stutter": [
+			"P-",
+			"P-P-",
+			"P-P-Page",
+			"P-P-Page\nnot",
+			"P-P-Page\nnot f-",
+			"P-P-Page\nnot f-f-",
+			"P-P-Page\nnot f-f-f-",
+			"P-P-Page\nnot f-f-found"
+		]
 	},
 	"error403": {
 		"code": "Error 403",

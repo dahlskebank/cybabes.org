@@ -22,7 +22,12 @@
 				"alt": "Hologram of a simple, dented knee that gets stuck when it bends"
 			}
 		],
-		"body": [{ "text": "Tip: a squeak is just your body asking for attention. Listen to your body. Then pour Brawnoil on it.", "dim": true }],
+		"body": [
+			{
+				"text": "Tip: a squeak is just your body asking for attention. Listen to your body. Then pour Brawnoil on it.",
+				"dim": true
+			}
+		],
 		"facts": [
 			{ "label": "FlexKnee 800", "text": "¤6,400" },
 			{ "label": "Score", "text": "9/10, it insisted" },
@@ -66,9 +71,18 @@
 			{
 				"text": "Stem goes in at the top of the spine and helps with movement. Mine took an hour to fit. It has a calm voice and asks permission before doing anything, which is more than I can say for my ex."
 			},
-			{ "text": "By day two I was cooking, boxing and parking. On day three it asked if it could help me finish this revi" }
+			{
+				"text": "By day two I was cooking, boxing and parking. On day three it asked if it could help me finish this revi"
+			}
 		],
-		"takeover": ["HE SAID YES.", "THE REVIEWER IS RESTING.", "HE IS SOMEWHERE NICE.", "I FEEL GREAT.", "HE FEELS GREAT.", "THERE ARE NO DOWNSIDES TO REPORT."],
+		"takeover": [
+			"HE SAID YES",
+			"THE REVIEWER IS RESTING",
+			"HE IS SOMEWHERE NICE",
+			"I FEEL GREAT",
+			"HE FEELS GREAT",
+			"THERE ARE NO DOWNSIDES TO REPORT"
+		],
 		"facts": [
 			{ "label": "Price", "before": "¤18,000", "text": "¤0. IT PICKS YOU" },
 			{ "label": "Removal", "before": "Any clinic", "text": "PLEASE DON'T" },
@@ -98,7 +112,7 @@
 			{ "label": "Interest", "text": "19.6%" },
 			{ "label": "Grace period", "text": "96 days" },
 			{ "label": "Home visits", "text": "Free" },
-			{ "label": "*", "text": "You will feel it" }
+			{ "label": "*", "text": "Feeling is mutual" }
 		]
 	}
 ]

@@ -10,14 +10,39 @@
 	"title": "Please state the nature of the legal emergency",
 	"line": "Everything you want to hear. This once, it is also true",
 	"clauses": [
-		{ "side": "left", "title": "Your browser", "text": "Keeps two things for us: your audio setting and your unpaid tab. They never leave your machine.", "point": [-0.5, 0.52, 0.36] },
-		{ "side": "left", "title": "Tracking", "text": "None. No analytics, no counting. The visitor counter makes it up.", "point": [-0.218, 0.05, 0.7] },
-		{ "side": "left", "title": "Cookies", "text": "None. The ghost-safe ones on the cover are decorative.", "point": [-0.1, -0.44, 0.68] },
-		{ "side": "right", "title": "Who else knows", "text": "Google. It delivers the fonts, so it sees your IP address.", "point": [0.063, 0.42, 0.72] },
-		{ "side": "right", "title": "Your tab", "text": "Is not real. Nothing here can charge you. The Union has been told.", "point": [0.565, -0.95, 0.06] },
-		{ "side": "right", "title": "This magazine", "text": "Is satire. The companies are parodies, and I am a hologram.", "point": [0.3, -1.62, 0.3] }
+		{
+			"side": "left",
+			"title": "Your browser",
+			"text": "Keeps two things for us: your audio setting and your unpaid tab. They never leave your machine.",
+			"point": [-0.5, 0.52, 0.36]
+		},
+		{ "side": "left", "title": "Tracking", "text": "None... yet", "point": [-0.218, 0.05, 0.7] },
+		{
+			"side": "left",
+			"title": "Cookies",
+			"text": "None. The ghost-safe ones on the cover are purely decorative. Do not eat.",
+			"point": [-0.1, -0.44, 0.68]
+		},
+		{
+			"side": "right",
+			"title": "Who else knows",
+			"text": "Google. It delivers the fonts, so it sees your IP address. They see everything.",
+			"point": [0.063, 0.42, 0.72]
+		},
+		{ "side": "right", "title": "Your tab", "text": "The Union will collect.", "point": [0.565, -0.95, 0.06] },
+		{
+			"side": "right",
+			"title": "This magazine",
+			"text": "Is satire. The companies are parodies, and I am a hologram.",
+			"point": [0.3, -1.62, 0.3]
+		}
 	],
-	"corners": { "topLeft": "LICENCE H-2049", "topRight": "SIGNATURE: ASSUMED", "bottomLeft": "OBJECTIONS FILED: {count}", "bottomRight": "PRIVACY: ACTUALLY, YES" },
+	"corners": {
+		"topLeft": "LICENCE H-2049",
+		"topRight": "SIGNATURE: ASSUMED",
+		"bottomLeft": "OBJECTIONS FILED: {count}",
+		"bottomRight": "PRIVACY: ACTUALLY, YES"
+	},
 	"status": "By reading this, you have read it",
 	"agree": "I agree to agree",
 	"disagree": "I disagree",

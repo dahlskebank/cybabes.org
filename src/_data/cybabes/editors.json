@@ -8,7 +8,7 @@
 	"caption": ["Cybabes", "Est. 2069"],
 	"body": [
 		{
-			"text": "Whether you're 4% chrome or 98%, remember: maintenance is self-love, warranties are boundaries, and repossession is just the universe redistributing you."
+			"text": "Whether you're 4% chrome or 97%, remember: maintenance is self-love, warranties are boundaries, and repossession is just the universe redistributing you."
 		},
 		{
 			"text": "This issue is about ownership. Vanta owns every part of herself. Dolly owns parts of several other people. Most of you are still leasing, and we think that's beautiful."
@@ -20,9 +20,13 @@
 		{ "text": "Resistance voids your warranty.", "dim": true }
 	],
 	"facts": [
-		{ "label": "Publisher", "text": "ACS. They provide everything", "url": "https://alphaconsumerservices.com" },
-		{ "label": "Cover shoot", "text": "Pyun Stages. 23 days, on somebody else's set" },
+		{ "label": "Publisher", "text": "Alpha Consumer Services", "url": "https://alphaconsumerservices.com" },
+		{ "label": "Cover shoot", "text": "Pyun Stages" },
 		{ "label": "Styling", "text": "Pris Luv" },
-		{ "label": "Advice, legal, HR", "text": "Joi Yutani, a licensed hologram", "link": { "word": "legal", "to": "#legal" } }
+		{
+			"label": "Advice, legal, HR",
+			"text": "Joi Yutani, a licensed hologram",
+			"link": { "word": "legal", "to": "#legal" }
+		}
 	]
 }
