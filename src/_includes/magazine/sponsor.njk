@@ -5,8 +5,8 @@
 	<div class="hype-fill {{ company.class }}">
 		<canvas class="holo" data-holo="{{ company.hologram }}" data-zoom="{{ sponsor.zoom }}" aria-hidden="true"></canvas>
 		<span class="hype-tag">{{ cybabes.interface.ad.sponsor }}</span>
-		<div class="txt"><div class="big1">{{ sponsor.big }}</div><div class="big2">{{ sponsor.slogan }}</div></div>
-		<div class="txt"><div class="big3">{{ sponsor.line }}</div></div>
+		<div class="txt"><div class="big1">{{ sponsor.big | rich | safe }}</div><div class="big2">{{ sponsor.slogan | rich | safe }}</div></div>
+		<div class="txt"><div class="big3">{{ sponsor.line | rich | safe }}</div></div>
 		<div class="continue">{{ cybabes.interface.ad.continue }}</div>
 	</div>
 </article>

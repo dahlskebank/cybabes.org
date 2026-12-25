@@ -15,7 +15,7 @@
 		<h2 class="coverline">{% for line in issue.cover.headline %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</h2>
 		<p class="copy">{{ issue.cover.copy | rich | safe }}</p>
 		<ul class="teasers">
-			{% for teaser in issue.cover.teasers %}<li><b>{{ teaser.name }}</b> {{ teaser.text }}</li>
+			{% for teaser in issue.cover.teasers %}<li><b>{{ teaser.name }}</b> {{ teaser.text | rich | safe }}</li>
 			{% endfor %}
 		</ul>
 	</div>

@@ -65,7 +65,6 @@ const RENAMED = { "ad-top": "hype-top" };
    Serif Enterprises, a level ticker, Dolly's network name, room for four lines on 403, the font's address, no shrinking
    title on 403, no "I'll squint" on phones, the crossbar of the logo hologram. */
 const CHANGED = [
-	[".copy,.t-p,#err p,.teasers li{text-wrap:pretty}", ".copy,.t-p,#err p,.teasers li{text-wrap:balance}"],
 	["#batt-unit{display:inline-block;width:46px}", "#batt-unit{display:inline-block;width:92px;white-space:nowrap}"],
 	["<span id=\"batt-unit\">OCU-L</span>", `<span id="batt-unit">OCU-L ${JSON.parse(fs.readFileSync(path.join(ROOT, "src", "_data", "site.json"), "utf8")).version.slice(1)}</span>`],
 	[

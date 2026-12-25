@@ -13,7 +13,7 @@
 		</div>{% endset %}
 <article class="cardf">
 	{{ m.eyebrow(review.eyebrow) }}
-	<h2 class="pg">{{ review.title }}</h2>
+	<h2 class="pg">{{ review.title | rich | safe }}</h2>
 	<div class="rule"></div>
 	<div class="split">
 		{% if review.picture == "left" %}{{ m.picture(pic, "", "aspect-ratio:4/3;") }}

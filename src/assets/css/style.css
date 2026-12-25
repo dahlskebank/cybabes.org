@@ -642,7 +642,9 @@ canvas.holo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
    V11: nothing moves when the words change
    ============================================================ */
 h1,h2,.coverline,blockquote,.big1,.big2,.big3,.hype-h1,.hype-h2,.kicker,.t-h{text-wrap:balance}
-.copy,.t-p,#err p,.teasers li{text-wrap:balance}
+.copy,.t-p,#err p,.teasers li{text-wrap:pretty}
+/* only with autoLineBreaks: true in site.json */
+.even :is(.copy,.t-p,#err p,.teasers li,.clause p){text-wrap:balance}
 /* an ad: headline and line share a box, and the answer lies over that box */
 .hype .hype-copy{position:relative;display:flex;flex-direction:column;gap:inherit;align-items:inherit;text-align:inherit;align-self:stretch}
 .hype .hype-re{position:absolute;inset:-6px 0;display:grid;align-content:center;visibility:hidden;max-width:none!important}
@@ -801,7 +803,7 @@ h1,h2,.coverline,blockquote,.big1,.big2,.big3,.hype-h1,.hype-h2,.kicker,.t-h{tex
 .clause{min-height:135px;padding:14px 16px;border:1px solid rgba(255,150,225,.30);background:linear-gradient(100deg,rgba(150,40,140,.30),rgba(14,8,34,.68));transition:border-color .25s,background .25s}
 .clause.on{border-color:#ff8fdc;background:linear-gradient(100deg,rgba(190,50,170,.44),rgba(14,8,34,.68))}
 .clause h4{font:11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#ff9be0;margin-bottom:7px}
-.clause p{font-size:15px;line-height:1.42;color:var(--ink);text-wrap:balance}
+.clause p{font-size:15px;line-height:1.42;color:var(--ink);text-wrap:pretty}
 #joi a{color:#ffc9ef;text-underline-offset:3px}#joi a:hover{color:#fff}
 #joi-foot{position:absolute;left:0;right:0;bottom:46px;text-align:center;z-index:3}
 #joi-status{font:700 14px var(--display);text-transform:uppercase;color:#fff;min-height:20px;text-shadow:0 0 14px rgba(255,80,200,.9)}

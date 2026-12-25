@@ -3,7 +3,7 @@
 {% set letter = cybabes.editors %}
 <article class="cardf">
 	{{ m.eyebrow(letter.eyebrow) }}
-	<h2 class="pg">{{ letter.title }}</h2>
+	<h2 class="pg">{{ letter.title | rich | safe }}</h2>
 	<div class="rule"></div>
 	<div class="split">
 		<div>

@@ -23,7 +23,7 @@
 		5. the bundle, which needs all of the above to exist
 	============================================================ #}
 <!DOCTYPE html>
-<html lang="{{ site.lang }}"{% if error %} data-error="{{ error }}"{% endif %}>
+<html lang="{{ site.lang }}"{% if site.autoLineBreaks %} class="even"{% endif %}{% if error %} data-error="{{ error }}"{% endif %}>
 <head>
 	{# First in <head>: it starts with <meta charset>, which must sit in
 		 the first 1024 bytes of the file. #}
